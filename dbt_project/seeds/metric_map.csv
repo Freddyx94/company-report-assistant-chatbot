@@ -1,0 +1,22 @@
+metric,label,taxonomy,concept,priority,period_type,value_kind
+revenue,Revenue,us-gaap,RevenueFromContractWithCustomerExcludingAssessedTax,1,duration,money
+revenue,Revenue,us-gaap,Revenues,2,duration,money
+revenue,Revenue,ifrs-full,Revenue,1,duration,money
+gross_profit,Gross profit,us-gaap,GrossProfit,1,duration,money
+gross_profit,Gross profit,ifrs-full,GrossProfit,1,duration,money
+operating_income,Operating income,us-gaap,OperatingIncomeLoss,1,duration,money
+operating_income,Operating income,ifrs-full,ProfitLossFromOperatingActivities,1,duration,money
+net_income,Net income attributable to shareholders,us-gaap,NetIncomeLoss,1,duration,money
+net_income,Net income attributable to shareholders,ifrs-full,ProfitLossAttributableToOwnersOfParent,1,duration,money
+rnd_expense,Research and development expense,us-gaap,ResearchAndDevelopmentExpense,1,duration,money
+rnd_expense,Research and development expense,us-gaap,ResearchAndDevelopmentExpenseSoftwareExcludingAcquiredInProcessCost,2,duration,money
+rnd_expense,Research and development expense,ifrs-full,ResearchAndDevelopmentExpense,1,duration,money
+total_assets,Total assets,us-gaap,Assets,1,instant,money
+total_assets,Total assets,ifrs-full,Assets,1,instant,money
+total_liabilities,Total liabilities,us-gaap,Liabilities,1,instant,money
+total_liabilities,Total liabilities,ifrs-full,Liabilities,1,instant,money
+cash,Cash and cash equivalents,us-gaap,CashAndCashEquivalentsAtCarryingValue,1,instant,money
+cash,Cash and cash equivalents,ifrs-full,CashAndCashEquivalents,1,instant,money
+operating_cash_flow,Net cash from operating activities,us-gaap,NetCashProvidedByUsedInOperatingActivities,1,duration,money
+operating_cash_flow,Net cash from operating activities,ifrs-full,CashFlowsFromUsedInOperatingActivities,1,duration,money
+employees,Number of employees at year end,ifrs-full,NumberOfEmployees,1,instant,count

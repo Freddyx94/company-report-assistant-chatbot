@@ -1,0 +1,9 @@
+sources:
+  - name: raw
+    description: "Files from the SEC, loaded unchanged by ingestion/load_raw.py."
+    schema: raw
+    tables:
+      - name: companies
+        description: "Companies in scope (from config.yaml) with their SEC CIK."
+      - name: companyfacts
+        description: "One row per company facts file: every XBRL value the company reported, nested by taxonomy, tag and unit."

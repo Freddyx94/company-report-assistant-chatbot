@@ -50,6 +50,7 @@ sec:
 paths:
   raw_dir: data/raw
   duckdb: data/analyst.duckdb
+  dbt_dir: dbt_project
   index_dir: index
   prompts_dir: prompts
   results_dir: results

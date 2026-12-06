@@ -1,0 +1,37 @@
+name: analyst
+version: "1.0.0"
+profile: analyst
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+vars:
+  # Number of most recent fiscal years kept per company.
+  # ingestion.build_database passes years.count from config.yaml.
+  n_years: 5
+
+models:
+  analyst:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  analyst:
+    metric_map:
+      +column_types:
+        priority: integer
+    spot_checks:
+      # Every column typed by hand: while a column is still empty, dbt would
+      # otherwise guess "integer" for it, and a date or text typed in later breaks the load.
+      +column_types:
+        ticker: varchar
+        fiscal_year: integer
+        metric: varchar
+        expected_millions: double
+        checked_on: date
+        where_found: varchar

@@ -1,0 +1,49 @@
+seeds:
+  - name: metric_map
+    description: >
+      Our metric names -> the XBRL tags that report them, per taxonomy.
+      Approved in Stage 1. When a company reports more than one tag for a
+      metric, the lowest priority number wins. Only reported values are used:
+      a metric a company does not tag stays missing (no calculated values).
+    columns:
+      - name: metric
+        data_tests: [not_null]
+      - name: label
+        data_tests: [not_null]
+      - name: taxonomy
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["us-gaap", "ifrs-full"]
+      - name: concept
+        data_tests: [not_null]
+      - name: priority
+        data_tests: [not_null]
+      - name: period_type
+        description: "duration = a flow over the year (revenue); instant = a balance on the year-end date (assets)."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["duration", "instant"]
+      - name: value_kind
+        description: "money = must be in the company's reporting currency; count = a number of things (employees)."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["money", "count"]
+    data_tests:
+      # A tag may report only one of our metrics...
+      - unique:
+          arguments:
+            column_name: "taxonomy || ':' || concept"
+      # ...and two tags of one metric may not share a priority.
+      - unique:
+          arguments:
+            column_name: "metric || ':' || taxonomy || ':' || priority"
+
+  - name: spot_checks
+    description: >
+      Hand checks: for each company, one revenue figure read in the filing text
+      by a person (in millions, as the filing prints it). Empty expected_millions
+      means "not checked yet". The test assert_spot_checks_match compares the
+      checked rows with fct_annual_metrics.

@@ -1,0 +1,10 @@
+# Where dbt reads and writes: the DuckDB file named in config.yaml (paths.duckdb).
+# ingestion.build_database passes that path in ANALYST_DUCKDB_PATH. The default
+# is for running dbt yourself from inside dbt_project/ (cd dbt_project).
+analyst:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('ANALYST_DUCKDB_PATH', '../data/analyst.duckdb') }}"
+      threads: 4

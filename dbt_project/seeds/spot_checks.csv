@@ -1,0 +1,8 @@
+ticker,fiscal_year,metric,expected_millions,checked_on,where_found
+SAP,2025,revenue,36800,2026-12-06,Consolidated Statements of Income
+MSFT,2026,revenue,331839,2026-12-06,Income Statements
+ORCL,2026,revenue,67357,2026-12-06,MD&A - Total Revenues and Operating Expenses
+CRM,2026,revenue,41525,2026-12-06,MD&A - Revenues
+ADBE,2025,revenue,23769,2026-12-06,Consolidated Statements of Income
+NOW,2025,revenue,13278,2026-12-06,Consolidated Statements of Comprehensive Income
+WDAY,2026,revenue,9552,2026-12-06,Consolidated Statements of Operations
