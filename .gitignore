@@ -1,0 +1,30 @@
+# Secrets: never commit
+.env
+.streamlit/secrets.toml
+
+# Local environment
+.venv/
+
+# Downloads, database and search index: large, and rebuilt by scripts
+data/
+index/
+*.duckdb
+*.duckdb.wal
+
+# Project instructions for Claude, kept local
+CLAUDE.md
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# dbt build output
+dbt_project/target/
+dbt_project/logs/
+dbt_project/dbt_packages/
+logs/
+
+# macOS
+.DS_Store

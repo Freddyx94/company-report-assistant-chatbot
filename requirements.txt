@@ -1,0 +1,4 @@
+# Pinned versions, so the project installs the same way on every machine.
+# Stage 0 needs only these two. Later stages add more, each one agreed first.
+streamlit==1.68.0
+pyyaml==6.0.4

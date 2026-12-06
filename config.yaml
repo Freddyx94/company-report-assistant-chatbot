@@ -1,0 +1,86 @@
+# Settings for the Company Report Analyst.
+# Code reads everything from here instead of hard-coding it, so changing the
+# project (a new company, another model, a lower spending limit) means editing
+# this file, not the code. Paths are relative to the project root.
+
+# Companies in scope. Only ticker and a display name are written here.
+# CIK, form type (10-K / 20-F), currency, accounting standard and fiscal-year
+# end are read from the SEC data in Stage 1 and checked there, not typed by hand.
+companies:
+  - ticker: SAP
+    name: SAP
+  - ticker: MSFT
+    name: Microsoft
+  - ticker: ORCL
+    name: Oracle
+  - ticker: CRM
+    name: Salesforce
+  - ticker: ADBE
+    name: Adobe
+  - ticker: NOW
+    name: ServiceNow
+  - ticker: WDAY
+    name: Workday
+
+years:
+  # The last N fiscal years available for each company. Fiscal years end in
+  # different months per company, so the exact years come from the data (Stage 1).
+  count: 5
+
+# Our metric names. Which XBRL concepts report each metric (per taxonomy) goes
+# into the metric_map seed in Stage 1, after you approve the proposal.
+metrics:
+  - revenue
+  - gross_profit
+  - operating_income
+  - net_income
+  - rnd_expense
+  - total_assets
+  - total_liabilities
+  - cash
+  - operating_cash_flow
+  - employees
+
+sec:
+  user_agent_env: SEC_USER_AGENT # the value lives in .env, never in this file
+  max_requests_per_second: 2 # the SEC allows 10; we stay well below
+  company_tickers_url: https://www.sec.gov/files/company_tickers.json
+  companyfacts_url: https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json
+
+paths:
+  raw_dir: data/raw
+  duckdb: data/analyst.duckdb
+  index_dir: index
+  prompts_dir: prompts
+  results_dir: results
+
+models:
+  answer:
+    provider: anthropic
+    name: claude-haiku-5-5 # cheapest current Claude model (checked 2026-12-06)
+    # USD per million tokens, used to log cost per question. These prices apply
+    # to prompts up to 100K tokens (ours are far smaller). Re-check before Stage 4.
+    price_per_mtok_input: 0.10
+    price_per_mtok_output: 0.50
+  embedding:
+    # Free, runs locally, multilingual: a German question can find English text.
+    name: intfloat/multilingual-e5-small
+
+retrieval:
+  # Starting values. Stage 3 measures them and keeps only what helps.
+  chunk_size_words: 300
+  chunk_overlap_words: 50
+  top_k: 5
+
+limits:
+  # Starting values, change them as you like.
+  max_answer_tokens: 1000
+  max_steps_per_question: 8 # the tool-calling loop stops after this many steps
+  max_questions_per_session: 20
+  max_spend_per_eval_run_usd: 2.00
+
+app:
+  title: Company Report Analyst
+  disclaimer: >-
+    Answers come from SEC filings (10-K, 20-F) and the data reported in them.
+    This is not investment advice.
