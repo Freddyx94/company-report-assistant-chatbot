@@ -46,9 +46,30 @@ sec:
   max_requests_per_second: 2 # the SEC allows 10; we stay well below
   company_tickers_url: https://www.sec.gov/files/company_tickers.json
   companyfacts_url: https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json
+  # A company's filing history (Stage 2). Older filings are in extra pages.
+  submissions_url: https://data.sec.gov/submissions/CIK{cik:010d}.json
+  submissions_page_url: https://data.sec.gov/submissions/{name}
+  # One document inside one filing (accession number without dashes).
+  document_url: https://www.sec.gov/Archives/edgar/data/{cik}/{accession_folder}/{document}
+
+documents:
+  # Report sections used as text (Stage 2). A 10-K and a 20-F number their
+  # items differently; these three pairs cover the same ground:
+  # what the company does, its risks, and management's view of the results.
+  # "title" picks a part of an item that starts at its own title line.
+  sections:
+    10-K:
+      - {id: "Item 1", item: "1", name: Business}
+      - {id: "Item 1A", item: "1A", name: Risk factors}
+      - {id: "Item 7", item: "7", name: Management's discussion and analysis}
+    20-F:
+      - {id: "Item 3.D", item: "3", title: Risk Factors, name: Risk factors}
+      - {id: "Item 4", item: "4", name: Information on the company}
+      - {id: "Item 5", item: "5", name: Operating and financial review and prospects}
 
 paths:
   raw_dir: data/raw
+  processed_dir: data/processed # extracted report sections (rebuilt by a script)
   duckdb: data/analyst.duckdb
   dbt_dir: dbt_project
   index_dir: index
