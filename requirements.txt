@@ -9,3 +9,9 @@ pyyaml==6.0.4
 duckdb==2.0.1
 dbt-core==1.12.8
 dbt-duckdb==1.11.1
+
+# Search: local embedding model (Stage 3). sentence-transformers runs the model;
+# transformers and torch are pinned too because they change the numbers it produces.
+sentence-transformers==6.3.0
+transformers==5.27.0
+torch==2.15.0

@@ -80,3 +80,60 @@ database (36,800), the build failed, and a second reading of the income statemen
    "not reported" instead of calculating these.
 4. **One metric, several tags.** Revenue uses two different us-gaap tags across the US
    companies, and R&D expense uses two. The mapping is in `dbt_project/seeds/metric_map.csv`.
+
+## Stage 3: search over the report text
+
+**Index:** built on 2026-12-09 with `.venv/bin/python scripts/build_index.py`. 4,796 chunks from
+the 105 sections of the 35 annual reports (median 268 words, at most 300 plus a short merged
+tail). Embedding model `intfloat/multilingual-e5-small` (pinned revision, runs locally, 384
+numbers per chunk). 49 chunks (1%) are longer than the model's 512-token limit, so the model
+does not see their end; BM25 sees the whole chunk. Settings are in `index/manifest.json`.
+
+**Questions:** `evals/retrieval_questions.csv`, 30 questions: 20 in English and German
+translations of 10 of them. 21 are for development (14 English, 7 German) and are measured
+here. 9 are held back as a test set for one final measurement in Stage 5. A question counts as
+a hit when one of the top chunks is from the right company, fiscal year and section and
+contains the evidence phrase copied from the report.
+
+**Results on the 21 development questions** (run on 2026-12-13 with
+`.venv/bin/python scripts/eval_retrieval.py`, per question in
+`results/stage3_retrieval_dev.csv`):
+
+| Method | Filters | Hit@3 all | Hit@5 all | Hit@5 English | Hit@5 German |
+|---|---|---|---|---|---|
+| embedding | none | 9/21 (43%) | 12/21 (57%) | 8/14 (57%) | 4/7 (57%) |
+| embedding | auto | 9/21 (43%) | 13/21 (62%) | 8/14 (57%) | 5/7 (71%) |
+| bm25 | none | 4/21 (19%) | 6/21 (29%) | 5/14 (36%) | 1/7 (14%) |
+| bm25 | auto | 11/21 (52%) | 14/21 (67%) | 12/14 (86%) | 2/7 (29%) |
+| hybrid | none | 11/21 (52%) | 14/21 (67%) | 11/14 (79%) | 3/7 (43%) |
+| hybrid | auto | 13/21 (62%) | 15/21 (71%) | 11/14 (79%) | 4/7 (57%) |
+| hybrid | auto+latest | 13/21 (62%) | 16/21 (76%) | 11/14 (79%) | 5/7 (71%) |
+
+"none" searches all chunks. "auto" searches only the company and fiscal year named in the
+question. "auto+latest" also searches only each company's newest report when the question
+names no year.
+
+### What the measurement showed
+
+1. **The company and year filter matters most for keyword search.** BM25 goes from 6 to 14
+   hits at 5 with the filter. Reports repeat nearly the same sentences every year, so without
+   the filter keyword search finds the right topic in the wrong year's or company's report.
+2. **Keyword search is strong in English and weak in German; meaning search is the reverse.**
+   With the filter, BM25 finds 12 of 14 English questions but 2 of 7 German ones (German
+   words do not occur in English text). The embedding finds 5 of 7 German but 8 of 14
+   English.
+3. **Kept: hybrid with the filter** (`method: hybrid` in `config.yaml`). It has the most hits
+   at 3 (13) and at 5 (15) and is the only method that works reasonably in both languages. On
+   English questions alone, BM25 with the filter found one more.
+4. **Newest report when no year is named: not switched on yet** (`default_to_latest_year:
+   false`). It moved one question (r28) from rank 18 to rank 4 and changed no other. Only 2 of
+   the 21 questions name no year, so one question is all it could gain here: not a clear win.
+5. **Tried and dropped:** using only the embedding for German questions. It did not improve
+   the hit rates.
+6. **The hit rule is strict, so these numbers are a lower bound.** For r07 (ServiceNow's
+   government customers) the top chunk is the start of the right risk factor, but the
+   evidence phrase is in the next chunk of the same risk factor, so it counts as a miss.
+
+**Limits:** 21 questions is small: one question moves a rate by about 5 points. The
+questions were written after reading the passages, which makes them easier for keyword search
+than real users' questions would be.

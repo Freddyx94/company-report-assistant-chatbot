@@ -87,12 +87,33 @@ models:
   embedding:
     # Free, runs locally, multilingual: a German question can find English text.
     name: intfloat/multilingual-e5-small
+    # The exact model version (like a git commit), so the vectors can be reproduced.
+    revision: 614241f622f53c4eeff9890bdc4f31cfecc418b3
+    # Only the files needed to run it with sentence-transformers (about 0.5 GB);
+    # the repository also holds ONNX/OpenVINO copies we do not need.
+    files:
+      - config.json
+      - modules.json
+      - sentence_bert_config.json
+      - special_tokens_map.json
+      - tokenizer.json
+      - tokenizer_config.json
+      - sentencepiece.bpe.model
+      - model.safetensors
+      - 1_Pooling/config.json
+    batch_size: 32
 
 retrieval:
   # Starting values. Stage 3 measures them and keeps only what helps.
   chunk_size_words: 300
-  chunk_overlap_words: 50
+  chunk_overlap_words: 50 # repeated when a chunk is cut in the middle of a topic
+  chunk_min_words: 100 # a subheading starts a new chunk only once the current one has this many
   top_k: 5
+  method: hybrid # embedding, bm25 or hybrid
+  rrf_k: 60 # hybrid: how much a top rank counts more than a lower one (the usual value)
+  bm25_k1: 1.5 # BM25: how fast repeating a word stops adding to the score
+  bm25_b: 0.75 # BM25: how much long chunks are penalised
+  default_to_latest_year: false # no year in the question -> only each company's newest report
 
 limits:
   # Starting values, change them as you like.
