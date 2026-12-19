@@ -125,9 +125,12 @@ names no year.
 3. **Kept: hybrid with the filter** (`method: hybrid` in `config.yaml`). It has the most hits
    at 3 (13) and at 5 (15) and is the only method that works reasonably in both languages. On
    English questions alone, BM25 with the filter found one more.
-4. **Newest report when no year is named: not switched on yet** (`default_to_latest_year:
-   false`). It moved one question (r28) from rank 18 to rank 4 and changed no other. Only 2 of
-   the 21 questions name no year, so one question is all it could gain here: not a clear win.
+4. **Also kept: the newest report when no year is named** (`default_to_latest_year: true`).
+   It moved one question (r28) from rank 18 to rank 4 and changed no other. Only 2 of the 21
+   questions name no year, so one question is all it could gain here, which is not a clear
+   win by the numbers. It is kept for a reason the hit rate does not measure: without it,
+   older reports can rank first, and the assistant would cite an old figure as if it were
+   current.
 5. **Tried and dropped:** using only the embedding for German questions. It did not improve
    the hit rates.
 6. **The hit rule is strict, so these numbers are a lower bound.** For r07 (ServiceNow's

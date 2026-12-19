@@ -74,14 +74,19 @@ paths:
   dbt_dir: dbt_project
   index_dir: index
   prompts_dir: prompts
+  traces_dir: data/traces # one JSON line per answered question (git-ignored, under data/)
   results_dir: results
 
 models:
   answer:
     provider: anthropic
-    name: claude-haiku-5-5 # cheapest current Claude model (checked 2026-12-06)
-    # USD per million tokens, used to log cost per question. These prices apply
-    # to prompts up to 100K tokens (ours are far smaller). Re-check before Stage 4.
+    name: claude-haiku-5-5 # cheapest current Claude model (checked 2026-12-18)
+    system_prompt: system_v1.md # in prompts/; a new version gets a new file, so results stay comparable
+    # How much the model thinks before it replies: low, medium (this model's default) or high.
+    # More thinking costs more output tokens; Stage 5 measures whether it changes accuracy.
+    effort: medium
+    # USD per million tokens, used to log cost per question (re-checked 2026-12-18).
+    # These prices apply to prompts up to 100K tokens; ours are far smaller.
     price_per_mtok_input: 0.10
     price_per_mtok_output: 0.50
   embedding:
@@ -113,11 +118,15 @@ retrieval:
   rrf_k: 60 # hybrid: how much a top rank counts more than a lower one (the usual value)
   bm25_k1: 1.5 # BM25: how fast repeating a word stops adding to the score
   bm25_b: 0.75 # BM25: how much long chunks are penalised
-  default_to_latest_year: false # no year in the question -> only each company's newest report
+  # No year in the question -> search only each company's newest report, so an old figure
+  # is not cited as if it were current. A question that names a year still gets that year.
+  default_to_latest_year: true
 
 limits:
   # Starting values, change them as you like.
-  max_answer_tokens: 1000
+  # Longest single reply of the model, including its hidden thinking. The answer
+  # itself is kept short by the system prompt; this only stops a runaway reply.
+  max_tokens_per_step: 4000
   max_steps_per_question: 8 # the tool-calling loop stops after this many steps
   max_questions_per_session: 20
   max_spend_per_eval_run_usd: 2.00
