@@ -76,6 +76,7 @@ paths:
   prompts_dir: prompts
   traces_dir: data/traces # one JSON line per answered question (git-ignored, under data/)
   results_dir: results
+  evals_dir: evals # question sets: questions.yaml (edited by hand) and the files built from it
 
 models:
   answer:
@@ -131,8 +132,20 @@ limits:
   max_questions_per_session: 20
   max_spend_per_eval_run_usd: 2.00
 
+evaluation:
+  # Stage 5. scripts/build_questions.py checks evals/questions.yaml and splits it.
+  questions: questions.yaml # in evals_dir
+  test_questions: 20 # held back and used once, at the very end
+  split_seed: 42 # fixed, so the split is the same every time it is built
+
 app:
   title: Company Report Analyst
   disclaimer: >-
     Answers come from SEC filings (10-K, 20-F) and the data reported in them.
     This is not investment advice.
+  # Shown as buttons on an empty chat: one of each kind (numbers, comparison, text, German).
+  examples:
+    - What was SAP's revenue in fiscal 2025, and how much did it grow?
+    - Compare the operating margins of Oracle and Salesforce in fiscal 2025.
+    - What risks does Workday list about artificial intelligence?
+    - Warum ist der Umsatz von Adobe im Geschäftsjahr 2025 gestiegen?

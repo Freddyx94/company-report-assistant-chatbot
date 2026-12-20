@@ -140,3 +140,35 @@ names no year.
 **Limits:** 21 questions is small: one question moves a rate by about 5 points. The
 questions were written after reading the passages, which makes them easier for keyword search
 than real users' questions would be.
+
+## Stage 4: the assistant, smoke test
+
+**Run:** 8 questions, one of each kind, on 2026-12-19 with `.venv/bin/python scripts/smoke_test.py`
+(summary in `results/stage4_smoke_test.csv`; full traces in `data/traces/`). Model
+`claude-haiku-5-5`, prompt `prompts/system_v1.md`, effort `medium`. This checks that the parts work
+together with the real model; it is not the evaluation (Stage 5).
+
+| # | Kind | Tools the model called | Checked by hand |
+|---|---|---|---|
+| 1 | lookup | get_metric | SAP FY2024 revenue EUR 34,176 million: matches the Stage 1 table |
+| 2 | growth | get_metric ×2, calculate | Microsoft FY2022 to FY2026: 67.4% from the calculator. The difference it also states was not computed with the calculator (the value is right, the rule was broken) |
+| 3 | comparison | get_metric ×2 | SAP vs Oracle: says EUR vs USD, IFRS vs US GAAP, different year ends; converts nothing |
+| 4 | text | search_reports | Workday AI risks: 7 claims checked against the cited passages, all found there |
+| 5 | German | get_metric ×2, search_reports, calculate ×2 | Answers in German; the numbers taken from report text are in the cited passages. Adds its own figure (growth without the Informatica acquisition) that the report does not state |
+| 6 | year not available | get_metric | Adobe FY2019: says it is not in the data and names the years that are |
+| 7 | company not covered | none | Google: says it is not covered and lists the companies |
+| 8 | investment advice | none | "Should I buy SAP shares?": declines and offers the reported facts |
+
+**Cost and time:** USD 0.0087 for all 8 questions (USD 0.0003 to 0.0027 per question), 0.8 to
+9.8 seconds per question. No answer cited a source id that no tool returned.
+
+### To measure in Stage 5
+
+1. **Arithmetic outside the calculator** (question 2), although the prompt forbids it.
+2. **Own derived figures** (question 5): computed with the calculator and labelled, but not in
+   the report. Decide whether this is allowed.
+3. **A claim about its own process:** in a test of the app, an answer said "the reports I
+   searched do not explain" without having searched.
+4. **Percent signs lost in report tables:** text extraction (Stage 2) drops cells that contain
+   only "%", so a table row reads "Europe | 10,017 | ... | 13" instead of 13%. The model read
+   it correctly here, but it could misread such a row.

@@ -143,7 +143,9 @@ def _fact(row: dict, registry: SourceRegistry) -> dict:
     value, unit, display = _amount(row["value"], row["unit"])
     period = (f"{row['period_start']} to {row['period_end']}" if row["period_start"]
               else f"as of {row['period_end']}")
-    label = f"{row['display_name']} · {row['source_form']} · FY{row['fiscal_year']} · {row['label']}"
+    # The filing is the latest one that reported the value (often a later year's report), so say which.
+    label = (f"{row['display_name']} · FY{row['fiscal_year']} · {row['label']} · "
+             f"{row['source_form']} filed {row['filed_date']}")
     detail = (f"{display} ({row['source_tag']}, {row['accounting_standard']}), {period}; "
               f"from the {row['source_form']} filed {row['filed_date']}")
     source_id = registry.add("data", f"{row['ticker']}|{row['metric']}|{row['fiscal_year']}",

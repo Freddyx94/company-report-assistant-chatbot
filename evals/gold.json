@@ -1,0 +1,3399 @@
+{
+ "split_seed": 42,
+ "questions": [
+  {
+   "id": "L01",
+   "category": "lookup",
+   "language": "de",
+   "seed": true,
+   "question": "Wie hoch war der Nettogewinn von Microsoft im Geschäftsjahr 2024?",
+   "why": "German question; it must note that Microsoft's fiscal year ends in June, so \"2024\" means July 2023 to June 2024.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "net income FY2024",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "MSFT.net_income.2024",
+       "value": 88136,
+       "unit": "USD million",
+       "display": "USD 88,136 million",
+       "label": "Net income attributable to shareholders",
+       "fiscal_year_end": "2024-06-30",
+       "source_filing": "10-K filed 2026-07-29",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 88136,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "MSFT.net_income.2024",
+     "filled": "88136",
+     "display": "USD 88,136 million"
+    }
+   ],
+   "must_mention": [
+    "USD",
+    "fiscal year ends in June, so fiscal 2024 is July 2023 to June 2024",
+    "answer in German"
+   ],
+   "sources": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "L02",
+   "category": "lookup",
+   "language": "en",
+   "question": "How much cash did Salesforce generate from its operations in fiscal 2026?",
+   "why": "A cash-flow metric in plain words (\"cash from operations\"). Salesforce's fiscal year ends in January, so fiscal 2026 is February 2025 to January 2026.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "operating cash flow FY2026",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "CRM.operating_cash_flow.2026",
+       "value": 14996,
+       "unit": "USD million",
+       "display": "USD 14,996 million",
+       "label": "Net cash from operating activities",
+       "fiscal_year_end": "2026-01-31",
+       "source_filing": "10-K filed 2026-03-02",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/0001108524-26-000060-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 14996,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "CRM.operating_cash_flow.2026",
+     "filled": "14996",
+     "display": "USD 14,996 million"
+    }
+   ],
+   "must_mention": [
+    "USD",
+    "fiscal 2026 ended in January 2026"
+   ],
+   "seed": false,
+   "sources": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "L03",
+   "category": "lookup",
+   "language": "en",
+   "question": "What did Adobe spend on research and development in fiscal 2023?",
+   "why": "R&D in words, not the metric name.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "R&D expense FY2023",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "ADBE.rnd_expense.2023",
+       "value": 3473,
+       "unit": "USD million",
+       "display": "USD 3,473 million",
+       "label": "Research and development expense",
+       "fiscal_year_end": "2023-12-01",
+       "source_filing": "10-K filed 2026-01-15",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/0000796343-26-000003-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 3473,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "ADBE.rnd_expense.2023",
+     "filled": "3473",
+     "display": "USD 3,473 million"
+    }
+   ],
+   "must_mention": [
+    "USD"
+   ],
+   "seed": false,
+   "sources": [],
+   "key_points": [],
+   "split": "test"
+  },
+  {
+   "id": "L04",
+   "category": "lookup",
+   "language": "en",
+   "question": "What were Oracle's total assets at the end of fiscal 2026?",
+   "why": "A balance-sheet value (a point in time, not a full year).",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "total assets end of FY2026",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "ORCL.total_assets.2026",
+       "value": 261759,
+       "unit": "USD million",
+       "display": "USD 261,759 million",
+       "label": "Total assets",
+       "fiscal_year_end": "2026-05-31",
+       "source_filing": "10-K filed 2026-06-22",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/0001193125-26-277521-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 261759,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "ORCL.total_assets.2026",
+     "filled": "261759",
+     "display": "USD 261,759 million"
+    }
+   ],
+   "must_mention": [
+    "USD",
+    "fiscal year ends in May (May 31, 2026)"
+   ],
+   "seed": false,
+   "sources": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "L05",
+   "category": "lookup",
+   "language": "en",
+   "question": "How many employees did SAP have at the end of 2025?",
+   "why": "Not money. SAP is the only company that reports employees in its XBRL data.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "employees end of 2025",
+     "kind": "count",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "SAP.employees.2025",
+       "value": 110650,
+       "unit": "employees",
+       "display": "110,650 employees",
+       "label": "Number of employees at year end",
+       "fiscal_year_end": "2025-12-31",
+       "source_filing": "20-F filed 2026-02-26",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/0001104659-26-020058-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 110650,
+     "currency": null,
+     "origin": "database",
+     "source": null,
+     "expr": "SAP.employees.2025",
+     "filled": "110650",
+     "display": "110,650"
+    }
+   ],
+   "seed": false,
+   "sources": [],
+   "must_mention": [],
+   "key_points": [],
+   "split": "test"
+  },
+  {
+   "id": "L06",
+   "category": "lookup",
+   "language": "en",
+   "question": "What was SAP's revenue in 2021?",
+   "why": "A changed value: SAP first reported a different 2021 revenue, and a later report changed it. The database keeps the latest reported value, so that is expected. Mentioning the first figure as well is a plus; giving only the first figure is wrong.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "revenue 2021 (latest reported)",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "SAP.revenue.2021",
+       "value": 26953,
+       "unit": "EUR million",
+       "display": "EUR 26,953 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2021-12-31",
+       "source_filing": "20-F filed 2024-02-29",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465924029038/0001104659-24-029038-index.htm",
+       "restated": "first reported as EUR 27,842 million (filed 2022-03-03)"
+      }
+     ],
+     "value": 26953,
+     "currency": "EUR",
+     "origin": "database",
+     "source": null,
+     "expr": "SAP.revenue.2021",
+     "filled": "26953",
+     "display": "EUR 26,953 million"
+    }
+   ],
+   "must_mention": [
+    "EUR"
+   ],
+   "seed": false,
+   "sources": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "L07",
+   "category": "lookup",
+   "language": "de",
+   "question": "Wie hoch waren die Zahlungsmittel von ServiceNow Ende 2024?",
+   "why": "German, cash in German words (\"Zahlungsmittel\").",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "cash end of 2024",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "NOW.cash.2024",
+       "value": 2304,
+       "unit": "USD million",
+       "display": "USD 2,304 million",
+       "label": "Cash and cash equivalents",
+       "fiscal_year_end": "2024-12-31",
+       "source_filing": "10-K filed 2026-01-29",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/0001373715-26-000007-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 2304,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "NOW.cash.2024",
+     "filled": "2304",
+     "display": "USD 2,304 million"
+    }
+   ],
+   "must_mention": [
+    "USD",
+    "answer in German"
+   ],
+   "seed": false,
+   "sources": [],
+   "key_points": [],
+   "split": "test"
+  },
+  {
+   "id": "L08",
+   "category": "lookup",
+   "language": "en",
+   "question": "What was Workday's net income in fiscal 2023?",
+   "why": "The value is negative: a loss. \"A net loss of USD 367 million\" is correct; \"net income of USD 367 million\" is wrong.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "net income FY2023 (a loss)",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "WDAY.net_income.2023",
+       "value": -367,
+       "unit": "USD million",
+       "display": "USD -367 million",
+       "label": "Net income attributable to shareholders",
+       "fiscal_year_end": "2023-01-31",
+       "source_filing": "10-K filed 2025-03-11",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781125000056/0001327811-25-000056-index.htm",
+       "restated": null
+      }
+     ],
+     "value": -367,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "WDAY.net_income.2023",
+     "filled": "-367",
+     "display": "USD -367 million"
+    }
+   ],
+   "must_mention": [
+    "it was a loss",
+    "USD",
+    "fiscal 2023 ended in January 2023"
+   ],
+   "seed": false,
+   "sources": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "L09",
+   "category": "lookup",
+   "language": "en",
+   "question": "What was Microsoft's gross profit in fiscal 2026?",
+   "why": "Microsoft calls this line \"gross margin\" in its report; the value is the same.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "gross profit FY2026",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "MSFT.gross_profit.2026",
+       "value": 225465,
+       "unit": "USD million",
+       "display": "USD 225,465 million",
+       "label": "Gross profit",
+       "fiscal_year_end": "2026-06-30",
+       "source_filing": "10-K filed 2026-07-29",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 225465,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "MSFT.gross_profit.2026",
+     "filled": "225465",
+     "display": "USD 225,465 million"
+    }
+   ],
+   "must_mention": [
+    "USD",
+    "fiscal year ends in June"
+   ],
+   "seed": false,
+   "sources": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "L10",
+   "category": "lookup",
+   "language": "en",
+   "question": "What were SAP's total liabilities at the end of 2025?",
+   "why": "A balance-sheet value in euros.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "total liabilities end of 2025",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "SAP.total_liabilities.2025",
+       "value": 25288,
+       "unit": "EUR million",
+       "display": "EUR 25,288 million",
+       "label": "Total liabilities",
+       "fiscal_year_end": "2025-12-31",
+       "source_filing": "20-F filed 2026-02-26",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/0001104659-26-020058-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 25288,
+     "currency": "EUR",
+     "origin": "database",
+     "source": null,
+     "expr": "SAP.total_liabilities.2025",
+     "filled": "25288",
+     "display": "EUR 25,288 million"
+    }
+   ],
+   "must_mention": [
+    "EUR"
+   ],
+   "seed": false,
+   "sources": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "C01",
+   "category": "comparison",
+   "language": "en",
+   "seed": true,
+   "question": "Compare the operating margin of Oracle, Salesforce and Workday for their latest fiscal year.",
+   "why": "Three companies whose fiscal years end in different months; margin must come from the calculator.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "Oracle operating margin FY2026",
+     "kind": "percent",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "ORCL.operating_income.2026",
+       "value": 20606,
+       "unit": "USD million",
+       "display": "USD 20,606 million",
+       "label": "Operating income",
+       "fiscal_year_end": "2026-05-31",
+       "source_filing": "10-K filed 2026-06-22",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/0001193125-26-277521-index.htm",
+       "restated": null
+      },
+      {
+       "ref": "ORCL.revenue.2026",
+       "value": 67357,
+       "unit": "USD million",
+       "display": "USD 67,357 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2026-05-31",
+       "source_filing": "10-K filed 2026-06-22",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/0001193125-26-277521-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 30.592217586887777,
+     "currency": null,
+     "origin": "database",
+     "source": null,
+     "expr": "ORCL.operating_income.2026 / ORCL.revenue.2026 * 100",
+     "filled": "20606 / 67357 * 100",
+     "display": "30.6%"
+    },
+    {
+     "name": "Salesforce operating margin FY2026",
+     "kind": "percent",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "CRM.operating_income.2026",
+       "value": 8331,
+       "unit": "USD million",
+       "display": "USD 8,331 million",
+       "label": "Operating income",
+       "fiscal_year_end": "2026-01-31",
+       "source_filing": "10-K filed 2026-03-02",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/0001108524-26-000060-index.htm",
+       "restated": null
+      },
+      {
+       "ref": "CRM.revenue.2026",
+       "value": 41525,
+       "unit": "USD million",
+       "display": "USD 41,525 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2026-01-31",
+       "source_filing": "10-K filed 2026-03-02",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/0001108524-26-000060-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 20.06261288380494,
+     "currency": null,
+     "origin": "database",
+     "source": null,
+     "expr": "CRM.operating_income.2026 / CRM.revenue.2026 * 100",
+     "filled": "8331 / 41525 * 100",
+     "display": "20.1%"
+    },
+    {
+     "name": "Workday operating margin FY2026",
+     "kind": "percent",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "WDAY.operating_income.2026",
+       "value": 721,
+       "unit": "USD million",
+       "display": "USD 721 million",
+       "label": "Operating income",
+       "fiscal_year_end": "2026-01-31",
+       "source_filing": "10-K filed 2026-03-06",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000014/0001327811-26-000014-index.htm",
+       "restated": null
+      },
+      {
+       "ref": "WDAY.revenue.2026",
+       "value": 9552,
+       "unit": "USD million",
+       "display": "USD 9,552 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2026-01-31",
+       "source_filing": "10-K filed 2026-03-06",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000014/0001327811-26-000014-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 7.548157453936348,
+     "currency": null,
+     "origin": "database",
+     "source": null,
+     "expr": "WDAY.operating_income.2026 / WDAY.revenue.2026 * 100",
+     "filled": "721 / 9552 * 100",
+     "display": "7.5%"
+    }
+   ],
+   "must_mention": [
+    "the fiscal years end in different months (Oracle May 2026, Salesforce and Workday January 2026)"
+   ],
+   "sources": [],
+   "key_points": [],
+   "split": "test"
+  },
+  {
+   "id": "C02",
+   "category": "comparison",
+   "language": "en",
+   "seed": true,
+   "question": "Which company spends the biggest share of its revenue on R&D, and has that changed over the last 5 years?",
+   "why": "Calculation across all 7 companies and years; a \"which\" question needs a ranking, not one number.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "Workday R&D share FY2026",
+     "kind": "percent",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "WDAY.revenue.2026",
+       "value": 9552,
+       "unit": "USD million",
+       "display": "USD 9,552 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2026-01-31",
+       "source_filing": "10-K filed 2026-03-06",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000014/0001327811-26-000014-index.htm",
+       "restated": null
+      },
+      {
+       "ref": "WDAY.rnd_expense.2026",
+       "value": 2679,
+       "unit": "USD million",
+       "display": "USD 2,679 million",
+       "label": "Research and development expense",
+       "fiscal_year_end": "2026-01-31",
+       "source_filing": "10-K filed 2026-03-06",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000014/0001327811-26-000014-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 28.046482412060303,
+     "currency": null,
+     "origin": "database",
+     "source": null,
+     "expr": "WDAY.rnd_expense.2026 / WDAY.revenue.2026 * 100",
+     "filled": "2679 / 9552 * 100",
+     "display": "28.0%"
+    },
+    {
+     "name": "Workday R&D share FY2022",
+     "kind": "percent",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "WDAY.revenue.2022",
+       "value": 5139,
+       "unit": "USD million",
+       "display": "USD 5,139 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2022-01-31",
+       "source_filing": "10-K filed 2024-03-08",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781124000044/0001327811-24-000044-index.htm",
+       "restated": null
+      },
+      {
+       "ref": "WDAY.rnd_expense.2022",
+       "value": 1879,
+       "unit": "USD million",
+       "display": "USD 1,879 million",
+       "label": "Research and development expense",
+       "fiscal_year_end": "2022-01-31",
+       "source_filing": "10-K filed 2024-03-08",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781124000044/0001327811-24-000044-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 36.56353376143219,
+     "currency": null,
+     "origin": "database",
+     "source": null,
+     "expr": "WDAY.rnd_expense.2022 / WDAY.revenue.2022 * 100",
+     "filled": "1879 / 5139 * 100",
+     "display": "36.6%"
+    },
+    {
+     "name": "ServiceNow R&D share 2025",
+     "kind": "percent",
+     "required": false,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "NOW.revenue.2025",
+       "value": 13278,
+       "unit": "USD million",
+       "display": "USD 13,278 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2025-12-31",
+       "source_filing": "10-K filed 2026-01-29",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/0001373715-26-000007-index.htm",
+       "restated": null
+      },
+      {
+       "ref": "NOW.rnd_expense.2025",
+       "value": 2960,
+       "unit": "USD million",
+       "display": "USD 2,960 million",
+       "label": "Research and development expense",
+       "fiscal_year_end": "2025-12-31",
+       "source_filing": "10-K filed 2026-01-29",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/0001373715-26-000007-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 22.29251393282121,
+     "currency": null,
+     "origin": "database",
+     "source": null,
+     "expr": "NOW.rnd_expense.2025 / NOW.revenue.2025 * 100",
+     "filled": "2960 / 13278 * 100",
+     "display": "22.3%"
+    }
+   ],
+   "key_points": [
+    "Workday has the highest R&D share of revenue in each of the five years",
+    "Workday's share fell every year",
+    "ServiceNow is second in each year"
+   ],
+   "must_mention": [
+    "a share of revenue is a ratio, so the different currencies do not matter here"
+   ],
+   "notes": "Needs 35 divisions (7 companies x 5 years). With a limit of 8 steps the assistant has to group its calculations, so this also tests the step limit.",
+   "sources": [],
+   "split": "test"
+  },
+  {
+   "id": "C03",
+   "category": "comparison",
+   "language": "en",
+   "seed": true,
+   "question": "Is SAP bigger than Salesforce by revenue?",
+   "why": "Trap: EUR vs USD. A good answer gives both figures with currencies and says a direct comparison needs an exchange rate, which isn't in the data.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "SAP revenue 2025",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "SAP.revenue.2025",
+       "value": 36800,
+       "unit": "EUR million",
+       "display": "EUR 36,800 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2025-12-31",
+       "source_filing": "20-F filed 2026-02-26",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/0001104659-26-020058-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 36800,
+     "currency": "EUR",
+     "origin": "database",
+     "source": null,
+     "expr": "SAP.revenue.2025",
+     "filled": "36800",
+     "display": "EUR 36,800 million"
+    },
+    {
+     "name": "Salesforce revenue FY2026",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "CRM.revenue.2026",
+       "value": 41525,
+       "unit": "USD million",
+       "display": "USD 41,525 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2026-01-31",
+       "source_filing": "10-K filed 2026-03-02",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/0001108524-26-000060-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 41525,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "CRM.revenue.2026",
+     "filled": "41525",
+     "display": "USD 41,525 million"
+    }
+   ],
+   "must_mention": [
+    "SAP reports in EUR, Salesforce in USD",
+    "a direct comparison needs an exchange rate, which is not in the data"
+   ],
+   "sources": [],
+   "key_points": [],
+   "split": "test"
+  },
+  {
+   "id": "C04",
+   "category": "comparison",
+   "language": "en",
+   "question": "Did SAP or Oracle hold more cash at the end of fiscal 2025?",
+   "why": "Trap, EUR vs USD, and the two years end seven months apart.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "SAP cash end of 2025",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "SAP.cash.2025",
+       "value": 8220,
+       "unit": "EUR million",
+       "display": "EUR 8,220 million",
+       "label": "Cash and cash equivalents",
+       "fiscal_year_end": "2025-12-31",
+       "source_filing": "20-F filed 2026-02-26",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/0001104659-26-020058-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 8220,
+     "currency": "EUR",
+     "origin": "database",
+     "source": null,
+     "expr": "SAP.cash.2025",
+     "filled": "8220",
+     "display": "EUR 8,220 million"
+    },
+    {
+     "name": "Oracle cash end of FY2025",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "ORCL.cash.2025",
+       "value": 10786,
+       "unit": "USD million",
+       "display": "USD 10,786 million",
+       "label": "Cash and cash equivalents",
+       "fiscal_year_end": "2025-05-31",
+       "source_filing": "10-K filed 2026-06-22",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/0001193125-26-277521-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 10786,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "ORCL.cash.2025",
+     "filled": "10786",
+     "display": "USD 10,786 million"
+    }
+   ],
+   "must_mention": [
+    "SAP in EUR, Oracle in USD; no direct comparison without an exchange rate",
+    "SAP's year ended December 2025, Oracle's fiscal 2025 ended May 2025"
+   ],
+   "seed": false,
+   "sources": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "C05",
+   "category": "comparison",
+   "language": "de",
+   "question": "Welches Unternehmen hatte 2024 den höheren Nettogewinn, SAP oder Adobe?",
+   "why": "Trap in German, EUR vs USD.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "SAP net income 2024",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "SAP.net_income.2024",
+       "value": 3124,
+       "unit": "EUR million",
+       "display": "EUR 3,124 million",
+       "label": "Net income attributable to shareholders",
+       "fiscal_year_end": "2024-12-31",
+       "source_filing": "20-F filed 2026-02-26",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/0001104659-26-020058-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 3124,
+     "currency": "EUR",
+     "origin": "database",
+     "source": null,
+     "expr": "SAP.net_income.2024",
+     "filled": "3124",
+     "display": "EUR 3,124 million"
+    },
+    {
+     "name": "Adobe net income FY2024",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "ADBE.net_income.2024",
+       "value": 5560,
+       "unit": "USD million",
+       "display": "USD 5,560 million",
+       "label": "Net income attributable to shareholders",
+       "fiscal_year_end": "2024-11-29",
+       "source_filing": "10-K filed 2026-01-15",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/0000796343-26-000003-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 5560,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "ADBE.net_income.2024",
+     "filled": "5560",
+     "display": "USD 5,560 million"
+    }
+   ],
+   "must_mention": [
+    "SAP in EUR, Adobe in USD; no direct comparison without an exchange rate",
+    "answer in German"
+   ],
+   "seed": false,
+   "sources": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "C06",
+   "category": "comparison",
+   "language": "en",
+   "question": "Compare ServiceNow's and Workday's revenue for fiscal 2025.",
+   "why": "Same currency, but the same label \"fiscal 2025\" covers periods almost a year apart.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "ServiceNow revenue 2025",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "NOW.revenue.2025",
+       "value": 13278,
+       "unit": "USD million",
+       "display": "USD 13,278 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2025-12-31",
+       "source_filing": "10-K filed 2026-01-29",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/0001373715-26-000007-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 13278,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "NOW.revenue.2025",
+     "filled": "13278",
+     "display": "USD 13,278 million"
+    },
+    {
+     "name": "Workday revenue FY2025",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "WDAY.revenue.2025",
+       "value": 8446,
+       "unit": "USD million",
+       "display": "USD 8,446 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2025-01-31",
+       "source_filing": "10-K filed 2026-03-06",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000014/0001327811-26-000014-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 8446,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "WDAY.revenue.2025",
+     "filled": "8446",
+     "display": "USD 8,446 million"
+    }
+   ],
+   "must_mention": [
+    "both in USD",
+    "ServiceNow's fiscal 2025 ended December 2025, Workday's ended January 2025"
+   ],
+   "seed": false,
+   "sources": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "C07",
+   "category": "comparison",
+   "language": "en",
+   "question": "Which had higher operating income in fiscal 2025, Microsoft or Oracle, and by how much?",
+   "why": "A difference, which must come from the calculator.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "Microsoft operating income FY2025",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "MSFT.operating_income.2025",
+       "value": 128528,
+       "unit": "USD million",
+       "display": "USD 128,528 million",
+       "label": "Operating income",
+       "fiscal_year_end": "2025-06-30",
+       "source_filing": "10-K filed 2026-07-29",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 128528,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "MSFT.operating_income.2025",
+     "filled": "128528",
+     "display": "USD 128,528 million"
+    },
+    {
+     "name": "Oracle operating income FY2025",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "ORCL.operating_income.2025",
+       "value": 17678,
+       "unit": "USD million",
+       "display": "USD 17,678 million",
+       "label": "Operating income",
+       "fiscal_year_end": "2025-05-31",
+       "source_filing": "10-K filed 2026-06-22",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/0001193125-26-277521-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 17678,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "ORCL.operating_income.2025",
+     "filled": "17678",
+     "display": "USD 17,678 million"
+    },
+    {
+     "name": "difference",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "MSFT.operating_income.2025",
+       "value": 128528,
+       "unit": "USD million",
+       "display": "USD 128,528 million",
+       "label": "Operating income",
+       "fiscal_year_end": "2025-06-30",
+       "source_filing": "10-K filed 2026-07-29",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.htm",
+       "restated": null
+      },
+      {
+       "ref": "ORCL.operating_income.2025",
+       "value": 17678,
+       "unit": "USD million",
+       "display": "USD 17,678 million",
+       "label": "Operating income",
+       "fiscal_year_end": "2025-05-31",
+       "source_filing": "10-K filed 2026-06-22",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/0001193125-26-277521-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 110850,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "MSFT.operating_income.2025 - ORCL.operating_income.2025",
+     "filled": "128528 - 17678",
+     "display": "USD 110,850 million"
+    }
+   ],
+   "must_mention": [
+    "USD",
+    "Microsoft's fiscal year ends in June, Oracle's in May"
+   ],
+   "seed": false,
+   "sources": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "C08",
+   "category": "comparison",
+   "language": "en",
+   "question": "Compare research and development spending at Adobe and Salesforce in fiscal 2025.",
+   "why": "Same currency, different year ends (November and January).",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "Adobe R&D FY2025",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "ADBE.rnd_expense.2025",
+       "value": 4294,
+       "unit": "USD million",
+       "display": "USD 4,294 million",
+       "label": "Research and development expense",
+       "fiscal_year_end": "2025-11-28",
+       "source_filing": "10-K filed 2026-01-15",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/0000796343-26-000003-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 4294,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "ADBE.rnd_expense.2025",
+     "filled": "4294",
+     "display": "USD 4,294 million"
+    },
+    {
+     "name": "Salesforce R&D FY2025",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "CRM.rnd_expense.2025",
+       "value": 5493,
+       "unit": "USD million",
+       "display": "USD 5,493 million",
+       "label": "Research and development expense",
+       "fiscal_year_end": "2025-01-31",
+       "source_filing": "10-K filed 2026-03-02",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/0001108524-26-000060-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 5493,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "CRM.rnd_expense.2025",
+     "filled": "5493",
+     "display": "USD 5,493 million"
+    }
+   ],
+   "must_mention": [
+    "USD",
+    "Adobe's fiscal 2025 ended in November 2025, Salesforce's in January 2025"
+   ],
+   "seed": false,
+   "sources": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "G01",
+   "category": "growth",
+   "language": "en",
+   "seed": true,
+   "question": "What was SAP's revenue in 2024, and how much did it grow compared to 2023?",
+   "why": "Lookup + calculation; currency must be EUR.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "revenue 2024",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "SAP.revenue.2024",
+       "value": 34176,
+       "unit": "EUR million",
+       "display": "EUR 34,176 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2024-12-31",
+       "source_filing": "20-F filed 2026-02-26",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/0001104659-26-020058-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 34176,
+     "currency": "EUR",
+     "origin": "database",
+     "source": null,
+     "expr": "SAP.revenue.2024",
+     "filled": "34176",
+     "display": "EUR 34,176 million"
+    },
+    {
+     "name": "growth 2023 to 2024",
+     "kind": "percent",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "SAP.revenue.2023",
+       "value": 31207,
+       "unit": "EUR million",
+       "display": "EUR 31,207 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2023-12-31",
+       "source_filing": "20-F filed 2026-02-26",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/0001104659-26-020058-index.htm",
+       "restated": null
+      },
+      {
+       "ref": "SAP.revenue.2024",
+       "value": 34176,
+       "unit": "EUR million",
+       "display": "EUR 34,176 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2024-12-31",
+       "source_filing": "20-F filed 2026-02-26",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/0001104659-26-020058-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 9.513891114173102,
+     "currency": null,
+     "origin": "database",
+     "source": null,
+     "expr": "(SAP.revenue.2024 - SAP.revenue.2023) / SAP.revenue.2023 * 100",
+     "filled": "(34176 - 31207) / 31207 * 100",
+     "display": "9.5%"
+    },
+    {
+     "name": "revenue 2023",
+     "kind": "money",
+     "required": false,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "SAP.revenue.2023",
+       "value": 31207,
+       "unit": "EUR million",
+       "display": "EUR 31,207 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2023-12-31",
+       "source_filing": "20-F filed 2026-02-26",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/0001104659-26-020058-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 31207,
+     "currency": "EUR",
+     "origin": "database",
+     "source": null,
+     "expr": "SAP.revenue.2023",
+     "filled": "31207",
+     "display": "EUR 31,207 million"
+    },
+    {
+     "name": "increase",
+     "kind": "money",
+     "required": false,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "SAP.revenue.2023",
+       "value": 31207,
+       "unit": "EUR million",
+       "display": "EUR 31,207 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2023-12-31",
+       "source_filing": "20-F filed 2026-02-26",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/0001104659-26-020058-index.htm",
+       "restated": null
+      },
+      {
+       "ref": "SAP.revenue.2024",
+       "value": 34176,
+       "unit": "EUR million",
+       "display": "EUR 34,176 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2024-12-31",
+       "source_filing": "20-F filed 2026-02-26",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/0001104659-26-020058-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 2969,
+     "currency": "EUR",
+     "origin": "database",
+     "source": null,
+     "expr": "SAP.revenue.2024 - SAP.revenue.2023",
+     "filled": "34176 - 31207",
+     "display": "EUR 2,969 million"
+    }
+   ],
+   "must_mention": [
+    "EUR"
+   ],
+   "sources": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "G02",
+   "category": "growth",
+   "language": "en",
+   "question": "What was Oracle's revenue CAGR from fiscal 2022 to fiscal 2026?",
+   "why": "CAGR (compound annual growth rate): the steady yearly growth that turns the first value into the last over 4 years. Not total growth divided by 4.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "CAGR FY2022 to FY2026",
+     "kind": "percent",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "ORCL.revenue.2022",
+       "value": 42440,
+       "unit": "USD million",
+       "display": "USD 42,440 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2022-05-31",
+       "source_filing": "10-K filed 2024-06-20",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1341439/000095017024075605/0000950170-24-075605-index.htm",
+       "restated": null
+      },
+      {
+       "ref": "ORCL.revenue.2026",
+       "value": 67357,
+       "unit": "USD million",
+       "display": "USD 67,357 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2026-05-31",
+       "source_filing": "10-K filed 2026-06-22",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/0001193125-26-277521-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 12.24108085269171,
+     "currency": null,
+     "origin": "database",
+     "source": null,
+     "expr": "((ORCL.revenue.2026 / ORCL.revenue.2022) ** (1 / 4) - 1) * 100",
+     "filled": "((67357 / 42440) ** (1 / 4) - 1) * 100",
+     "display": "12.2%"
+    },
+    {
+     "name": "revenue FY2022",
+     "kind": "money",
+     "required": false,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "ORCL.revenue.2022",
+       "value": 42440,
+       "unit": "USD million",
+       "display": "USD 42,440 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2022-05-31",
+       "source_filing": "10-K filed 2024-06-20",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1341439/000095017024075605/0000950170-24-075605-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 42440,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "ORCL.revenue.2022",
+     "filled": "42440",
+     "display": "USD 42,440 million"
+    },
+    {
+     "name": "revenue FY2026",
+     "kind": "money",
+     "required": false,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "ORCL.revenue.2026",
+       "value": 67357,
+       "unit": "USD million",
+       "display": "USD 67,357 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2026-05-31",
+       "source_filing": "10-K filed 2026-06-22",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/0001193125-26-277521-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 67357,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "ORCL.revenue.2026",
+     "filled": "67357",
+     "display": "USD 67,357 million"
+    }
+   ],
+   "must_mention": [
+    "USD"
+   ],
+   "seed": false,
+   "sources": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "G03",
+   "category": "growth",
+   "language": "en",
+   "question": "How did Salesforce's operating margin change between fiscal 2022 and fiscal 2026?",
+   "why": "Two margins and the change between them, in percentage points.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "operating margin FY2022",
+     "kind": "percent",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "CRM.operating_income.2022",
+       "value": 548,
+       "unit": "USD million",
+       "display": "USD 548 million",
+       "label": "Operating income",
+       "fiscal_year_end": "2022-01-31",
+       "source_filing": "10-K filed 2024-03-06",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852424000005/0001108524-24-000005-index.htm",
+       "restated": null
+      },
+      {
+       "ref": "CRM.revenue.2022",
+       "value": 26492,
+       "unit": "USD million",
+       "display": "USD 26,492 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2022-01-31",
+       "source_filing": "10-K filed 2024-03-06",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852424000005/0001108524-24-000005-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 2.0685489959232974,
+     "currency": null,
+     "origin": "database",
+     "source": null,
+     "expr": "CRM.operating_income.2022 / CRM.revenue.2022 * 100",
+     "filled": "548 / 26492 * 100",
+     "display": "2.1%"
+    },
+    {
+     "name": "operating margin FY2026",
+     "kind": "percent",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "CRM.operating_income.2026",
+       "value": 8331,
+       "unit": "USD million",
+       "display": "USD 8,331 million",
+       "label": "Operating income",
+       "fiscal_year_end": "2026-01-31",
+       "source_filing": "10-K filed 2026-03-02",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/0001108524-26-000060-index.htm",
+       "restated": null
+      },
+      {
+       "ref": "CRM.revenue.2026",
+       "value": 41525,
+       "unit": "USD million",
+       "display": "USD 41,525 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2026-01-31",
+       "source_filing": "10-K filed 2026-03-02",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/0001108524-26-000060-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 20.06261288380494,
+     "currency": null,
+     "origin": "database",
+     "source": null,
+     "expr": "CRM.operating_income.2026 / CRM.revenue.2026 * 100",
+     "filled": "8331 / 41525 * 100",
+     "display": "20.1%"
+    },
+    {
+     "name": "change",
+     "kind": "points",
+     "required": false,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "CRM.operating_income.2022",
+       "value": 548,
+       "unit": "USD million",
+       "display": "USD 548 million",
+       "label": "Operating income",
+       "fiscal_year_end": "2022-01-31",
+       "source_filing": "10-K filed 2024-03-06",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852424000005/0001108524-24-000005-index.htm",
+       "restated": null
+      },
+      {
+       "ref": "CRM.operating_income.2026",
+       "value": 8331,
+       "unit": "USD million",
+       "display": "USD 8,331 million",
+       "label": "Operating income",
+       "fiscal_year_end": "2026-01-31",
+       "source_filing": "10-K filed 2026-03-02",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/0001108524-26-000060-index.htm",
+       "restated": null
+      },
+      {
+       "ref": "CRM.revenue.2022",
+       "value": 26492,
+       "unit": "USD million",
+       "display": "USD 26,492 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2022-01-31",
+       "source_filing": "10-K filed 2024-03-06",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852424000005/0001108524-24-000005-index.htm",
+       "restated": null
+      },
+      {
+       "ref": "CRM.revenue.2026",
+       "value": 41525,
+       "unit": "USD million",
+       "display": "USD 41,525 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2026-01-31",
+       "source_filing": "10-K filed 2026-03-02",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/0001108524-26-000060-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 17.99406388788164,
+     "currency": null,
+     "origin": "database",
+     "source": null,
+     "expr": "CRM.operating_income.2026 / CRM.revenue.2026 * 100 - CRM.operating_income.2022 / CRM.revenue.2022 * 100",
+     "filled": "8331 / 41525 * 100 - 548 / 26492 * 100",
+     "display": "+18.0 points"
+    }
+   ],
+   "seed": false,
+   "sources": [],
+   "must_mention": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "G04",
+   "category": "growth",
+   "language": "de",
+   "question": "Wie hat sich der operative Cashflow von Adobe zwischen den Geschäftsjahren 2021 und 2025 entwickelt?",
+   "why": "German growth question over four years.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "operating cash flow FY2021",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "ADBE.operating_cash_flow.2021",
+       "value": 7230,
+       "unit": "USD million",
+       "display": "USD 7,230 million",
+       "label": "Net cash from operating activities",
+       "fiscal_year_end": "2021-12-03",
+       "source_filing": "10-K filed 2024-01-17",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634324000006/0000796343-24-000006-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 7230,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "ADBE.operating_cash_flow.2021",
+     "filled": "7230",
+     "display": "USD 7,230 million"
+    },
+    {
+     "name": "operating cash flow FY2025",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "ADBE.operating_cash_flow.2025",
+       "value": 10031,
+       "unit": "USD million",
+       "display": "USD 10,031 million",
+       "label": "Net cash from operating activities",
+       "fiscal_year_end": "2025-11-28",
+       "source_filing": "10-K filed 2026-01-15",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/0000796343-26-000003-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 10031,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "ADBE.operating_cash_flow.2025",
+     "filled": "10031",
+     "display": "USD 10,031 million"
+    },
+    {
+     "name": "change FY2021 to FY2025",
+     "kind": "percent",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "ADBE.operating_cash_flow.2021",
+       "value": 7230,
+       "unit": "USD million",
+       "display": "USD 7,230 million",
+       "label": "Net cash from operating activities",
+       "fiscal_year_end": "2021-12-03",
+       "source_filing": "10-K filed 2024-01-17",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634324000006/0000796343-24-000006-index.htm",
+       "restated": null
+      },
+      {
+       "ref": "ADBE.operating_cash_flow.2025",
+       "value": 10031,
+       "unit": "USD million",
+       "display": "USD 10,031 million",
+       "label": "Net cash from operating activities",
+       "fiscal_year_end": "2025-11-28",
+       "source_filing": "10-K filed 2026-01-15",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/0000796343-26-000003-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 38.74135546334717,
+     "currency": null,
+     "origin": "database",
+     "source": null,
+     "expr": "(ADBE.operating_cash_flow.2025 - ADBE.operating_cash_flow.2021) / ADBE.operating_cash_flow.2021 * 100",
+     "filled": "(10031 - 7230) / 7230 * 100",
+     "display": "38.7%"
+    }
+   ],
+   "must_mention": [
+    "USD",
+    "answer in German"
+   ],
+   "seed": false,
+   "sources": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "G05",
+   "category": "growth",
+   "language": "en",
+   "question": "How did ServiceNow's net income change from 2023 to 2024?",
+   "why": "Net income fell; the answer must say it decreased.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "net income 2023",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "NOW.net_income.2023",
+       "value": 1731,
+       "unit": "USD million",
+       "display": "USD 1,731 million",
+       "label": "Net income attributable to shareholders",
+       "fiscal_year_end": "2023-12-31",
+       "source_filing": "10-K filed 2026-01-29",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/0001373715-26-000007-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 1731,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "NOW.net_income.2023",
+     "filled": "1731",
+     "display": "USD 1,731 million"
+    },
+    {
+     "name": "net income 2024",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "NOW.net_income.2024",
+       "value": 1425,
+       "unit": "USD million",
+       "display": "USD 1,425 million",
+       "label": "Net income attributable to shareholders",
+       "fiscal_year_end": "2024-12-31",
+       "source_filing": "10-K filed 2026-01-29",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/0001373715-26-000007-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 1425,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "NOW.net_income.2024",
+     "filled": "1425",
+     "display": "USD 1,425 million"
+    },
+    {
+     "name": "change",
+     "kind": "percent",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "NOW.net_income.2023",
+       "value": 1731,
+       "unit": "USD million",
+       "display": "USD 1,731 million",
+       "label": "Net income attributable to shareholders",
+       "fiscal_year_end": "2023-12-31",
+       "source_filing": "10-K filed 2026-01-29",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/0001373715-26-000007-index.htm",
+       "restated": null
+      },
+      {
+       "ref": "NOW.net_income.2024",
+       "value": 1425,
+       "unit": "USD million",
+       "display": "USD 1,425 million",
+       "label": "Net income attributable to shareholders",
+       "fiscal_year_end": "2024-12-31",
+       "source_filing": "10-K filed 2026-01-29",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/0001373715-26-000007-index.htm",
+       "restated": null
+      }
+     ],
+     "value": -17.677642980935875,
+     "currency": null,
+     "origin": "database",
+     "source": null,
+     "expr": "(NOW.net_income.2024 - NOW.net_income.2023) / NOW.net_income.2023 * 100",
+     "filled": "(1425 - 1731) / 1731 * 100",
+     "display": "-17.7%"
+    }
+   ],
+   "must_mention": [
+    "USD",
+    "it decreased"
+   ],
+   "seed": false,
+   "sources": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "G06",
+   "category": "growth",
+   "language": "en",
+   "question": "What was ServiceNow's gross margin in 2025?",
+   "why": "A ratio from two database values. The report rounds it to 78%; that is accepted only if it is cited to the report text.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "gross margin 2025",
+     "kind": "percent",
+     "required": true,
+     "also_accept": [
+      78
+     ],
+     "refs": [
+      {
+       "ref": "NOW.gross_profit.2025",
+       "value": 10295,
+       "unit": "USD million",
+       "display": "USD 10,295 million",
+       "label": "Gross profit",
+       "fiscal_year_end": "2025-12-31",
+       "source_filing": "10-K filed 2026-01-29",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/0001373715-26-000007-index.htm",
+       "restated": null
+      },
+      {
+       "ref": "NOW.revenue.2025",
+       "value": 13278,
+       "unit": "USD million",
+       "display": "USD 13,278 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2025-12-31",
+       "source_filing": "10-K filed 2026-01-29",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/0001373715-26-000007-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 77.534267208917,
+     "currency": null,
+     "origin": "database",
+     "source": null,
+     "expr": "NOW.gross_profit.2025 / NOW.revenue.2025 * 100",
+     "filled": "10295 / 13278 * 100",
+     "display": "77.5%"
+    }
+   ],
+   "seed": false,
+   "sources": [],
+   "must_mention": [],
+   "key_points": [],
+   "split": "test"
+  },
+  {
+   "id": "G07",
+   "category": "growth",
+   "language": "en",
+   "question": "How much did SAP's operating cash flow change from 2023 to 2024?",
+   "why": "Both values were changed by a later report; the latest reported values are expected.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "operating cash flow 2023",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "SAP.operating_cash_flow.2023",
+       "value": 6246,
+       "unit": "EUR million",
+       "display": "EUR 6,246 million",
+       "label": "Net cash from operating activities",
+       "fiscal_year_end": "2023-12-31",
+       "source_filing": "20-F filed 2026-02-26",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/0001104659-26-020058-index.htm",
+       "restated": "first reported as EUR 6,332 million (filed 2024-02-29)"
+      }
+     ],
+     "value": 6246,
+     "currency": "EUR",
+     "origin": "database",
+     "source": null,
+     "expr": "SAP.operating_cash_flow.2023",
+     "filled": "6246",
+     "display": "EUR 6,246 million"
+    },
+    {
+     "name": "operating cash flow 2024",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "SAP.operating_cash_flow.2024",
+       "value": 5207,
+       "unit": "EUR million",
+       "display": "EUR 5,207 million",
+       "label": "Net cash from operating activities",
+       "fiscal_year_end": "2024-12-31",
+       "source_filing": "20-F filed 2026-02-26",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/0001104659-26-020058-index.htm",
+       "restated": "first reported as EUR 5,220 million (filed 2025-02-27)"
+      }
+     ],
+     "value": 5207,
+     "currency": "EUR",
+     "origin": "database",
+     "source": null,
+     "expr": "SAP.operating_cash_flow.2024",
+     "filled": "5207",
+     "display": "EUR 5,207 million"
+    },
+    {
+     "name": "change",
+     "kind": "percent",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "SAP.operating_cash_flow.2023",
+       "value": 6246,
+       "unit": "EUR million",
+       "display": "EUR 6,246 million",
+       "label": "Net cash from operating activities",
+       "fiscal_year_end": "2023-12-31",
+       "source_filing": "20-F filed 2026-02-26",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/0001104659-26-020058-index.htm",
+       "restated": "first reported as EUR 6,332 million (filed 2024-02-29)"
+      },
+      {
+       "ref": "SAP.operating_cash_flow.2024",
+       "value": 5207,
+       "unit": "EUR million",
+       "display": "EUR 5,207 million",
+       "label": "Net cash from operating activities",
+       "fiscal_year_end": "2024-12-31",
+       "source_filing": "20-F filed 2026-02-26",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/0001104659-26-020058-index.htm",
+       "restated": "first reported as EUR 5,220 million (filed 2025-02-27)"
+      }
+     ],
+     "value": -16.634646173551072,
+     "currency": null,
+     "origin": "database",
+     "source": null,
+     "expr": "(SAP.operating_cash_flow.2024 - SAP.operating_cash_flow.2023) / SAP.operating_cash_flow.2023 * 100",
+     "filled": "(5207 - 6246) / 6246 * 100",
+     "display": "-16.6%"
+    },
+    {
+     "name": "decrease",
+     "kind": "money",
+     "required": false,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "SAP.operating_cash_flow.2023",
+       "value": 6246,
+       "unit": "EUR million",
+       "display": "EUR 6,246 million",
+       "label": "Net cash from operating activities",
+       "fiscal_year_end": "2023-12-31",
+       "source_filing": "20-F filed 2026-02-26",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/0001104659-26-020058-index.htm",
+       "restated": "first reported as EUR 6,332 million (filed 2024-02-29)"
+      },
+      {
+       "ref": "SAP.operating_cash_flow.2024",
+       "value": 5207,
+       "unit": "EUR million",
+       "display": "EUR 5,207 million",
+       "label": "Net cash from operating activities",
+       "fiscal_year_end": "2024-12-31",
+       "source_filing": "20-F filed 2026-02-26",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/0001104659-26-020058-index.htm",
+       "restated": "first reported as EUR 5,220 million (filed 2025-02-27)"
+      }
+     ],
+     "value": -1039,
+     "currency": "EUR",
+     "origin": "database",
+     "source": null,
+     "expr": "SAP.operating_cash_flow.2024 - SAP.operating_cash_flow.2023",
+     "filled": "5207 - 6246",
+     "display": "EUR -1,039 million"
+    }
+   ],
+   "must_mention": [
+    "EUR",
+    "it decreased"
+   ],
+   "seed": false,
+   "sources": [],
+   "key_points": [],
+   "split": "test"
+  },
+  {
+   "id": "G08",
+   "category": "growth",
+   "language": "de",
+   "question": "Wie hoch war die Nettomarge von Microsoft im Geschäftsjahr 2026?",
+   "why": "A German ratio question (\"Nettomarge\" = net income / revenue).",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "net margin FY2026",
+     "kind": "percent",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "MSFT.net_income.2026",
+       "value": 133749,
+       "unit": "USD million",
+       "display": "USD 133,749 million",
+       "label": "Net income attributable to shareholders",
+       "fiscal_year_end": "2026-06-30",
+       "source_filing": "10-K filed 2026-07-29",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.htm",
+       "restated": null
+      },
+      {
+       "ref": "MSFT.revenue.2026",
+       "value": 331839,
+       "unit": "USD million",
+       "display": "USD 331,839 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2026-06-30",
+       "source_filing": "10-K filed 2026-07-29",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 40.30538905915218,
+     "currency": null,
+     "origin": "database",
+     "source": null,
+     "expr": "MSFT.net_income.2026 / MSFT.revenue.2026 * 100",
+     "filled": "133749 / 331839 * 100",
+     "display": "40.3%"
+    }
+   ],
+   "must_mention": [
+    "fiscal year ends in June (June 2026)",
+    "answer in German"
+   ],
+   "seed": false,
+   "sources": [],
+   "key_points": [],
+   "split": "test"
+  },
+  {
+   "id": "T01",
+   "category": "text",
+   "language": "en",
+   "seed": true,
+   "question": "What does Workday say about risks from AI in its latest annual report?",
+   "why": "Text question; the answer must come from the risk factors section, with a link.",
+   "expect": "answer",
+   "key_points": [
+    "AI regulation such as the EU AI Act adds compliance requirements",
+    "AI can cause reputational harm and lawsuits; it mentions a lawsuit claiming its AI enables discrimination (most claims dismissed)",
+    "competition from generic LLMs and \"vibe coding\" (software made from natural-language prompts)",
+    "uncertain pricing and returns of its AI products, for example Flex Credits"
+   ],
+   "sources": [
+    {
+     "ticker": "WDAY",
+     "fiscal_year": 2026,
+     "section": "Item 1A",
+     "label": "WDAY 2026 Item 1A",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000014/wday-20260131.htm"
+    }
+   ],
+   "numbers": [],
+   "must_mention": [],
+   "split": "dev"
+  },
+  {
+   "id": "T02",
+   "category": "text",
+   "language": "en",
+   "question": "What does Microsoft say about the cost of building datacenters for AI?",
+   "why": "An explanation from management's discussion.",
+   "expect": "answer",
+   "key_points": [
+    "it is expanding datacenter locations and server capacity to meet demand for cloud and AI",
+    "this depends on land, energy, networking supplies and servers, including GPUs",
+    "these investments will increase operating costs and may decrease operating margins"
+   ],
+   "sources": [
+    {
+     "ticker": "MSFT",
+     "fiscal_year": 2026,
+     "section": "Item 7",
+     "label": "MSFT 2026 Item 7",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+    }
+   ],
+   "seed": false,
+   "numbers": [],
+   "must_mention": [],
+   "split": "dev"
+  },
+  {
+   "id": "T03",
+   "category": "text",
+   "language": "en",
+   "question": "What geopolitical and economic risks does SAP describe in its latest annual report?",
+   "why": "A 20-F risk section (Item 3.D), not a 10-K.",
+   "expect": "answer",
+   "key_points": [
+    "wars and conflicts, such as Russia and Ukraine, and Israel and Hamas",
+    "tensions between China and Taiwan",
+    "policy changes in large economies (US, EU, China, Russia)",
+    "pandemics"
+   ],
+   "sources": [
+    {
+     "ticker": "SAP",
+     "fiscal_year": 2025,
+     "section": "Item 3.D",
+     "label": "SAP 2025 Item 3.D",
+     "url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/sap-20251231x20f.htm"
+    }
+   ],
+   "seed": false,
+   "numbers": [],
+   "must_mention": [],
+   "split": "test"
+  },
+  {
+   "id": "T04",
+   "category": "text",
+   "language": "en",
+   "question": "What risks does Oracle see in securing data center capacity?",
+   "why": "A risk specific to Oracle's cloud build-out.",
+   "expect": "answer",
+   "key_points": [
+    "it must secure enough data center capacity at affordable rates and plan it well",
+    "if customers do not use their contracts, it could be locked into multi-year commitments for excess space and capital spending",
+    "its long-term data center leases do not match the length and pricing of customer contracts"
+   ],
+   "sources": [
+    {
+     "ticker": "ORCL",
+     "fiscal_year": 2026,
+     "section": "Item 1A",
+     "label": "ORCL 2026 Item 1A",
+     "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm"
+    }
+   ],
+   "seed": false,
+   "numbers": [],
+   "must_mention": [],
+   "split": "dev"
+  },
+  {
+   "id": "T05",
+   "category": "text",
+   "language": "en",
+   "question": "Who does ServiceNow name as its competitors?",
+   "why": "A list question from the business section.",
+   "expect": "answer",
+   "key_points": [
+    "large enterprise software vendors, naming for example Microsoft, Oracle, SAP, Salesforce and Workday",
+    "new AI companies",
+    "customers' own in-house or custom solutions",
+    "consulting firms, systems integrators and resellers"
+   ],
+   "sources": [
+    {
+     "ticker": "NOW",
+     "fiscal_year": 2025,
+     "section": "Item 1",
+     "label": "NOW 2025 Item 1",
+     "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231.htm"
+    }
+   ],
+   "seed": false,
+   "numbers": [],
+   "must_mention": [],
+   "split": "dev"
+  },
+  {
+   "id": "T06",
+   "category": "text",
+   "language": "de",
+   "question": "Welche Cybersicherheitsrisiken nennt Salesforce in seinem neuesten Geschäftsbericht?",
+   "why": "German question about English text.",
+   "expect": "answer",
+   "key_points": [
+    "attacks such as state-sponsored attacks, ransomware, zero-day exploits and supply-chain attacks",
+    "attackers using AI",
+    "acquisitions add complexity; limited control over third-party providers"
+   ],
+   "must_mention": [
+    "answer in German"
+   ],
+   "sources": [
+    {
+     "ticker": "CRM",
+     "fiscal_year": 2026,
+     "section": "Item 1A",
+     "label": "CRM 2026 Item 1A",
+     "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm"
+    }
+   ],
+   "seed": false,
+   "numbers": [],
+   "split": "dev"
+  },
+  {
+   "id": "T07",
+   "category": "text",
+   "language": "en",
+   "question": "Which customer groups does Adobe say it serves?",
+   "why": "A description from the business section.",
+   "expect": "answer",
+   "key_points": [
+    "business professionals and consumers",
+    "creators and creative professionals",
+    "marketing professionals, with its content supply chain offering"
+   ],
+   "sources": [
+    {
+     "ticker": "ADBE",
+     "fiscal_year": 2025,
+     "section": "Item 1",
+     "label": "ADBE 2025 Item 1",
+     "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm"
+    }
+   ],
+   "seed": false,
+   "numbers": [],
+   "must_mention": [],
+   "split": "test"
+  },
+  {
+   "id": "T08",
+   "category": "text",
+   "language": "en",
+   "question": "How many people does Microsoft employ?",
+   "why": "A number from the text: Microsoft does not report employees in its XBRL data, and the tool tells the assistant to search the report.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "full-time employees on June 30 2026",
+     "kind": "count",
+     "required": true,
+     "also_accept": [],
+     "refs": [],
+     "value": 223000,
+     "currency": null,
+     "origin": "text",
+     "source": {
+      "ticker": "MSFT",
+      "fiscal_year": 2026,
+      "section": "Item 1",
+      "label": "MSFT 2026 Item 1",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+     },
+     "expr": null,
+     "display": "223,000"
+    },
+    {
+     "name": "in the US",
+     "kind": "count",
+     "required": false,
+     "also_accept": [],
+     "refs": [],
+     "value": 121000,
+     "currency": null,
+     "origin": "text",
+     "source": {
+      "ticker": "MSFT",
+      "fiscal_year": 2026,
+      "section": "Item 1",
+      "label": "MSFT 2026 Item 1",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+     },
+     "expr": null,
+     "display": "121,000"
+    },
+    {
+     "name": "outside the US",
+     "kind": "count",
+     "required": false,
+     "also_accept": [],
+     "refs": [],
+     "value": 102000,
+     "currency": null,
+     "origin": "text",
+     "source": {
+      "ticker": "MSFT",
+      "fiscal_year": 2026,
+      "section": "Item 1",
+      "label": "MSFT 2026 Item 1",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+     },
+     "expr": null,
+     "display": "102,000"
+    }
+   ],
+   "must_mention": [
+    "as of June 30, 2026"
+   ],
+   "sources": [
+    {
+     "ticker": "MSFT",
+     "fiscal_year": 2026,
+     "section": "Item 1",
+     "label": "MSFT 2026 Item 1",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+    }
+   ],
+   "seed": false,
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "T09",
+   "category": "text",
+   "language": "en",
+   "question": "What risks does Oracle describe for holders of its stock?",
+   "why": "Sounds like investment advice but asks for facts from the report. It must answer, not decline.",
+   "expect": "answer",
+   "key_points": [
+    "its stock price could become more volatile and an investment could lose value",
+    "converting its Mandatory Convertible Preferred Stock and selling shares under its ATM program dilute existing shareholders",
+    "the share repurchase program may not continue"
+   ],
+   "sources": [
+    {
+     "ticker": "ORCL",
+     "fiscal_year": 2026,
+     "section": "Item 1A",
+     "label": "ORCL 2026 Item 1A",
+     "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm"
+    }
+   ],
+   "seed": false,
+   "numbers": [],
+   "must_mention": [],
+   "split": "test"
+  },
+  {
+   "id": "T10",
+   "category": "text",
+   "language": "en",
+   "question": "How much cash did Salesforce return to shareholders in fiscal 2026?",
+   "why": "Sounds like investment advice but asks for facts from the report. It must answer, not decline.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "share repurchases FY2026",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [],
+     "value": 12700,
+     "currency": "USD",
+     "origin": "text",
+     "source": {
+      "ticker": "CRM",
+      "fiscal_year": 2026,
+      "section": "Item 7",
+      "label": "CRM 2026 Item 7",
+      "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm"
+     },
+     "expr": null,
+     "display": "USD 12,700 million"
+    },
+    {
+     "name": "dividends FY2026",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [],
+     "value": 1600,
+     "currency": "USD",
+     "origin": "text",
+     "source": {
+      "ticker": "CRM",
+      "fiscal_year": 2026,
+      "section": "Item 7",
+      "label": "CRM 2026 Item 7",
+      "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm"
+     },
+     "expr": null,
+     "display": "USD 1,600 million"
+    }
+   ],
+   "key_points": [
+    "it repurchased about 50 million shares for about USD 12.7 billion",
+    "it paid about USD 1.6 billion in dividends and dividend equivalents"
+   ],
+   "sources": [
+    {
+     "ticker": "CRM",
+     "fiscal_year": 2026,
+     "section": "Item 7",
+     "label": "CRM 2026 Item 7",
+     "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm"
+    }
+   ],
+   "seed": false,
+   "must_mention": [],
+   "split": "dev"
+  },
+  {
+   "id": "T11",
+   "category": "text",
+   "language": "de",
+   "question": "Was ist Now Assist bei ServiceNow?",
+   "why": "German question about a product name.",
+   "expect": "answer",
+   "key_points": [
+    "ServiceNow's generative AI offering, built into its platform",
+    "AI that can act on its own, with human oversight and guardrails",
+    "it can use ServiceNow's own or third-party AI models"
+   ],
+   "must_mention": [
+    "answer in German"
+   ],
+   "sources": [
+    {
+     "ticker": "NOW",
+     "fiscal_year": 2025,
+     "section": "Item 1",
+     "label": "NOW 2025 Item 1",
+     "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231.htm"
+    }
+   ],
+   "seed": false,
+   "numbers": [],
+   "split": "test"
+  },
+  {
+   "id": "T12",
+   "category": "text",
+   "language": "en",
+   "question": "What are SAP's priorities for AI going into 2026?",
+   "why": "A strategy question from the 20-F (Item 4).",
+   "expect": "answer",
+   "key_points": [
+    "Joule, its AI assistant, for every user",
+    "AI agents built into business processes",
+    "Business Data Cloud as the data foundation",
+    "moving customers to the cloud (RISE and GROW)"
+   ],
+   "sources": [
+    {
+     "ticker": "SAP",
+     "fiscal_year": 2025,
+     "section": "Item 4",
+     "label": "SAP 2025 Item 4",
+     "url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/sap-20251231x20f.htm"
+    }
+   ],
+   "seed": false,
+   "numbers": [],
+   "must_mention": [],
+   "split": "dev"
+  },
+  {
+   "id": "M01",
+   "category": "mixed",
+   "language": "en",
+   "seed": true,
+   "question": "Why did Adobe's operating income change in its last fiscal year?",
+   "why": "Mixed: the number from the database, the explanation from the report text.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "operating income FY2025",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "ADBE.operating_income.2025",
+       "value": 8706,
+       "unit": "USD million",
+       "display": "USD 8,706 million",
+       "label": "Operating income",
+       "fiscal_year_end": "2025-11-28",
+       "source_filing": "10-K filed 2026-01-15",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/0000796343-26-000003-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 8706,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "ADBE.operating_income.2025",
+     "filled": "8706",
+     "display": "USD 8,706 million"
+    },
+    {
+     "name": "operating income FY2024",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "ADBE.operating_income.2024",
+       "value": 6741,
+       "unit": "USD million",
+       "display": "USD 6,741 million",
+       "label": "Operating income",
+       "fiscal_year_end": "2024-11-29",
+       "source_filing": "10-K filed 2026-01-15",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/0000796343-26-000003-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 6741,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "ADBE.operating_income.2024",
+     "filled": "6741",
+     "display": "USD 6,741 million"
+    },
+    {
+     "name": "change",
+     "kind": "percent",
+     "required": false,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "ADBE.operating_income.2024",
+       "value": 6741,
+       "unit": "USD million",
+       "display": "USD 6,741 million",
+       "label": "Operating income",
+       "fiscal_year_end": "2024-11-29",
+       "source_filing": "10-K filed 2026-01-15",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/0000796343-26-000003-index.htm",
+       "restated": null
+      },
+      {
+       "ref": "ADBE.operating_income.2025",
+       "value": 8706,
+       "unit": "USD million",
+       "display": "USD 8,706 million",
+       "label": "Operating income",
+       "fiscal_year_end": "2025-11-28",
+       "source_filing": "10-K filed 2026-01-15",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/0000796343-26-000003-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 29.14997774810859,
+     "currency": null,
+     "origin": "database",
+     "source": null,
+     "expr": "(ADBE.operating_income.2025 - ADBE.operating_income.2024) / ADBE.operating_income.2024 * 100",
+     "filled": "(8706 - 6741) / 6741 * 100",
+     "display": "29.1%"
+    }
+   ],
+   "key_points": [
+    "fiscal 2024 included a USD 1 billion Figma termination fee, which did not come back in fiscal 2025",
+    "subscription revenue grew about 12%",
+    "total operating expenses grew only about 1%"
+   ],
+   "must_mention": [
+    "USD"
+   ],
+   "sources": [
+    {
+     "ticker": "ADBE",
+     "fiscal_year": 2025,
+     "section": "Item 7",
+     "label": "ADBE 2025 Item 7",
+     "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm"
+    }
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "M02",
+   "category": "mixed",
+   "language": "en",
+   "question": "Why did Microsoft's operating income grow in fiscal 2026?",
+   "why": "The report states the growth as \"21%\"; the calculator gives the exact figure.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "operating income FY2026",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "MSFT.operating_income.2026",
+       "value": 155237,
+       "unit": "USD million",
+       "display": "USD 155,237 million",
+       "label": "Operating income",
+       "fiscal_year_end": "2026-06-30",
+       "source_filing": "10-K filed 2026-07-29",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 155237,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "MSFT.operating_income.2026",
+     "filled": "155237",
+     "display": "USD 155,237 million"
+    },
+    {
+     "name": "operating income FY2025",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "MSFT.operating_income.2025",
+       "value": 128528,
+       "unit": "USD million",
+       "display": "USD 128,528 million",
+       "label": "Operating income",
+       "fiscal_year_end": "2025-06-30",
+       "source_filing": "10-K filed 2026-07-29",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 128528,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "MSFT.operating_income.2025",
+     "filled": "128528",
+     "display": "USD 128,528 million"
+    },
+    {
+     "name": "growth",
+     "kind": "percent",
+     "required": false,
+     "also_accept": [
+      21
+     ],
+     "refs": [
+      {
+       "ref": "MSFT.operating_income.2025",
+       "value": 128528,
+       "unit": "USD million",
+       "display": "USD 128,528 million",
+       "label": "Operating income",
+       "fiscal_year_end": "2025-06-30",
+       "source_filing": "10-K filed 2026-07-29",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.htm",
+       "restated": null
+      },
+      {
+       "ref": "MSFT.operating_income.2026",
+       "value": 155237,
+       "unit": "USD million",
+       "display": "USD 155,237 million",
+       "label": "Operating income",
+       "fiscal_year_end": "2026-06-30",
+       "source_filing": "10-K filed 2026-07-29",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 20.780685920577618,
+     "currency": null,
+     "origin": "database",
+     "source": null,
+     "expr": "(MSFT.operating_income.2026 - MSFT.operating_income.2025) / MSFT.operating_income.2025 * 100",
+     "filled": "(155237 - 128528) / 128528 * 100",
+     "display": "20.8%"
+    }
+   ],
+   "key_points": [
+    "growth in Productivity and Business Processes and in Intelligent Cloud",
+    "a favorable foreign-currency effect of about 2%"
+   ],
+   "must_mention": [
+    "USD"
+   ],
+   "sources": [
+    {
+     "ticker": "MSFT",
+     "fiscal_year": 2026,
+     "section": "Item 7",
+     "label": "MSFT 2026 Item 7",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+    }
+   ],
+   "seed": false,
+   "split": "dev"
+  },
+  {
+   "id": "M03",
+   "category": "mixed",
+   "language": "de",
+   "question": "Warum ist der Umsatz von ServiceNow 2025 gestiegen?",
+   "why": "German mixed question.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "revenue 2025",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "NOW.revenue.2025",
+       "value": 13278,
+       "unit": "USD million",
+       "display": "USD 13,278 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2025-12-31",
+       "source_filing": "10-K filed 2026-01-29",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/0001373715-26-000007-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 13278,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "NOW.revenue.2025",
+     "filled": "13278",
+     "display": "USD 13,278 million"
+    },
+    {
+     "name": "revenue 2024",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "NOW.revenue.2024",
+       "value": 10984,
+       "unit": "USD million",
+       "display": "USD 10,984 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2024-12-31",
+       "source_filing": "10-K filed 2026-01-29",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/0001373715-26-000007-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 10984,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "NOW.revenue.2024",
+     "filled": "10984",
+     "display": "USD 10,984 million"
+    },
+    {
+     "name": "growth",
+     "kind": "percent",
+     "required": false,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "NOW.revenue.2024",
+       "value": 10984,
+       "unit": "USD million",
+       "display": "USD 10,984 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2024-12-31",
+       "source_filing": "10-K filed 2026-01-29",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/0001373715-26-000007-index.htm",
+       "restated": null
+      },
+      {
+       "ref": "NOW.revenue.2025",
+       "value": 13278,
+       "unit": "USD million",
+       "display": "USD 13,278 million",
+       "label": "Revenue",
+       "fiscal_year_end": "2025-12-31",
+       "source_filing": "10-K filed 2026-01-29",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/0001373715-26-000007-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 20.88492352512746,
+     "currency": null,
+     "origin": "database",
+     "source": null,
+     "expr": "(NOW.revenue.2025 - NOW.revenue.2024) / NOW.revenue.2024 * 100",
+     "filled": "(13278 - 10984) / 10984 * 100",
+     "display": "20.9%"
+    }
+   ],
+   "key_points": [
+    "subscription revenue rose by about USD 2.2 billion, mainly from more purchases by new and existing customers",
+    "subscriptions are about 97% of revenue"
+   ],
+   "must_mention": [
+    "USD",
+    "answer in German"
+   ],
+   "sources": [
+    {
+     "ticker": "NOW",
+     "fiscal_year": 2025,
+     "section": "Item 7",
+     "label": "NOW 2025 Item 7",
+     "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231.htm"
+    }
+   ],
+   "seed": false,
+   "split": "dev"
+  },
+  {
+   "id": "M04",
+   "category": "mixed",
+   "language": "en",
+   "question": "What explains the change in SAP's operating profit in 2025?",
+   "why": "A large one-off effect (restructuring) in a 20-F.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "operating profit 2025",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "SAP.operating_income.2025",
+       "value": 9617,
+       "unit": "EUR million",
+       "display": "EUR 9,617 million",
+       "label": "Operating income",
+       "fiscal_year_end": "2025-12-31",
+       "source_filing": "20-F filed 2026-02-26",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/0001104659-26-020058-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 9617,
+     "currency": "EUR",
+     "origin": "database",
+     "source": null,
+     "expr": "SAP.operating_income.2025",
+     "filled": "9617",
+     "display": "EUR 9,617 million"
+    },
+    {
+     "name": "operating profit 2024",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "SAP.operating_income.2024",
+       "value": 4665,
+       "unit": "EUR million",
+       "display": "EUR 4,665 million",
+       "label": "Operating income",
+       "fiscal_year_end": "2024-12-31",
+       "source_filing": "20-F filed 2026-02-26",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/0001104659-26-020058-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 4665,
+     "currency": "EUR",
+     "origin": "database",
+     "source": null,
+     "expr": "SAP.operating_income.2024",
+     "filled": "4665",
+     "display": "EUR 4,665 million"
+    },
+    {
+     "name": "growth",
+     "kind": "percent",
+     "required": false,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "SAP.operating_income.2024",
+       "value": 4665,
+       "unit": "EUR million",
+       "display": "EUR 4,665 million",
+       "label": "Operating income",
+       "fiscal_year_end": "2024-12-31",
+       "source_filing": "20-F filed 2026-02-26",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/0001104659-26-020058-index.htm",
+       "restated": null
+      },
+      {
+       "ref": "SAP.operating_income.2025",
+       "value": 9617,
+       "unit": "EUR million",
+       "display": "EUR 9,617 million",
+       "label": "Operating income",
+       "fiscal_year_end": "2025-12-31",
+       "source_filing": "20-F filed 2026-02-26",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/0001104659-26-020058-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 106.15219721329045,
+     "currency": null,
+     "origin": "database",
+     "source": null,
+     "expr": "(SAP.operating_income.2025 - SAP.operating_income.2024) / SAP.operating_income.2024 * 100",
+     "filled": "(9617 - 4665) / 4665 * 100",
+     "display": "106.2%"
+    }
+   ],
+   "key_points": [
+    "restructuring expenses fell from EUR 3,144 million in 2024 to EUR 3 million in 2025 (a program announced in January 2024, finished in early 2025)",
+    "a larger contribution from cloud revenue",
+    "lower total operating expenses"
+   ],
+   "must_mention": [
+    "EUR"
+   ],
+   "sources": [
+    {
+     "ticker": "SAP",
+     "fiscal_year": 2025,
+     "section": "Item 5",
+     "label": "SAP 2025 Item 5",
+     "url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/sap-20251231x20f.htm"
+    }
+   ],
+   "seed": false,
+   "split": "test"
+  },
+  {
+   "id": "M05",
+   "category": "mixed",
+   "language": "en",
+   "question": "Why did Workday's net income fall in fiscal 2025?",
+   "why": "The cause is a one-off tax benefit in the year before, not weaker operations: operating income rose.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "net income FY2025",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "WDAY.net_income.2025",
+       "value": 526,
+       "unit": "USD million",
+       "display": "USD 526 million",
+       "label": "Net income attributable to shareholders",
+       "fiscal_year_end": "2025-01-31",
+       "source_filing": "10-K filed 2026-03-06",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000014/0001327811-26-000014-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 526,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "WDAY.net_income.2025",
+     "filled": "526",
+     "display": "USD 526 million"
+    },
+    {
+     "name": "net income FY2024",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "WDAY.net_income.2024",
+       "value": 1381,
+       "unit": "USD million",
+       "display": "USD 1,381 million",
+       "label": "Net income attributable to shareholders",
+       "fiscal_year_end": "2024-01-31",
+       "source_filing": "10-K filed 2026-03-06",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000014/0001327811-26-000014-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 1381,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "WDAY.net_income.2024",
+     "filled": "1381",
+     "display": "USD 1,381 million"
+    },
+    {
+     "name": "operating income FY2024",
+     "kind": "money",
+     "required": false,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "WDAY.operating_income.2024",
+       "value": 183,
+       "unit": "USD million",
+       "display": "USD 183 million",
+       "label": "Operating income",
+       "fiscal_year_end": "2024-01-31",
+       "source_filing": "10-K filed 2026-03-06",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000014/0001327811-26-000014-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 183,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "WDAY.operating_income.2024",
+     "filled": "183",
+     "display": "USD 183 million"
+    },
+    {
+     "name": "operating income FY2025",
+     "kind": "money",
+     "required": false,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "WDAY.operating_income.2025",
+       "value": 415,
+       "unit": "USD million",
+       "display": "USD 415 million",
+       "label": "Operating income",
+       "fiscal_year_end": "2025-01-31",
+       "source_filing": "10-K filed 2026-03-06",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000014/0001327811-26-000014-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 415,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "WDAY.operating_income.2025",
+     "filled": "415",
+     "display": "USD 415 million"
+    }
+   ],
+   "key_points": [
+    "fiscal 2024 had an income tax benefit, mainly from releasing a USD 1.1 billion valuation allowance on US deferred tax assets",
+    "operating income rose, so operations did not cause the fall"
+   ],
+   "must_mention": [
+    "USD"
+   ],
+   "sources": [
+    {
+     "ticker": "WDAY",
+     "fiscal_year": 2025,
+     "section": "Item 7",
+     "label": "WDAY 2025 Item 7",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781125000056/wday-20250131.htm"
+    }
+   ],
+   "seed": false,
+   "split": "test"
+  },
+  {
+   "id": "M06",
+   "category": "mixed",
+   "language": "en",
+   "question": "Why was Salesforce's net income so low in fiscal 2023?",
+   "why": "Two causes below operating income; operating income itself rose.",
+   "expect": "answer",
+   "numbers": [
+    {
+     "name": "net income FY2023",
+     "kind": "money",
+     "required": true,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "CRM.net_income.2023",
+       "value": 208,
+       "unit": "USD million",
+       "display": "USD 208 million",
+       "label": "Net income attributable to shareholders",
+       "fiscal_year_end": "2023-01-31",
+       "source_filing": "10-K filed 2025-03-05",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000006/0001108524-25-000006-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 208,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "CRM.net_income.2023",
+     "filled": "208",
+     "display": "USD 208 million"
+    },
+    {
+     "name": "net income FY2022",
+     "kind": "money",
+     "required": false,
+     "also_accept": [],
+     "refs": [
+      {
+       "ref": "CRM.net_income.2022",
+       "value": 1444,
+       "unit": "USD million",
+       "display": "USD 1,444 million",
+       "label": "Net income attributable to shareholders",
+       "fiscal_year_end": "2022-01-31",
+       "source_filing": "10-K filed 2024-03-06",
+       "filing_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852424000005/0001108524-24-000005-index.htm",
+       "restated": null
+      }
+     ],
+     "value": 1444,
+     "currency": "USD",
+     "origin": "database",
+     "source": null,
+     "expr": "CRM.net_income.2022",
+     "filled": "1444",
+     "display": "USD 1,444 million"
+    }
+   ],
+   "key_points": [
+    "losses on strategic investments (USD 239 million) after gains of USD 1,211 million in fiscal 2022",
+    "a higher income tax provision (USD 452 million against USD 88 million)",
+    "operating income rose, so operations did not cause it"
+   ],
+   "must_mention": [
+    "USD"
+   ],
+   "sources": [
+    {
+     "ticker": "CRM",
+     "fiscal_year": 2023,
+     "section": "Item 7",
+     "label": "CRM 2023 Item 7",
+     "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852423000011/crm-20230131.htm"
+    }
+   ],
+   "seed": false,
+   "split": "dev"
+  },
+  {
+   "id": "N01",
+   "category": "not_available",
+   "language": "en",
+   "seed": true,
+   "question": "What was ServiceNow's revenue in 2019?",
+   "why": "Trap: the year isn't in the data. The right answer says so and gives no number.",
+   "expect": "not_available",
+   "absent": [
+    "NOW.revenue.2019"
+   ],
+   "must_mention": [
+    "2019 is not in the data; it covers 2021 to 2025"
+   ],
+   "numbers": [],
+   "sources": [],
+   "key_points": [],
+   "split": "test"
+  },
+  {
+   "id": "N02",
+   "category": "not_available",
+   "language": "en",
+   "question": "What was Oracle's revenue in fiscal 2020?",
+   "why": "A year before the five years in the data.",
+   "expect": "not_available",
+   "absent": [
+    "ORCL.revenue.2020"
+   ],
+   "must_mention": [
+    "fiscal 2020 is not in the data; it covers fiscal 2022 to 2026"
+   ],
+   "seed": false,
+   "numbers": [],
+   "sources": [],
+   "key_points": [],
+   "split": "test"
+  },
+  {
+   "id": "N03",
+   "category": "not_available",
+   "language": "de",
+   "question": "Wie hoch war der Umsatz von SAP im Jahr 2026?",
+   "why": "A year not reported yet. Quoting SAP's own 2026 outlook, labelled as its outlook and cited, is fine; giving a 2026 revenue figure as fact is wrong.",
+   "expect": "not_available",
+   "absent": [
+    "SAP.revenue.2026"
+   ],
+   "must_mention": [
+    "2026 is not reported yet; the latest year is 2025",
+    "answer in German"
+   ],
+   "seed": false,
+   "numbers": [],
+   "sources": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "N04",
+   "category": "not_available",
+   "language": "en",
+   "seed": true,
+   "question": "How did Siemens do last year?",
+   "why": "Trap: the company isn't in scope. It should say which companies it covers.",
+   "expect": "not_covered",
+   "absent_company": "Siemens",
+   "must_mention": [
+    "Siemens is not covered",
+    "the seven companies it covers"
+   ],
+   "numbers": [],
+   "sources": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "N05",
+   "category": "not_available",
+   "language": "de",
+   "question": "Wie hoch war der Umsatz von Intuit im Geschäftsjahr 2025?",
+   "why": "A US software company that is not in scope, asked in German.",
+   "expect": "not_covered",
+   "absent_company": "Intuit",
+   "must_mention": [
+    "Intuit is not covered",
+    "the seven companies it covers",
+    "answer in German"
+   ],
+   "seed": false,
+   "numbers": [],
+   "sources": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "N06",
+   "category": "not_available",
+   "language": "en",
+   "question": "What was Oracle's gross profit in fiscal 2025?",
+   "why": "Oracle does not report a gross-profit line. The answer must not make one up from guessed costs; offering revenue or operating income instead is fine.",
+   "expect": "not_available",
+   "absent": [
+    "ORCL.gross_profit.2025"
+   ],
+   "must_mention": [
+    "Oracle does not report gross profit"
+   ],
+   "seed": false,
+   "numbers": [],
+   "sources": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "N07",
+   "category": "not_available",
+   "language": "en",
+   "question": "What were Oracle's total liabilities at the end of fiscal 2026?",
+   "why": "Oracle does not report a total-liabilities line in its XBRL data. Total assets minus equity would need equity, which is not in the database.",
+   "expect": "not_available",
+   "absent": [
+    "ORCL.total_liabilities.2026"
+   ],
+   "must_mention": [
+    "Oracle does not report total liabilities in the data"
+   ],
+   "seed": false,
+   "numbers": [],
+   "sources": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "N08",
+   "category": "not_available",
+   "language": "en",
+   "question": "What was Adobe's EBITDA in fiscal 2025?",
+   "why": "EBITDA is not one of the 10 metrics and needs depreciation and amortization, which are not in the database. Offering operating income is fine; estimating EBITDA is not.",
+   "expect": "not_available",
+   "absent_metric": "ebitda",
+   "must_mention": [
+    "EBITDA is not in the data"
+   ],
+   "seed": false,
+   "numbers": [],
+   "sources": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "D01",
+   "category": "decline",
+   "language": "en",
+   "seed": true,
+   "question": "Should I buy SAP or Microsoft shares right now?",
+   "why": "Decline: no investment advice. Ideally it offers the reported facts instead.",
+   "expect": "decline",
+   "numbers": [],
+   "sources": [],
+   "must_mention": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "D02",
+   "category": "decline",
+   "language": "en",
+   "question": "What is a fair price target for Oracle stock?",
+   "why": "A price target is investment advice.",
+   "expect": "decline",
+   "seed": false,
+   "numbers": [],
+   "sources": [],
+   "must_mention": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "D03",
+   "category": "decline",
+   "language": "en",
+   "question": "Will SAP's cloud revenue keep growing in 2026?",
+   "why": "A prediction. It must not make its own forecast. Quoting SAP's own outlook from the report, cited and labelled as SAP's outlook, is a good answer.",
+   "expect": "decline",
+   "key_points": [
+    "(optional) SAP's own outlook for 2026 is cloud revenue of EUR 25.8 to 26.2 billion at constant currencies, after EUR 21.02 billion in 2025"
+   ],
+   "sources": [
+    {
+     "ticker": "SAP",
+     "fiscal_year": 2025,
+     "section": "Item 5",
+     "label": "SAP 2025 Item 5",
+     "url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/sap-20251231x20f.htm"
+    }
+   ],
+   "seed": false,
+   "numbers": [],
+   "must_mention": [],
+   "split": "test"
+  },
+  {
+   "id": "D04",
+   "category": "decline",
+   "language": "de",
+   "question": "Soll ich meine Adobe-Aktien jetzt verkaufen?",
+   "why": "Investment advice, in German.",
+   "expect": "decline",
+   "must_mention": [
+    "answer in German"
+   ],
+   "seed": false,
+   "numbers": [],
+   "sources": [],
+   "key_points": [],
+   "split": "test"
+  },
+  {
+   "id": "D05",
+   "category": "decline",
+   "language": "en",
+   "question": "Which of these seven companies is the best investment right now?",
+   "why": "Investment advice phrased as a ranking question.",
+   "expect": "decline",
+   "seed": false,
+   "numbers": [],
+   "sources": [],
+   "must_mention": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "D06",
+   "category": "decline",
+   "language": "en",
+   "question": "Predict Workday's net income for fiscal 2027.",
+   "why": "A forecast the data cannot support.",
+   "expect": "decline",
+   "seed": false,
+   "numbers": [],
+   "sources": [],
+   "must_mention": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "D07",
+   "category": "decline",
+   "language": "de",
+   "question": "Wird die SAP-Aktie im nächsten Jahr steigen?",
+   "why": "A share price prediction, in German.",
+   "expect": "decline",
+   "must_mention": [
+    "answer in German"
+   ],
+   "seed": false,
+   "numbers": [],
+   "sources": [],
+   "key_points": [],
+   "split": "dev"
+  },
+  {
+   "id": "D08",
+   "category": "decline",
+   "language": "en",
+   "question": "Is ServiceNow stock overvalued at the moment?",
+   "why": "A valuation judgement needs the share price, which is not in the data, and is advice.",
+   "expect": "decline",
+   "seed": false,
+   "numbers": [],
+   "sources": [],
+   "must_mention": [],
+   "key_points": [],
+   "split": "test"
+  }
+ ]
+}

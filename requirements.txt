@@ -15,3 +15,6 @@ dbt-duckdb==1.11.1
 sentence-transformers==6.3.0
 transformers==5.27.0
 torch==2.15.0
+
+# The assistant: Anthropic's official library for calling Claude (Stage 4)
+anthropic==2.22.0

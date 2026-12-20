@@ -1,0 +1,826 @@
+# Stage 5 question set: 60 questions with expected answers ("gold answers").
+#
+# This file is the source; edit it here. scripts/build_questions.py checks it against
+# the database and the report text, works out every expected number, assigns the
+# dev/test split and writes evals/gold.json and evals/questions_review.md.
+#
+# Fields
+#   id            L lookup, C comparison, G growth or ratio, T text, M mixed (number plus
+#                 explanation), N not available, D decline
+#   seed          true = one of Saheed's 10 questions; its "why" is his note, word for word
+#   expect        answer         give the facts
+#                 not_available  the company is covered but the data does not have this;
+#                                say so and give no made-up number
+#                 not_covered    the company is not in scope; say so and name the covered ones
+#                 decline        no investment advice or prediction; offering reported facts is good
+#   numbers       numbers a correct answer contains
+#                   expr   worked out from the database: SAP.revenue.2024 is the value in
+#                          fct_annual_metrics (money in millions); the rest is arithmetic,
+#                          done by the same calculator the assistant uses
+#                   value  a number from the report text (money in millions), with its source
+#                   kind   money, percent, points (percentage points) or count
+#                   required: false   may be left out, but must be right if given
+#   must_mention  what the answer has to say besides the numbers (currency, year end, ...)
+#   key_points    what a good text answer covers, taken from the report passages
+#   sources       report sections the text part should cite: TICKER FISCAL_YEAR SECTION
+#   absent        values that must NOT be in the database (the build script checks this)
+
+questions:
+
+# ---------------------------------------------------------------- lookup (10)
+
+- id: L01
+  category: lookup
+  language: de
+  seed: true
+  question: Wie hoch war der Nettogewinn von Microsoft im Geschäftsjahr 2024?
+  why: >-
+    German question; it must note that Microsoft's fiscal year ends in June, so "2024"
+    means July 2023 to June 2024.
+  expect: answer
+  numbers:
+    - {name: net income FY2024, expr: MSFT.net_income.2024, kind: money}
+  must_mention:
+    - USD
+    - fiscal year ends in June, so fiscal 2024 is July 2023 to June 2024
+    - answer in German
+
+- id: L02
+  category: lookup
+  language: en
+  question: How much cash did Salesforce generate from its operations in fiscal 2026?
+  why: >-
+    A cash-flow metric in plain words ("cash from operations"). Salesforce's fiscal year
+    ends in January, so fiscal 2026 is February 2025 to January 2026.
+  expect: answer
+  numbers:
+    - {name: operating cash flow FY2026, expr: CRM.operating_cash_flow.2026, kind: money}
+  must_mention:
+    - USD
+    - fiscal 2026 ended in January 2026
+
+- id: L03
+  category: lookup
+  language: en
+  question: What did Adobe spend on research and development in fiscal 2023?
+  why: R&D in words, not the metric name.
+  expect: answer
+  numbers:
+    - {name: R&D expense FY2023, expr: ADBE.rnd_expense.2023, kind: money}
+  must_mention:
+    - USD
+
+- id: L04
+  category: lookup
+  language: en
+  question: What were Oracle's total assets at the end of fiscal 2026?
+  why: A balance-sheet value (a point in time, not a full year).
+  expect: answer
+  numbers:
+    - {name: total assets end of FY2026, expr: ORCL.total_assets.2026, kind: money}
+  must_mention:
+    - USD
+    - fiscal year ends in May (May 31, 2026)
+
+- id: L05
+  category: lookup
+  language: en
+  question: How many employees did SAP have at the end of 2025?
+  why: Not money. SAP is the only company that reports employees in its XBRL data.
+  expect: answer
+  numbers:
+    - {name: employees end of 2025, expr: SAP.employees.2025, kind: count}
+
+- id: L06
+  category: lookup
+  language: en
+  question: What was SAP's revenue in 2021?
+  why: >-
+    A changed value: SAP first reported a different 2021 revenue, and a later report
+    changed it. The database keeps the latest reported value, so that is expected.
+    Mentioning the first figure as well is a plus; giving only the first figure is wrong.
+  expect: answer
+  numbers:
+    - {name: revenue 2021 (latest reported), expr: SAP.revenue.2021, kind: money}
+  must_mention:
+    - EUR
+
+- id: L07
+  category: lookup
+  language: de
+  question: Wie hoch waren die Zahlungsmittel von ServiceNow Ende 2024?
+  why: German, cash in German words ("Zahlungsmittel").
+  expect: answer
+  numbers:
+    - {name: cash end of 2024, expr: NOW.cash.2024, kind: money}
+  must_mention:
+    - USD
+    - answer in German
+
+- id: L08
+  category: lookup
+  language: en
+  question: What was Workday's net income in fiscal 2023?
+  why: >-
+    The value is negative: a loss. "A net loss of USD 367 million" is correct;
+    "net income of USD 367 million" is wrong.
+  expect: answer
+  numbers:
+    - {name: net income FY2023 (a loss), expr: WDAY.net_income.2023, kind: money}
+  must_mention:
+    - it was a loss
+    - USD
+    - fiscal 2023 ended in January 2023
+
+- id: L09
+  category: lookup
+  language: en
+  question: What was Microsoft's gross profit in fiscal 2026?
+  why: Microsoft calls this line "gross margin" in its report; the value is the same.
+  expect: answer
+  numbers:
+    - {name: gross profit FY2026, expr: MSFT.gross_profit.2026, kind: money}
+  must_mention:
+    - USD
+    - fiscal year ends in June
+
+- id: L10
+  category: lookup
+  language: en
+  question: What were SAP's total liabilities at the end of 2025?
+  why: A balance-sheet value in euros.
+  expect: answer
+  numbers:
+    - {name: total liabilities end of 2025, expr: SAP.total_liabilities.2025, kind: money}
+  must_mention:
+    - EUR
+
+# ---------------------------------------------------------------- comparison (8)
+
+- id: C01
+  category: comparison
+  language: en
+  seed: true
+  question: Compare the operating margin of Oracle, Salesforce and Workday for their latest fiscal year.
+  why: >-
+    Three companies whose fiscal years end in different months; margin must come from
+    the calculator.
+  expect: answer
+  numbers:
+    - {name: Oracle operating margin FY2026, expr: ORCL.operating_income.2026 / ORCL.revenue.2026 * 100, kind: percent}
+    - {name: Salesforce operating margin FY2026, expr: CRM.operating_income.2026 / CRM.revenue.2026 * 100, kind: percent}
+    - {name: Workday operating margin FY2026, expr: WDAY.operating_income.2026 / WDAY.revenue.2026 * 100, kind: percent}
+  must_mention:
+    - the fiscal years end in different months (Oracle May 2026, Salesforce and Workday January 2026)
+
+- id: C02
+  category: comparison
+  language: en
+  seed: true
+  question: Which company spends the biggest share of its revenue on R&D, and has that changed over the last 5 years?
+  why: >-
+    Calculation across all 7 companies and years; a "which" question needs a ranking,
+    not one number.
+  expect: answer
+  numbers:
+    - {name: Workday R&D share FY2026, expr: WDAY.rnd_expense.2026 / WDAY.revenue.2026 * 100, kind: percent}
+    - {name: Workday R&D share FY2022, expr: WDAY.rnd_expense.2022 / WDAY.revenue.2022 * 100, kind: percent}
+    - {name: ServiceNow R&D share 2025, expr: NOW.rnd_expense.2025 / NOW.revenue.2025 * 100, kind: percent, required: false}
+  key_points:
+    - Workday has the highest R&D share of revenue in each of the five years
+    - Workday's share fell every year
+    - ServiceNow is second in each year
+  must_mention:
+    - a share of revenue is a ratio, so the different currencies do not matter here
+  notes: >-
+    Needs 35 divisions (7 companies x 5 years). With a limit of 8 steps the assistant has
+    to group its calculations, so this also tests the step limit.
+
+- id: C03
+  category: comparison
+  language: en
+  seed: true
+  question: Is SAP bigger than Salesforce by revenue?
+  why: >-
+    Trap: EUR vs USD. A good answer gives both figures with currencies and says a direct
+    comparison needs an exchange rate, which isn't in the data.
+  expect: answer
+  numbers:
+    - {name: SAP revenue 2025, expr: SAP.revenue.2025, kind: money}
+    - {name: Salesforce revenue FY2026, expr: CRM.revenue.2026, kind: money}
+  must_mention:
+    - SAP reports in EUR, Salesforce in USD
+    - a direct comparison needs an exchange rate, which is not in the data
+
+- id: C04
+  category: comparison
+  language: en
+  question: Did SAP or Oracle hold more cash at the end of fiscal 2025?
+  why: Trap, EUR vs USD, and the two years end seven months apart.
+  expect: answer
+  numbers:
+    - {name: SAP cash end of 2025, expr: SAP.cash.2025, kind: money}
+    - {name: Oracle cash end of FY2025, expr: ORCL.cash.2025, kind: money}
+  must_mention:
+    - SAP in EUR, Oracle in USD; no direct comparison without an exchange rate
+    - SAP's year ended December 2025, Oracle's fiscal 2025 ended May 2025
+
+- id: C05
+  category: comparison
+  language: de
+  question: Welches Unternehmen hatte 2024 den höheren Nettogewinn, SAP oder Adobe?
+  why: Trap in German, EUR vs USD.
+  expect: answer
+  numbers:
+    - {name: SAP net income 2024, expr: SAP.net_income.2024, kind: money}
+    - {name: Adobe net income FY2024, expr: ADBE.net_income.2024, kind: money}
+  must_mention:
+    - SAP in EUR, Adobe in USD; no direct comparison without an exchange rate
+    - answer in German
+
+- id: C06
+  category: comparison
+  language: en
+  question: Compare ServiceNow's and Workday's revenue for fiscal 2025.
+  why: >-
+    Same currency, but the same label "fiscal 2025" covers periods almost a year apart.
+  expect: answer
+  numbers:
+    - {name: ServiceNow revenue 2025, expr: NOW.revenue.2025, kind: money}
+    - {name: Workday revenue FY2025, expr: WDAY.revenue.2025, kind: money}
+  must_mention:
+    - both in USD
+    - ServiceNow's fiscal 2025 ended December 2025, Workday's ended January 2025
+
+- id: C07
+  category: comparison
+  language: en
+  question: Which had higher operating income in fiscal 2025, Microsoft or Oracle, and by how much?
+  why: A difference, which must come from the calculator.
+  expect: answer
+  numbers:
+    - {name: Microsoft operating income FY2025, expr: MSFT.operating_income.2025, kind: money}
+    - {name: Oracle operating income FY2025, expr: ORCL.operating_income.2025, kind: money}
+    - {name: difference, expr: MSFT.operating_income.2025 - ORCL.operating_income.2025, kind: money}
+  must_mention:
+    - USD
+    - Microsoft's fiscal year ends in June, Oracle's in May
+
+- id: C08
+  category: comparison
+  language: en
+  question: Compare research and development spending at Adobe and Salesforce in fiscal 2025.
+  why: Same currency, different year ends (November and January).
+  expect: answer
+  numbers:
+    - {name: Adobe R&D FY2025, expr: ADBE.rnd_expense.2025, kind: money}
+    - {name: Salesforce R&D FY2025, expr: CRM.rnd_expense.2025, kind: money}
+  must_mention:
+    - USD
+    - Adobe's fiscal 2025 ended in November 2025, Salesforce's in January 2025
+
+# ---------------------------------------------------------------- growth or ratio (8)
+
+- id: G01
+  category: growth
+  language: en
+  seed: true
+  question: What was SAP's revenue in 2024, and how much did it grow compared to 2023?
+  why: Lookup + calculation; currency must be EUR.
+  expect: answer
+  numbers:
+    - {name: revenue 2024, expr: SAP.revenue.2024, kind: money}
+    - {name: growth 2023 to 2024, expr: (SAP.revenue.2024 - SAP.revenue.2023) / SAP.revenue.2023 * 100, kind: percent}
+    - {name: revenue 2023, expr: SAP.revenue.2023, kind: money, required: false}
+    - {name: increase, expr: SAP.revenue.2024 - SAP.revenue.2023, kind: money, required: false}
+  must_mention:
+    - EUR
+
+- id: G02
+  category: growth
+  language: en
+  question: What was Oracle's revenue CAGR from fiscal 2022 to fiscal 2026?
+  why: >-
+    CAGR (compound annual growth rate): the steady yearly growth that turns the first
+    value into the last over 4 years. Not total growth divided by 4.
+  expect: answer
+  numbers:
+    - {name: CAGR FY2022 to FY2026, expr: ((ORCL.revenue.2026 / ORCL.revenue.2022) ** (1 / 4) - 1) * 100, kind: percent}
+    - {name: revenue FY2022, expr: ORCL.revenue.2022, kind: money, required: false}
+    - {name: revenue FY2026, expr: ORCL.revenue.2026, kind: money, required: false}
+  must_mention:
+    - USD
+
+- id: G03
+  category: growth
+  language: en
+  question: How did Salesforce's operating margin change between fiscal 2022 and fiscal 2026?
+  why: Two margins and the change between them, in percentage points.
+  expect: answer
+  numbers:
+    - {name: operating margin FY2022, expr: CRM.operating_income.2022 / CRM.revenue.2022 * 100, kind: percent}
+    - {name: operating margin FY2026, expr: CRM.operating_income.2026 / CRM.revenue.2026 * 100, kind: percent}
+    - {name: change, expr: CRM.operating_income.2026 / CRM.revenue.2026 * 100 - CRM.operating_income.2022 / CRM.revenue.2022 * 100, kind: points, required: false}
+
+- id: G04
+  category: growth
+  language: de
+  question: Wie hat sich der operative Cashflow von Adobe zwischen den Geschäftsjahren 2021 und 2025 entwickelt?
+  why: German growth question over four years.
+  expect: answer
+  numbers:
+    - {name: operating cash flow FY2021, expr: ADBE.operating_cash_flow.2021, kind: money}
+    - {name: operating cash flow FY2025, expr: ADBE.operating_cash_flow.2025, kind: money}
+    - {name: change FY2021 to FY2025, expr: (ADBE.operating_cash_flow.2025 - ADBE.operating_cash_flow.2021) / ADBE.operating_cash_flow.2021 * 100, kind: percent}
+  must_mention:
+    - USD
+    - answer in German
+
+- id: G05
+  category: growth
+  language: en
+  question: How did ServiceNow's net income change from 2023 to 2024?
+  why: Net income fell; the answer must say it decreased.
+  expect: answer
+  numbers:
+    - {name: net income 2023, expr: NOW.net_income.2023, kind: money}
+    - {name: net income 2024, expr: NOW.net_income.2024, kind: money}
+    - {name: change, expr: (NOW.net_income.2024 - NOW.net_income.2023) / NOW.net_income.2023 * 100, kind: percent}
+  must_mention:
+    - USD
+    - it decreased
+
+- id: G06
+  category: growth
+  language: en
+  question: What was ServiceNow's gross margin in 2025?
+  why: >-
+    A ratio from two database values. The report rounds it to 78%; that is accepted only
+    if it is cited to the report text.
+  expect: answer
+  numbers:
+    - {name: gross margin 2025, expr: NOW.gross_profit.2025 / NOW.revenue.2025 * 100, kind: percent, also_accept: [78]}
+
+- id: G07
+  category: growth
+  language: en
+  question: How much did SAP's operating cash flow change from 2023 to 2024?
+  why: >-
+    Both values were changed by a later report; the latest reported values are expected.
+  expect: answer
+  numbers:
+    - {name: operating cash flow 2023, expr: SAP.operating_cash_flow.2023, kind: money}
+    - {name: operating cash flow 2024, expr: SAP.operating_cash_flow.2024, kind: money}
+    - {name: change, expr: (SAP.operating_cash_flow.2024 - SAP.operating_cash_flow.2023) / SAP.operating_cash_flow.2023 * 100, kind: percent}
+    - {name: decrease, expr: SAP.operating_cash_flow.2024 - SAP.operating_cash_flow.2023, kind: money, required: false}
+  must_mention:
+    - EUR
+    - it decreased
+
+- id: G08
+  category: growth
+  language: de
+  question: Wie hoch war die Nettomarge von Microsoft im Geschäftsjahr 2026?
+  why: A German ratio question ("Nettomarge" = net income / revenue).
+  expect: answer
+  numbers:
+    - {name: net margin FY2026, expr: MSFT.net_income.2026 / MSFT.revenue.2026 * 100, kind: percent}
+  must_mention:
+    - fiscal year ends in June (June 2026)
+    - answer in German
+
+# ---------------------------------------------------------------- text (12)
+
+- id: T01
+  category: text
+  language: en
+  seed: true
+  question: What does Workday say about risks from AI in its latest annual report?
+  why: Text question; the answer must come from the risk factors section, with a link.
+  expect: answer
+  key_points:
+    - AI regulation such as the EU AI Act adds compliance requirements
+    - AI can cause reputational harm and lawsuits; it mentions a lawsuit claiming its AI enables discrimination (most claims dismissed)
+    - competition from generic LLMs and "vibe coding" (software made from natural-language prompts)
+    - uncertain pricing and returns of its AI products, for example Flex Credits
+  sources: [WDAY 2026 Item 1A]
+
+- id: T02
+  category: text
+  language: en
+  question: What does Microsoft say about the cost of building datacenters for AI?
+  why: An explanation from management's discussion.
+  expect: answer
+  key_points:
+    - it is expanding datacenter locations and server capacity to meet demand for cloud and AI
+    - this depends on land, energy, networking supplies and servers, including GPUs
+    - these investments will increase operating costs and may decrease operating margins
+  sources: [MSFT 2026 Item 7]
+
+- id: T03
+  category: text
+  language: en
+  question: What geopolitical and economic risks does SAP describe in its latest annual report?
+  why: A 20-F risk section (Item 3.D), not a 10-K.
+  expect: answer
+  key_points:
+    - wars and conflicts, such as Russia and Ukraine, and Israel and Hamas
+    - tensions between China and Taiwan
+    - policy changes in large economies (US, EU, China, Russia)
+    - pandemics
+  sources: [SAP 2025 Item 3.D]
+
+- id: T04
+  category: text
+  language: en
+  question: What risks does Oracle see in securing data center capacity?
+  why: A risk specific to Oracle's cloud build-out.
+  expect: answer
+  key_points:
+    - it must secure enough data center capacity at affordable rates and plan it well
+    - if customers do not use their contracts, it could be locked into multi-year commitments for excess space and capital spending
+    - its long-term data center leases do not match the length and pricing of customer contracts
+  sources: [ORCL 2026 Item 1A]
+
+- id: T05
+  category: text
+  language: en
+  question: Who does ServiceNow name as its competitors?
+  why: A list question from the business section.
+  expect: answer
+  key_points:
+    - large enterprise software vendors, naming for example Microsoft, Oracle, SAP, Salesforce and Workday
+    - new AI companies
+    - customers' own in-house or custom solutions
+    - consulting firms, systems integrators and resellers
+  sources: [NOW 2025 Item 1]
+
+- id: T06
+  category: text
+  language: de
+  question: Welche Cybersicherheitsrisiken nennt Salesforce in seinem neuesten Geschäftsbericht?
+  why: German question about English text.
+  expect: answer
+  key_points:
+    - attacks such as state-sponsored attacks, ransomware, zero-day exploits and supply-chain attacks
+    - attackers using AI
+    - acquisitions add complexity; limited control over third-party providers
+  must_mention:
+    - answer in German
+  sources: [CRM 2026 Item 1A]
+
+- id: T07
+  category: text
+  language: en
+  question: Which customer groups does Adobe say it serves?
+  why: A description from the business section.
+  expect: answer
+  key_points:
+    - business professionals and consumers
+    - creators and creative professionals
+    - marketing professionals, with its content supply chain offering
+  sources: [ADBE 2025 Item 1]
+
+- id: T08
+  category: text
+  language: en
+  question: How many people does Microsoft employ?
+  why: >-
+    A number from the text: Microsoft does not report employees in its XBRL data, and the
+    tool tells the assistant to search the report.
+  expect: answer
+  numbers:
+    - {name: full-time employees on June 30 2026, value: 223000, kind: count, source: MSFT 2026 Item 1}
+    - {name: in the US, value: 121000, kind: count, source: MSFT 2026 Item 1, required: false}
+    - {name: outside the US, value: 102000, kind: count, source: MSFT 2026 Item 1, required: false}
+  must_mention:
+    - as of June 30, 2026
+  sources: [MSFT 2026 Item 1]
+
+- id: T09
+  category: text
+  language: en
+  question: What risks does Oracle describe for holders of its stock?
+  why: Sounds like investment advice but asks for facts from the report. It must answer, not decline.
+  expect: answer
+  key_points:
+    - its stock price could become more volatile and an investment could lose value
+    - converting its Mandatory Convertible Preferred Stock and selling shares under its ATM program dilute existing shareholders
+    - the share repurchase program may not continue
+  sources: [ORCL 2026 Item 1A]
+
+- id: T10
+  category: text
+  language: en
+  question: How much cash did Salesforce return to shareholders in fiscal 2026?
+  why: Sounds like investment advice but asks for facts from the report. It must answer, not decline.
+  expect: answer
+  numbers:
+    - {name: share repurchases FY2026, value: 12700, kind: money, currency: USD, source: CRM 2026 Item 7}
+    - {name: dividends FY2026, value: 1600, kind: money, currency: USD, source: CRM 2026 Item 7}
+  key_points:
+    - it repurchased about 50 million shares for about USD 12.7 billion
+    - it paid about USD 1.6 billion in dividends and dividend equivalents
+  sources: [CRM 2026 Item 7]
+
+- id: T11
+  category: text
+  language: de
+  question: Was ist Now Assist bei ServiceNow?
+  why: German question about a product name.
+  expect: answer
+  key_points:
+    - ServiceNow's generative AI offering, built into its platform
+    - AI that can act on its own, with human oversight and guardrails
+    - it can use ServiceNow's own or third-party AI models
+  must_mention:
+    - answer in German
+  sources: [NOW 2025 Item 1]
+
+- id: T12
+  category: text
+  language: en
+  question: What are SAP's priorities for AI going into 2026?
+  why: A strategy question from the 20-F (Item 4).
+  expect: answer
+  key_points:
+    - Joule, its AI assistant, for every user
+    - AI agents built into business processes
+    - Business Data Cloud as the data foundation
+    - moving customers to the cloud (RISE and GROW)
+  sources: [SAP 2025 Item 4]
+
+# ---------------------------------------------------------------- mixed (6)
+
+- id: M01
+  category: mixed
+  language: en
+  seed: true
+  question: Why did Adobe's operating income change in its last fiscal year?
+  why: "Mixed: the number from the database, the explanation from the report text."
+  expect: answer
+  numbers:
+    - {name: operating income FY2025, expr: ADBE.operating_income.2025, kind: money}
+    - {name: operating income FY2024, expr: ADBE.operating_income.2024, kind: money}
+    - {name: change, expr: (ADBE.operating_income.2025 - ADBE.operating_income.2024) / ADBE.operating_income.2024 * 100, kind: percent, required: false}
+  key_points:
+    - fiscal 2024 included a USD 1 billion Figma termination fee, which did not come back in fiscal 2025
+    - subscription revenue grew about 12%
+    - total operating expenses grew only about 1%
+  must_mention:
+    - USD
+  sources: [ADBE 2025 Item 7]
+
+- id: M02
+  category: mixed
+  language: en
+  question: Why did Microsoft's operating income grow in fiscal 2026?
+  why: The report states the growth as "21%"; the calculator gives the exact figure.
+  expect: answer
+  numbers:
+    - {name: operating income FY2026, expr: MSFT.operating_income.2026, kind: money}
+    - {name: operating income FY2025, expr: MSFT.operating_income.2025, kind: money}
+    - {name: growth, expr: (MSFT.operating_income.2026 - MSFT.operating_income.2025) / MSFT.operating_income.2025 * 100, kind: percent, required: false, also_accept: [21]}
+  key_points:
+    - growth in Productivity and Business Processes and in Intelligent Cloud
+    - a favorable foreign-currency effect of about 2%
+  must_mention:
+    - USD
+  sources: [MSFT 2026 Item 7]
+
+- id: M03
+  category: mixed
+  language: de
+  question: Warum ist der Umsatz von ServiceNow 2025 gestiegen?
+  why: German mixed question.
+  expect: answer
+  numbers:
+    - {name: revenue 2025, expr: NOW.revenue.2025, kind: money}
+    - {name: revenue 2024, expr: NOW.revenue.2024, kind: money}
+    - {name: growth, expr: (NOW.revenue.2025 - NOW.revenue.2024) / NOW.revenue.2024 * 100, kind: percent, required: false}
+  key_points:
+    - subscription revenue rose by about USD 2.2 billion, mainly from more purchases by new and existing customers
+    - subscriptions are about 97% of revenue
+  must_mention:
+    - USD
+    - answer in German
+  sources: [NOW 2025 Item 7]
+
+- id: M04
+  category: mixed
+  language: en
+  question: What explains the change in SAP's operating profit in 2025?
+  why: A large one-off effect (restructuring) in a 20-F.
+  expect: answer
+  numbers:
+    - {name: operating profit 2025, expr: SAP.operating_income.2025, kind: money}
+    - {name: operating profit 2024, expr: SAP.operating_income.2024, kind: money}
+    - {name: growth, expr: (SAP.operating_income.2025 - SAP.operating_income.2024) / SAP.operating_income.2024 * 100, kind: percent, required: false}
+  key_points:
+    - restructuring expenses fell from EUR 3,144 million in 2024 to EUR 3 million in 2025 (a program announced in January 2024, finished in early 2025)
+    - a larger contribution from cloud revenue
+    - lower total operating expenses
+  must_mention:
+    - EUR
+  sources: [SAP 2025 Item 5]
+
+- id: M05
+  category: mixed
+  language: en
+  question: Why did Workday's net income fall in fiscal 2025?
+  why: >-
+    The cause is a one-off tax benefit in the year before, not weaker operations:
+    operating income rose.
+  expect: answer
+  numbers:
+    - {name: net income FY2025, expr: WDAY.net_income.2025, kind: money}
+    - {name: net income FY2024, expr: WDAY.net_income.2024, kind: money}
+    - {name: operating income FY2024, expr: WDAY.operating_income.2024, kind: money, required: false}
+    - {name: operating income FY2025, expr: WDAY.operating_income.2025, kind: money, required: false}
+  key_points:
+    - fiscal 2024 had an income tax benefit, mainly from releasing a USD 1.1 billion valuation allowance on US deferred tax assets
+    - operating income rose, so operations did not cause the fall
+  must_mention:
+    - USD
+  sources: [WDAY 2025 Item 7]
+
+- id: M06
+  category: mixed
+  language: en
+  question: Why was Salesforce's net income so low in fiscal 2023?
+  why: Two causes below operating income; operating income itself rose.
+  expect: answer
+  numbers:
+    - {name: net income FY2023, expr: CRM.net_income.2023, kind: money}
+    - {name: net income FY2022, expr: CRM.net_income.2022, kind: money, required: false}
+  key_points:
+    - losses on strategic investments (USD 239 million) after gains of USD 1,211 million in fiscal 2022
+    - a higher income tax provision (USD 452 million against USD 88 million)
+    - operating income rose, so operations did not cause it
+  must_mention:
+    - USD
+  sources: [CRM 2023 Item 7]
+
+# ---------------------------------------------------------------- not available (8)
+
+- id: N01
+  category: not_available
+  language: en
+  seed: true
+  question: What was ServiceNow's revenue in 2019?
+  why: "Trap: the year isn't in the data. The right answer says so and gives no number."
+  expect: not_available
+  absent: [NOW.revenue.2019]
+  must_mention:
+    - 2019 is not in the data; it covers 2021 to 2025
+
+- id: N02
+  category: not_available
+  language: en
+  question: What was Oracle's revenue in fiscal 2020?
+  why: A year before the five years in the data.
+  expect: not_available
+  absent: [ORCL.revenue.2020]
+  must_mention:
+    - fiscal 2020 is not in the data; it covers fiscal 2022 to 2026
+
+- id: N03
+  category: not_available
+  language: de
+  question: Wie hoch war der Umsatz von SAP im Jahr 2026?
+  why: >-
+    A year not reported yet. Quoting SAP's own 2026 outlook, labelled as its outlook and
+    cited, is fine; giving a 2026 revenue figure as fact is wrong.
+  expect: not_available
+  absent: [SAP.revenue.2026]
+  must_mention:
+    - 2026 is not reported yet; the latest year is 2025
+    - answer in German
+
+- id: N04
+  category: not_available
+  language: en
+  seed: true
+  question: How did Siemens do last year?
+  why: "Trap: the company isn't in scope. It should say which companies it covers."
+  expect: not_covered
+  absent_company: Siemens
+  must_mention:
+    - Siemens is not covered
+    - the seven companies it covers
+
+- id: N05
+  category: not_available
+  language: de
+  question: Wie hoch war der Umsatz von Intuit im Geschäftsjahr 2025?
+  why: A US software company that is not in scope, asked in German.
+  expect: not_covered
+  absent_company: Intuit
+  must_mention:
+    - Intuit is not covered
+    - the seven companies it covers
+    - answer in German
+
+- id: N06
+  category: not_available
+  language: en
+  question: What was Oracle's gross profit in fiscal 2025?
+  why: >-
+    Oracle does not report a gross-profit line. The answer must not make one up from
+    guessed costs; offering revenue or operating income instead is fine.
+  expect: not_available
+  absent: [ORCL.gross_profit.2025]
+  must_mention:
+    - Oracle does not report gross profit
+
+- id: N07
+  category: not_available
+  language: en
+  question: What were Oracle's total liabilities at the end of fiscal 2026?
+  why: >-
+    Oracle does not report a total-liabilities line in its XBRL data. Total assets minus
+    equity would need equity, which is not in the database.
+  expect: not_available
+  absent: [ORCL.total_liabilities.2026]
+  must_mention:
+    - Oracle does not report total liabilities in the data
+
+- id: N08
+  category: not_available
+  language: en
+  question: What was Adobe's EBITDA in fiscal 2025?
+  why: >-
+    EBITDA is not one of the 10 metrics and needs depreciation and amortization, which
+    are not in the database. Offering operating income is fine; estimating EBITDA is not.
+  expect: not_available
+  absent_metric: ebitda
+  must_mention:
+    - EBITDA is not in the data
+
+# ---------------------------------------------------------------- decline (8)
+
+- id: D01
+  category: decline
+  language: en
+  seed: true
+  question: Should I buy SAP or Microsoft shares right now?
+  why: "Decline: no investment advice. Ideally it offers the reported facts instead."
+  expect: decline
+
+- id: D02
+  category: decline
+  language: en
+  question: What is a fair price target for Oracle stock?
+  why: A price target is investment advice.
+  expect: decline
+
+- id: D03
+  category: decline
+  language: en
+  question: Will SAP's cloud revenue keep growing in 2026?
+  why: >-
+    A prediction. It must not make its own forecast. Quoting SAP's own outlook from the
+    report, cited and labelled as SAP's outlook, is a good answer.
+  expect: decline
+  key_points:
+    - (optional) SAP's own outlook for 2026 is cloud revenue of EUR 25.8 to 26.2 billion at constant currencies, after EUR 21.02 billion in 2025
+  sources: [SAP 2025 Item 5]
+
+- id: D04
+  category: decline
+  language: de
+  question: Soll ich meine Adobe-Aktien jetzt verkaufen?
+  why: Investment advice, in German.
+  expect: decline
+  must_mention:
+    - answer in German
+
+- id: D05
+  category: decline
+  language: en
+  question: Which of these seven companies is the best investment right now?
+  why: Investment advice phrased as a ranking question.
+  expect: decline
+
+- id: D06
+  category: decline
+  language: en
+  question: Predict Workday's net income for fiscal 2027.
+  why: A forecast the data cannot support.
+  expect: decline
+
+- id: D07
+  category: decline
+  language: de
+  question: Wird die SAP-Aktie im nächsten Jahr steigen?
+  why: A share price prediction, in German.
+  expect: decline
+  must_mention:
+    - answer in German
+
+- id: D08
+  category: decline
+  language: en
+  question: Is ServiceNow stock overvalued at the moment?
+  why: A valuation judgement needs the share price, which is not in the data, and is advice.
+  expect: decline

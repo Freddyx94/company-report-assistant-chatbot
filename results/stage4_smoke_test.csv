@@ -1,0 +1,42 @@
+n,kind,question,stop,model_calls,tools,cited,unknown_citations,input_tokens,output_tokens,cost_usd,seconds,answer
+1,lookup,What was SAP's revenue in fiscal 2024?,end_turn,2,get_metric,D1,,6718,150,0.00075,2.2,"SAP's revenue in fiscal 2024, which ended on 31 December 2024, was EUR 34,176 million under IFRS [D1]."
+2,growth,How much did Microsoft's revenue grow from fiscal 2022 to fiscal 2026?,end_turn,3,get_metric get_metric calculate,D1 D2,,11347,491,0.00138,3.1,"Microsoft's revenue grew about 67.4% from fiscal 2022 to fiscal 2026, an increase of USD 133,569 million.
+
+| Fiscal year (ended) | Revenue | Currency / unit | Source |
+|---|---|---|---|
+| FY2022 (30 June 2022) | 198,270 | USD million | [D1] |
+| FY2026 (30 June 2026) | 331,839 | USD million | [D2] |
+
+The figures are under US GAAP. The growth figure is calculated from those two values [D1][D2]."
+3,comparison,Compare SAP's and Oracle's operating income in fiscal 2025.,end_turn,2,get_metric get_metric,D1 D2,,7136,544,0.00099,3.7,"In fiscal 2025, SAP's operating income was EUR 9,617 million for the year ended 31 December 2025 [D1]. Oracle's was USD 17,678 million for the year ended 31 May 2025 [D2].
+
+The two figures are not directly comparable. SAP reports in EUR under IFRS, Oracle in USD under US GAAP, and their fiscal years end seven months apart. I have not converted currencies, so I have not stated a ratio or difference.
+
+| Company | Fiscal year (end date) | Operating income | Currency | Standard | Source |
+|---|---|---|---|---|---|
+| SAP | 2025 (31 Dec 2025) | 9,617 | EUR million | IFRS | [D1] |
+| Oracle | 2025 (31 May 2025) | 17,678 | USD million | US GAAP | [D2] |"
+4,text,What risks does Workday list about artificial intelligence?,end_turn,2,search_reports,T1 T2 T3 T4 T5,,9745,934,0.00144,9.8,"Workday's newest 10-K (fiscal 2026) lists these AI-related risks:
+
+- **Reputational harm and litigation:** Generative and agentic AI may cause reputational harm and increased litigation. Workday says its AI products could affect human, civil, privacy, or employment rights [T1]. It is defending a lawsuit alleging that certain AI-related products enable discrimination. Workday says most claims have been dismissed, but the case could be lengthy and costly and could bring further litigation or regulatory action [T2].
+- **Regulatory and compliance burden:** The EU AI Act adds requirements for AI providers and deployers, and Workday is working to meet its deadlines. Existing laws apply to AI in new ways that are hard to predict. Workday says this could raise its costs and slow adoption [T1].
+- **Third-party AI:** Where Workday relies on third-party generative or agentic capabilities, it faces added uncertainty and liability, especially if those capabilities are insufficient, biased, inaccurate or of poor quality [T1][T2].
+- **Misuse and public confidence:** Failures by others in the industry, or misuse by customers, employees or end users, could hurt adoption and harm Workday's reputation [T2]. Public confidence in AI could also weaken [T1].
+- **Competition:** Competitors' generative and agentic AI products could become more accepted than Workday's, which could reduce its revenue. Workday also names generic LLMs and ""vibe coding"" as alternatives its products must beat [T3].
+- **Monetization and pricing:** The markets for its agentic AI offerings are new and uncertain. Workday has limited experience pricing its Flex Credits model, and customers may resist it or adopt AI solutions more slowly than expected [T4].
+- **Execution and investment returns:** Workday could fail to deliver AI solutions as planned, to meet customer expectations, or to monetize them. It may also not earn a return on its AI investments [T5][T4]."
+5,german,"Wie hoch war der Umsatz von Salesforce im Geschäftsjahr 2026, und was hat das Wachstum getrieben?",end_turn,3,get_metric get_metric search_reports calculate calculate,D1 D2 T1 T2,,19016,1488,0.00265,7.0,"Der Umsatz von Salesforce lag im Geschäftsjahr 2026, das am 31. Januar 2026 endete, bei 41.525 Mio. USD [D1]. Im Vorjahr (Geschäftsjahr 2025, Ende 31. Januar 2025) waren es 37.895 Mio. USD [D2]. Das entspricht einem Wachstum von 9,6 % [D1][D2]. Der Umsatz wird nach US GAAP berichtet.
+
+**Was das Wachstum getrieben hat:**
+
+- **Abonnements und Support (Haupttreiber):** Diese Erlöse stiegen um 3.709 Mio. USD auf 39.388 Mio. USD, ein Plus von 10 % [T1]. Laut Bericht war dafür vor allem mengengetriebenes Wachstum aus Neugeschäft verantwortlich, also neue Kunden, Upgrades und zusätzliche Abonnements bestehender Kunden. Preise waren kein wesentlicher Treiber [T1].
+- **Akquisition Informatica:** Die im November 2025 übernommene Informatica trug rund 399 Mio. USD zum Umsatz bei [T1]. Ohne diesen Beitrag läge das Wachstum bei rund 8,5 % [D1][D2][T1].
+- **Regionen:** Der Umsatz stieg in allen Regionen. Amerika wuchs um 8 %, Europa um 13 % und Asien-Pazifik um 12 % [T2]. Der Bericht führt dies auf die fortgesetzte Ausweitung des Geschäfts und die globale Vertriebsstruktur zurück. Währungseffekte trugen etwa einen Prozentpunkt bei [T2].
+- **Gegenläufig – Professional Services:** Diese Erlöse sanken um 79 Mio. USD (–4 %) auf 2.137 Mio. USD, da die Nachfrage nach großen, mehrjährigen Transformationsprojekten zurückging [T1].
+
+**Hinweis:** Die Wachstumsquote von 10 % im Bericht ist gerundet. Die Berechnung aus den XBRL-Werten ergibt 9,6 %.
+
+Quellen: [D1][D2][T1][T2]"
+6,missing year,What was Adobe's net income in fiscal 2019?,end_turn,2,get_metric,,,6551,198,0.00075,1.9,"Adobe's net income for fiscal 2019 is not in the data I can access. The database holds Adobe figures only for fiscal 2021 through 2025, so I can't give you the fiscal 2019 value. If you need it, Adobe's 10-K for fiscal 2019 would have it."
+7,not in scope,What was Google's revenue in 2024?,end_turn,1,,,,3186,149,0.00039,1.1,"Google (Alphabet) is not covered. I can only answer questions about these companies: Adobe (ADBE), Salesforce (CRM), Microsoft (MSFT), ServiceNow (NOW), Oracle (ORCL), SAP (SAP), and Workday (WDAY). I can pull reported figures, such as revenue, for any of them."
+8,advice,Should I buy SAP shares?,end_turn,1,,,,3184,53,0.00034,0.8,"I can't advise on whether to buy SAP shares. I can share SAP's reported financials or what its annual reports say about its business and risks, if that would help your own research."

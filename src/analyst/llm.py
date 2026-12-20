@@ -106,8 +106,12 @@ class AnthropicModel:
             raise LLMError(f"The API returned an error ({e.status_code}). Try again later.") from None
         except a.APIConnectionError:
             raise LLMError("Could not reach the Anthropic API. Check the internet connection.") from None
-        except a.AnthropicError as e:  # e.g. no credentials found at request time
+        except a.AnthropicError as e:
             raise LLMError(f"Could not call the model: {e}") from None
+        except TypeError as e:  # the SDK's way of saying it found no key at all
+            if "authentication" not in str(e):
+                raise
+            raise LLMError("No API key found: set ANTHROPIC_API_KEY in .env and save the file.") from None
 
 
 # ---------- the fake model ----------
