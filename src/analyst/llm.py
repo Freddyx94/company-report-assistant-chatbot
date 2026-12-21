@@ -46,12 +46,13 @@ def usage_of(reply: Any) -> Usage:
                  getattr(u, "cache_creation_input_tokens", 0) or 0)
 
 
-def cost_usd(usage: Usage, config: dict) -> float:
+def cost_usd(usage: Usage, config: dict, role: str = "answer") -> float:
     """Price of the tokens, from the per-million prices in config.yaml.
 
+    role is "answer" (the assistant) or "judge" (the grading model in Stage 5).
     Cache reads cost 0.1x and cache writes 1.25x the input price (Anthropic's rates).
     """
-    m = config["models"]["answer"]
+    m = config["models"][role]
     return (usage.input_tokens * m["price_per_mtok_input"]
             + usage.cache_read_input_tokens * m["price_per_mtok_input"] * 0.1
             + usage.cache_creation_input_tokens * m["price_per_mtok_input"] * 1.25
@@ -73,8 +74,10 @@ class AnthropicModel:
         self.name = self.settings["name"]
         try:
             # Finds the key in ANTHROPIC_API_KEY (or a login made with `ant auth login`).
-            # The SDK retries short network and rate-limit errors twice by itself.
-            self.client = anthropic.Anthropic(max_retries=2)
+            # The SDK retries short network and rate-limit errors twice by itself (with a
+            # growing wait). The timeout ends one request that hangs; with the step limit
+            # this also limits how long one question can take.
+            self.client = anthropic.Anthropic(max_retries=2, timeout=config["limits"]["request_timeout_s"])
         except anthropic.AnthropicError as e:
             raise LLMError(f"No API credentials: set ANTHROPIC_API_KEY in .env ({e}).") from None
 
@@ -85,10 +88,11 @@ class AnthropicModel:
             "max_tokens": self.max_tokens,
             "system": system,
             "messages": messages,
-            "tools": tools,
             # Thinking is on by default for this model; effort sets how much it thinks.
             "output_config": {"effort": self.settings["effort"]},
         }
+        if tools:  # the baseline in Stage 5 has none
+            kwargs["tools"] = tools
         if tool_choice:
             kwargs["tool_choice"] = tool_choice
         a = self._anthropic

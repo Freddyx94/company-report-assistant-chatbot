@@ -69,7 +69,9 @@ def ask(question: str, conversation: Conversation, model: AnthropicModel | FakeM
         trace.usage.add(usage)
         text = "".join(b.text for b in reply.content if b.type == "text").strip()
         calls = [b for b in reply.content if b.type == "tool_use"]
-        trace.steps.append(Step("model", model.name, [{"tool": c.name, "input": c.input} for c in calls], text,
+        # The model that really answered (the API reports it), so a silent switch would show.
+        served = getattr(reply, "model", model.name)
+        trace.steps.append(Step("model", served, [{"tool": c.name, "input": c.input} for c in calls], text,
                                 seconds=time.perf_counter() - t0, input_tokens=usage.input_tokens,
                                 output_tokens=usage.output_tokens))
 
@@ -98,6 +100,34 @@ def ask(question: str, conversation: Conversation, model: AnthropicModel | FakeM
     conversation.history += [{"role": "user", "content": question}, {"role": "assistant", "content": trace.answer}]
     cited, unknown = check_citations(trace.answer, conversation.sources)
     trace.cited, trace.unknown_citations = [s.id for s in cited], unknown
+    trace.cost_usd = cost_usd(trace.usage, config)
+    trace.seconds = time.perf_counter() - started
+    return trace
+
+
+def ask_without_tools(question: str, model: AnthropicModel | FakeModel, config: dict) -> Trace:
+    """The Stage 5 baseline: the same model and the same rules, but no tools and no reports.
+
+    It answers from what the model learned in training. Comparing it with ask()
+    shows what the database, the search and the citations add.
+    """
+    trace = Trace(question=question, model=model.name, prompt=config["models"]["answer"]["baseline_prompt"],
+                  started_at=datetime.now().isoformat(timespec="seconds"))
+    started = time.perf_counter()
+    text = (config["paths"]["prompts_dir"] / trace.prompt).read_text(encoding="utf-8")
+    system = text.replace("{companies}", in_scope_text(config))
+    reply = model.respond(system, [{"role": "user", "content": question}], [])
+    usage = usage_of(reply)
+    trace.usage.add(usage)
+    answer = "".join(b.text for b in reply.content if b.type == "text").strip()
+    trace.steps.append(Step("model", getattr(reply, "model", model.name), [], answer,
+                            seconds=time.perf_counter() - started, input_tokens=usage.input_tokens,
+                            output_tokens=usage.output_tokens))
+    if reply.stop_reason == "refusal":
+        trace.answer, trace.stop = REFUSAL, "refusal"
+    else:
+        trace.answer = answer or "(no answer)"
+        trace.stop = "max_tokens" if reply.stop_reason == "max_tokens" else "end_turn"
     trace.cost_usd = cost_usd(trace.usage, config)
     trace.seconds = time.perf_counter() - started
     return trace

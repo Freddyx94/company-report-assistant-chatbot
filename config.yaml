@@ -75,6 +75,7 @@ paths:
   index_dir: index
   prompts_dir: prompts
   traces_dir: data/traces # one JSON line per answered question (git-ignored, under data/)
+  eval_traces_dir: data/eval_traces # Stage 5: one file per graded answer (git-ignored)
   results_dir: results
   evals_dir: evals # question sets: questions.yaml (edited by hand) and the files built from it
 
@@ -83,6 +84,8 @@ models:
     provider: anthropic
     name: claude-haiku-5-5 # cheapest current Claude model (checked 2026-12-18)
     system_prompt: system_v1.md # in prompts/; a new version gets a new file, so results stay comparable
+    # Stage 5 baseline: the same model and rules, no tools and no reports.
+    baseline_prompt: baseline_v1.md
     # How much the model thinks before it replies: low, medium (this model's default) or high.
     # More thinking costs more output tokens; Stage 5 measures whether it changes accuracy.
     effort: medium
@@ -90,6 +93,17 @@ models:
     # These prices apply to prompts up to 100K tokens; ours are far smaller.
     price_per_mtok_input: 0.10
     price_per_mtok_output: 0.50
+  judge:
+    # Stage 5: labels what code cannot check (declines, key points, faithfulness);
+    # you check its labels. A stronger model than the one tested: a model grading
+    # itself tends to accept its own mistakes.
+    provider: anthropic
+    name: claude-sonnet-5-5 # (checked 2026-12-20)
+    system_prompt: judge_v1.md
+    effort: medium
+    max_tokens: 8000 # thinking plus the labels
+    price_per_mtok_input: 2.00 # USD (re-checked 2026-12-20)
+    price_per_mtok_output: 10.00
   embedding:
     # Free, runs locally, multilingual: a German question can find English text.
     name: intfloat/multilingual-e5-small
@@ -129,6 +143,7 @@ limits:
   # itself is kept short by the system prompt; this only stops a runaway reply.
   max_tokens_per_step: 4000
   max_steps_per_question: 8 # the tool-calling loop stops after this many steps
+  request_timeout_s: 60 # one model request that takes longer is stopped (and retried twice)
   max_questions_per_session: 20
   max_spend_per_eval_run_usd: 2.00
 
