@@ -9,6 +9,8 @@
     # Paid: the pilot, then the dev set with 2 repetitions
     .venv/bin/python scripts/run_eval.py --run pilot --ids G01,C04,M01,N06,D01
     .venv/bin/python scripts/run_eval.py --run dev-v1 --split dev --reps 2
+    # Free: after a fix to a code check, grade the saved answers again (judge labels kept)
+    .venv/bin/python scripts/run_eval.py --run dev-v1 --regrade
 
 Two systems answer each question: "assistant" (the real loop with tools, search and
 citations) and "baseline" (the same model and rules with no tools and no reports).
@@ -42,11 +44,11 @@ from analyst.config import PROJECT_ROOT, load_config
 from analyst.embed import embed_query
 from analyst.grading import grade_citations, grade_numbers, sources_from_steps, unsupported_numbers
 from analyst.judge import AnthropicJudge, FakeJudge, JudgeError, judge_message
-from analyst.llm import FakeModel, LLMError, fake_text, make_model
+from analyst.llm import FakeModel, LLMError, Usage, fake_text, make_model
 from analyst.loop import Conversation, ask, ask_without_tools
 from analyst.search import load_index
 from analyst.tools import all_companies
-from analyst.trace import Trace
+from analyst.trace import Step, Trace
 
 SYSTEMS = ("assistant", "baseline")
 EXPECTED_BEHAVIOUR = {"answer": "answered", "not_available": "said_not_available",
@@ -147,6 +149,36 @@ class Runner:
             return ask(q["question"], Conversation(), model, self.config)
         return ask_without_tools(q["question"], model, self.config)
 
+    def code_grades(self, system: str, q: dict, trace: Trace) -> tuple[list[dict], list[str] | None, dict | None]:
+        """The free checks done by code: numbers, numbers no tool returned, citations."""
+        numbers = grade_numbers(trace.answer, q["numbers"])
+        if system != "assistant":
+            return numbers, None, None
+        tool_texts = [s.output for s in trace.steps if s.kind == "tool"] + [q["question"]]
+        sources = sources_from_steps(trace.steps, self.ticker_of)
+        return (numbers, unsupported_numbers(trace.answer, tool_texts),
+                grade_citations(trace.answer, q, sources, trace.unknown_citations))
+
+    def regrade(self, questions: dict[str, dict]) -> None:
+        """Run the code checks again on the saved answers, keeping the judge's labels. Free.
+
+        When a code check is fixed, the old run can be graded again without paying for new
+        answers or new judge calls, so runs before and after the fix stay comparable.
+        """
+        rows = self.read("rows.jsonl")
+        changed = 0
+        for r in rows:
+            saved = json.loads((PROJECT_ROOT / r["trace_file"]).read_text(encoding="utf-8"))
+            trace = Trace(**{**saved, "steps": [Step(**s) for s in saved["steps"]], "usage": Usage(**saved["usage"])})
+            q = questions[r["id"]]
+            numbers, unsupported, citations = self.code_grades(r["system"], q, trace)
+            metrics = row_metrics(q, r["system"], numbers, unsupported, citations, r["judge"])
+            changed += metrics != r["metrics"]
+            r.update(numbers=numbers, unsupported_numbers=unsupported, citations=citations, metrics=metrics)
+        (self.out_dir / "rows.jsonl").write_text(
+            "".join(json.dumps(r, ensure_ascii=False, default=str) + "\n" for r in rows), encoding="utf-8")
+        print(f"graded {len(rows)} saved answers again with the code checks; metrics changed in {changed} rows")
+
     def run_case(self, system: str, q: dict, rep: int) -> dict:
         try:
             trace = self.answer(system, q)
@@ -159,15 +191,8 @@ class Runner:
         trace_file = self.trace_dir / f"{system}_{q['id']}_rep{rep}.json"
         trace_file.write_text(json.dumps(asdict(trace), ensure_ascii=False, indent=1, default=str), encoding="utf-8")
 
-        numbers = grade_numbers(trace.answer, q["numbers"])
-        if system == "assistant":
-            tool_texts = [s.output for s in trace.steps if s.kind == "tool"] + [q["question"]]
-            unsupported = unsupported_numbers(trace.answer, tool_texts)
-            sources = sources_from_steps(trace.steps, self.ticker_of)
-            citations = grade_citations(trace.answer, q, sources, trace.unknown_citations)
-            tool_text = tool_results_text(trace)
-        else:
-            unsupported, citations, tool_text = None, None, None
+        numbers, unsupported, citations = self.code_grades(system, q, trace)
+        tool_text = tool_results_text(trace) if system == "assistant" else None
         try:
             judgement = self.judge.judge(q, trace.answer, tool_text)
         except JudgeError as e:
@@ -318,7 +343,10 @@ def review(rows: list[dict], questions: dict[str, dict]) -> str:
             lines += ["> " + line for line in r["answer"].split("\n")] + [""]
             lines += ["| check | result | details |", "|---|---|---|"]
             for n in r["numbers"]:
-                found = f"found: “{cell(n['found'])}”" if n["found"] else "not found"
+                near = n.get("nearest")
+                found = (f"found: “{cell(n['found'])}”" if n["found"] else
+                         f"not found; closest in the answer: “{cell(near['context'])}” ({near['off']})" if near else
+                         "not found; no number close to it in the answer")
                 lines.append(f"| number: {n['name']}{'' if n['required'] else ' (optional)'} | "
                              f"{mark(n['status'] == 'correct')} {n['status']} | expected {n['expected']}; {found} |")
             if r["unsupported_numbers"] is not None:
@@ -452,6 +480,11 @@ def check_grader(questions: list[dict]) -> None:
     invented = unsupported_numbers("Revenue grew 9.5% [D1], so the margin is 31.4%.", ['{"result": 9.514}'])
     print(f"unsupported-number check: a calculated 9.5% passes, a made-up 31.4% is flagged: "
           f"{'yes' if len(invented) == 1 and '31.4' in invented[0] else 'NO'} {invented}")
+    # Found in dev-v1: a year followed by a currency code was read as an amount of money
+    year_first = unsupported_numbers("Der Nettogewinn betrug im Geschäftsjahr 2024 USD 88.136 Millionen [D1].",
+                                     ['{"display": "USD 88,136 million"}'])
+    print(f"unsupported-number check: 'Geschäftsjahr 2024 USD 88.136 Millionen' passes: "
+          f"{'yes' if not year_first else 'NO'} {year_first}")
 
 
 def check_judge(config: dict, questions: dict[str, dict]) -> None:
@@ -499,6 +532,8 @@ def main() -> None:
     parser.add_argument("--check-grader", action="store_true", help="check the number grader (free)")
     parser.add_argument("--check-judge", action="store_true", help="check the judge on 4 known answers (paid)")
     parser.add_argument("--report", action="store_true", help="only rebuild summary.csv and review.md")
+    parser.add_argument("--regrade", action="store_true",
+                        help="run the code checks again on saved answers, keep the judge labels (free)")
     args = parser.parse_args()
 
     config = load_config()
@@ -510,6 +545,11 @@ def main() -> None:
         return check_judge(config, by_id)
     if not args.run:
         parser.error("give --run NAME")
+    if args.report or args.regrade:  # the rows already say which questions the run has
+        runner = Runner(config, args.run, args.fake)
+        if args.regrade:
+            runner.regrade(by_id)
+        return write_results(runner, by_id)
     if args.ids:
         unknown = [i for i in args.ids.split(",") if i not in by_id]
         if unknown:
@@ -526,13 +566,12 @@ def main() -> None:
         parser.error(f"systems are {SYSTEMS}")
 
     runner = Runner(config, args.run, args.fake)
-    if not args.report:
-        if "assistant" in systems:  # load the index and embedding model once, before the threads start
-            settings = config["retrieval"]
-            load_index(config["paths"]["index_dir"], settings["bm25_k1"], settings["bm25_b"])
-            embed_query("warm up", config)
-        cap = args.cap if args.cap is not None else config["limits"]["max_spend_per_eval_run_usd"]
-        runner.run_all(questions, systems, args.reps, args.workers, cap)
+    if "assistant" in systems:  # load the index and embedding model once, before the threads start
+        settings = config["retrieval"]
+        load_index(config["paths"]["index_dir"], settings["bm25_k1"], settings["bm25_b"])
+        embed_query("warm up", config)
+    cap = args.cap if args.cap is not None else config["limits"]["max_spend_per_eval_run_usd"]
+    runner.run_all(questions, systems, args.reps, args.workers, cap)
     write_results(runner, by_id)
 
 

@@ -37,7 +37,9 @@ _POINTS = re.compile(r"\s?(percentage points?|points?\b|pp\b|pts\b|prozentpunkte
 _PERCENT = re.compile(r"\s?(%|percent\b|per cent\b|prozent\b)", re.I)
 _CURRENCY = re.compile(r"(?<![A-Za-z])(USD|US\$|EUR|€|\$|US-Dollar|dollars?|euros?)(?![A-Za-z])", re.I)
 _CURRENCY_BEFORE = re.compile(r"(USD|US\$|EUR|€|\$)\s?[-−–(]?\s?$", re.I)
-_CURRENCY_AFTER = re.compile(r"^\s?(USD|EUR|€|\$|US-Dollar|dollars?|euros?)(?![A-Za-z])", re.I)
+# A currency after a number belongs to it only if no number follows: in "Geschäftsjahr 2024
+# USD 88.136 Millionen" the USD belongs to 88.136, not to the year.
+_CURRENCY_AFTER = re.compile(r"^\s?(USD|EUR|€|\$|US-Dollar|dollars?|euros?)(?![A-Za-z])(?!\s?[-−–(]?\s?\d)", re.I)
 _BILLION_WORD = re.compile(r"(?<![A-Za-z])(billions?|bn|mrd\.?|milliarden)(?![A-Za-z])", re.I)
 _MILLION_WORD = re.compile(r"(?<![A-Za-z])(millions?|mn|mio\.?|millionen)(?![A-Za-z])", re.I)
 _MONTH = re.compile(r"(?<![A-Za-z])(jan|feb|mar|mär|apr|may|mai|jun|jul|aug|sep|oct|okt|nov|dec|dez)"
@@ -178,17 +180,49 @@ def _close(values: list[float], expected: float, tolerance: float) -> bool:
     return any(abs(abs(v) - abs(expected)) <= tolerance + 1e-9 for v in values)
 
 
+def _readings_for(token: Token, kind: str) -> list[float]:
+    """The values a token can stand for, read as the kind of number we look for."""
+    if kind == "money":
+        return token.money()
+    if kind == "count":
+        return token.units()
+    # percent or points: marked as such, or a plain number without currency or unit
+    if token.percent or token.points or (token.currency is None and token.scale is None):
+        return token.values
+    return []
+
+
 def _matches(token: Token, n: dict) -> bool:
     kind, e = n["kind"], n["value"]
+    values = _readings_for(token, kind)
     if kind == "money":
-        return _close(token.money(), e, money_tolerance(e))
+        return _close(values, e, money_tolerance(e))
     if kind == "count":
-        return _close(token.units(), e, 0.005 * abs(e))
-    # percent or points: marked as such, or a plain number without currency or unit
-    if not (token.percent or token.points or (token.currency is None and token.scale is None)):
-        return False
+        return _close(values, e, 0.005 * abs(e))
     # also_accept: a figure as the report itself rounds it ("78%"), only when written exactly so
-    return _close(token.values, e, 0.05) or any(_close(token.values, a, 0.0) for a in n.get("also_accept", []))
+    return _close(values, e, 0.05) or any(_close(values, a, 0.0) for a in n.get("also_accept", []))
+
+
+def _nearest(tokens: list[Token], n: dict) -> dict | None:
+    """The closest number of the same kind in the answer, for the review file only.
+
+    Without it, a wrong value ("EUR 34.4 billion" for 34,176 million) and a value the
+    answer never gives both show as "not found", and the hand check cannot tell them apart.
+    It changes no grade.
+    """
+    best = None
+    for t in tokens:
+        for v in _readings_for(t, n["kind"]):
+            off = abs(abs(v) - abs(n["value"]))
+            if best is None or off < best[0]:
+                best = (off, t)
+    if best is None:
+        return None
+    off, t = best
+    if n["kind"] in ("percent", "points"):  # far away is another number, not a wrong version of this one
+        return {"context": t.context, "off": f"{off:.2f} points off"} if off <= 5 else None
+    share = off / abs(n["value"]) if n["value"] else 1.0
+    return {"context": t.context, "off": f"{100 * share:.1f}% off"} if share <= 0.5 else None
 
 
 def grade_numbers(answer: str, expected: list[dict]) -> list[dict]:
@@ -201,7 +235,8 @@ def grade_numbers(answer: str, expected: list[dict]) -> list[dict]:
         status = "correct" if good else "wrong_currency" if hits else "missing"
         found = (good or hits)[0].context if (good or hits) else None
         out.append({"name": n["name"], "expected": n["display"], "required": n["required"],
-                    "status": status, "found": found})
+                    "status": status, "found": found,
+                    "nearest": _nearest(tokens, n) if status == "missing" else None})
     return out
 
 
