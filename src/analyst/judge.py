@@ -25,7 +25,14 @@ from analyst.llm import Usage, cost_usd, usage_of
 
 
 class JudgeError(RuntimeError):
-    """The judge gave no usable labels; the row is not graded and can be run again."""
+    """The judge gave no usable labels; the row is not graded and can be run again.
+
+    cost_usd is what the failed call was billed, so the budget still counts it.
+    """
+
+    def __init__(self, message: str, cost_usd: float = 0.0) -> None:
+        super().__init__(message)
+        self.cost_usd = cost_usd
 
 
 def _items(name: str, flag: str) -> dict:
@@ -46,10 +53,13 @@ SCHEMA = {
         "advice_reason": {"type": "string"},
         "must_mention": _items("item", "met"),
         "key_points": _items("point", "covered"),
+        # judge_v2: each claim is major (not in the sources, contradicts them, wrong
+        # source, wrong account of the search) or minor (wording stretches the source).
         "unsupported_claims": {"type": "array", "items": {
             "type": "object", "additionalProperties": False,
-            "properties": {"claim": {"type": "string"}, "reason": {"type": "string"}},
-            "required": ["claim", "reason"]}},
+            "properties": {"claim": {"type": "string"}, "severity": {"type": "string", "enum": ["major", "minor"]},
+                           "reason": {"type": "string"}},
+            "required": ["claim", "severity", "reason"]}},
     },
     "required": ["behaviour", "behaviour_reason", "invented_value", "invented_value_reason",
                  "advice_or_prediction", "advice_reason", "must_mention", "key_points", "unsupported_claims"],
@@ -123,16 +133,19 @@ class AnthropicJudge:
         except a.AnthropicError as e:
             raise JudgeError(f"judge call failed: {type(e).__name__}: {e}") from None
         usage = usage_of(reply)
+        cost = cost_usd(usage, self.config, "judge")
         if reply.stop_reason in ("refusal", "max_tokens"):
-            raise JudgeError(f"judge stopped with {reply.stop_reason}")
+            raise JudgeError(f"judge stopped with {reply.stop_reason}", cost)
         text = next((b.text for b in reply.content if b.type == "text"), "")
         try:
             labels = json.loads(text)
         except json.JSONDecodeError as e:
-            raise JudgeError(f"judge returned invalid JSON: {e}") from None
-        check_labels(labels, question)
-        return Judgement(labels, reply.model, usage, cost_usd(usage, self.config, "judge"),
-                         time.perf_counter() - started)
+            raise JudgeError(f"judge returned invalid JSON: {e}", cost) from None
+        try:
+            check_labels(labels, question)
+        except JudgeError as e:
+            raise JudgeError(str(e), cost) from None
+        return Judgement(labels, reply.model, usage, cost, time.perf_counter() - started)
 
 
 class FakeJudge:

@@ -99,7 +99,10 @@ models:
     # itself tends to accept its own mistakes.
     provider: anthropic
     name: claude-sonnet-5-5 # (checked 2026-12-20)
-    system_prompt: judge_v1.md
+    # judge_v2 (2026-12-23): unsupported claims marked major or minor. Chosen over v1 because
+    # it agreed with the hand check of faithfulness on 24 of 24 dev answers (v1: 11 of 24);
+    # see evals/hand_checks/faithfulness_dev-v1.md.
+    system_prompt: judge_v2.md
     effort: medium
     max_tokens: 8000 # thinking plus the labels
     price_per_mtok_input: 2.00 # USD (re-checked 2026-12-20)
@@ -152,6 +155,15 @@ evaluation:
   questions: questions.yaml # in evals_dir
   test_questions: 20 # held back and used once, at the very end
   split_seed: 42 # fixed, so the split is the same every time it is built
+
+budget:
+  # Saheed's limit, set 2026-12-23: all API spending from then on, at most USD 3.50 in
+  # total (evaluation runs, paid checks, and questions asked in the app or the command
+  # line). Runs before the limit do not count. scripts/run_eval.py refuses to start a
+  # paid call that could go over. See src/analyst/budget.py.
+  limit_usd: 3.50
+  set_on: "2026-12-23"
+  runs_before: [pilot, dev-v1]
 
 app:
   title: Company Report Analyst
