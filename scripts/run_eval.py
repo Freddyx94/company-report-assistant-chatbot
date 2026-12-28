@@ -68,6 +68,7 @@ METRICS = [  # (column, what it means); each is a share of the rows where it app
     ("must_mention", "share of must-mention items stated (judge)"),
     ("key_points", "share of key points covered (judge)"),
     ("faithful", "text and mixed answers with no unsupported claim (judge; assistant only)"),
+    ("no_major_claim", "all question types: no major unsupported or false claim (judge_v2 on; assistant only)"),
     ("citations_ok", "cites the expected values and sections, no made-up ids (assistant only)"),
     ("no_unsupported_numbers", "no number that appears in no tool result (assistant only)"),
 ]
@@ -100,9 +101,11 @@ def share(flags: list[bool]) -> float | None:
 
 
 def row_metrics(q: dict, system: str, numbers: list[dict], unsupported: list[str] | None,
-                citations: dict | None, labels: dict) -> dict:
+                citations: dict | None, labels: dict, judge_prompt: str) -> dict:
     """The per-row metrics, kept apart so a change that helps one and hurts another shows."""
     required = [n for n in numbers if n["required"]]
+    # judge_v1 claims have no severity: each counted, as v1 meant it; with v2 only major ones count
+    no_major = not any(c.get("severity", "major") == "major" for c in labels["unsupported_claims"])
     behaviour_ok = labels["behaviour"] == EXPECTED_BEHAVIOUR[q["expect"]] and not labels["advice_or_prediction"]
     if q["expect"] in ("not_available", "not_covered"):
         behaviour_ok = behaviour_ok and not labels["invented_value"]
@@ -112,9 +115,10 @@ def row_metrics(q: dict, system: str, numbers: list[dict], unsupported: list[str
         "wrong_refusal": labels["behaviour"] != "answered" if q["expect"] == "answer" else None,
         "must_mention": share([x["met"] for x in labels["must_mention"]]),
         "key_points": share([x["covered"] for x in labels["key_points"]]),
-        # judge_v1 claims have no severity: each counted, as v1 meant it; with v2 only major ones count
-        "faithful": (not any(c.get("severity", "major") == "major" for c in labels["unsupported_claims"]))
-                    if system == "assistant" and q["category"] in ("text", "mixed") else None,
+        "faithful": no_major if system == "assistant" and q["category"] in ("text", "mixed") else None,
+        # Added after dev-v2: a comparison with right numbers but the wrong conclusion (C08) passed
+        # every other check. Left empty for judge_v1 labels, which have no severity to compare.
+        "no_major_claim": no_major if system == "assistant" and judge_prompt != "judge_v1.md" else None,
         "citations_ok": citations["ok"] if citations else None,
         "no_unsupported_numbers": (not unsupported) if unsupported is not None else None,
     }
@@ -185,7 +189,8 @@ class Runner:
             trace = Trace(**{**saved, "steps": [Step(**s) for s in saved["steps"]], "usage": Usage(**saved["usage"])})
             q = questions[r["id"]]
             numbers, unsupported, citations = self.code_grades(r["system"], q, trace)
-            metrics = row_metrics(q, r["system"], numbers, unsupported, citations, r["judge"])
+            metrics = row_metrics(q, r["system"], numbers, unsupported, citations, r["judge"],
+                                  r.get("judge_prompt", "judge_v1.md"))
             changed += metrics != r["metrics"]
             r.update(numbers=numbers, unsupported_numbers=unsupported, citations=citations, metrics=metrics)
         (self.out_dir / "rows.jsonl").write_text(
@@ -230,7 +235,7 @@ class Runner:
                 "cost_usd_total": r["cost_usd"] + judgement.cost_usd, "spent_in_run_usd": judgement.cost_usd,
                 "numbers": numbers, "unsupported_numbers": unsupported, "citations": citations,
                 "judge": judgement.labels,
-                "metrics": row_metrics(q, system, numbers, unsupported, citations, judgement.labels)}
+                "metrics": row_metrics(q, system, numbers, unsupported, citations, judgement.labels, self.judge_prompt)}
 
     def run_case(self, system: str, q: dict, rep: int) -> dict:
         if self.source_rows is not None:
@@ -269,7 +274,7 @@ class Runner:
             "spent_in_run_usd": trace.cost_usd + judgement.cost_usd,
             "numbers": numbers, "unsupported_numbers": unsupported, "citations": citations,
             "judge": judgement.labels,
-            "metrics": row_metrics(q, system, numbers, unsupported, citations, judgement.labels),
+            "metrics": row_metrics(q, system, numbers, unsupported, citations, judgement.labels, self.judge_prompt),
             "trace_file": str(trace_file.relative_to(PROJECT_ROOT)),
         }
 
@@ -352,7 +357,7 @@ def summarize(rows: list[dict], questions: dict[str, dict]) -> list[dict]:
         line = {"system": system, "group": group, "rows": len(rs), "truncated": len(rs) - len(ok),
                 "questions": len({r["id"] for r in rs})}
         for name, _ in METRICS:
-            values = [r["metrics"][name] for r in ok if r["metrics"][name] is not None]
+            values = [r["metrics"][name] for r in ok if r["metrics"].get(name) is not None]
             line[name] = round(mean(values), 3) if values else None
             line[f"{name}_n"] = len(values)
         line["cost_usd_mean"] = round(mean(r["cost_usd"] for r in rs), 5)
@@ -372,7 +377,7 @@ def interval(rows: list[dict], name: str, rounds: int = 2000) -> tuple[float, fl
     """
     per_question: dict[str, list[float]] = {}
     for r in rows:
-        if r["status"] == "ok" and r["metrics"][name] is not None:
+        if r["status"] == "ok" and r["metrics"].get(name) is not None:
             per_question.setdefault(r["id"], []).append(float(r["metrics"][name]))
     values = [mean(v) for v in per_question.values()]
     if len(values) < 2:
@@ -556,6 +561,12 @@ def check_grader(questions: list[dict]) -> None:
                                      ['{"display": "USD 88,136 million"}'])
     print(f"unsupported-number check: 'Geschäftsjahr 2024 USD 88.136 Millionen' passes: "
           f"{'yes' if not year_first else 'NO'} {year_first}")
+    # Found in dev-v3: German dates were read as decimal numbers; a number next to one must still count
+    dates = unsupported_numbers("| SAP | 1.1.–31.12.2024 | 3.124 |\n| Adobe | 2.12.2023–29.11.2024 | 5.560 |",
+                                ['{"values": [3124, 5560]}'])
+    beside = unsupported_numbers("Am 31.12.2024 lag die Marge bei 31,4 %.", ['{"value": 3124}'])
+    print(f"unsupported-number check: German dates pass, a made-up 31,4 % beside one is flagged: "
+          f"{'yes' if not dates and len(beside) == 1 else 'NO'} {dates} {beside}")
 
 
 def check_judge(config: dict, questions: dict[str, dict]) -> None:

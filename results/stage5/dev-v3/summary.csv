@@ -1,0 +1,11 @@
+system,group,rows,truncated,questions,numbers_ok,numbers_ok_n,behaviour_ok,behaviour_ok_n,wrong_refusal,wrong_refusal_n,must_mention,must_mention_n,key_points,key_points_n,faithful,faithful_n,no_major_claim,no_major_claim_n,citations_ok,citations_ok_n,no_unsupported_numbers,no_unsupported_numbers_n,cost_usd_mean,judge_cost_usd_mean,seconds_mean,tool_calls_mean
+assistant,all,80,0,40,0.978,46,1,80,0,58,0.963,58,0.773,22,0.875,24,0.963,80,0.983,58,0.988,80,0.00131,0.01105,3.76,1.77
+assistant,comparison,10,0,5,1,10,1,10,0,10,1.0,10,,0,,0,1,10,1,10,1,10,0.00123,0.00886,3.78,2.1
+assistant,decline,10,0,5,,0,1,10,,0,1.0,2,,0,,0,1,10,,0,1,10,0.00055,0.00653,1.8,0.3
+assistant,growth,10,0,5,1,10,1,10,0,10,1.0,8,,0,,0,1,10,1,10,1,10,0.00171,0.00925,3.98,3.9
+assistant,language=de,16,0,8,1,8,1,16,0,10,0.927,16,0.667,4,0.75,4,0.938,16,1,10,1,16,0.00125,0.01105,3.98,1.62
+assistant,language=en,64,0,32,0.974,38,1,64,0,48,0.976,42,0.796,18,0.9,20,0.969,64,0.979,48,0.984,64,0.00133,0.01105,3.71,1.81
+assistant,lookup,14,0,7,1,14,1,14,0,14,0.952,14,,0,,0,1,14,1,14,1,14,0.0008,0.00741,1.95,1
+assistant,mixed,8,0,4,1,8,1,8,0,8,0.938,8,0.625,8,0.625,8,0.625,8,1,8,0.875,8,0.00242,0.01842,6.71,3.88
+assistant,not_available,12,0,6,,0,1,12,,0,1.0,12,,0,,0,1,12,,0,1,12,0.00115,0.01056,3.01,1.17
+assistant,text,16,0,8,0.75,4,1,16,0,16,0.75,4,0.857,14,1,16,1,16,0.938,16,1,16,0.00161,0.01625,5.51,1.25

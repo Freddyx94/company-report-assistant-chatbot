@@ -45,6 +45,11 @@ _MILLION_WORD = re.compile(r"(?<![A-Za-z])(millions?|mn|mio\.?|millionen)(?![A-Z
 _MONTH = re.compile(r"(?<![A-Za-z])(jan|feb|mar|mär|apr|may|mai|jun|jul|aug|sep|oct|okt|nov|dec|dez)"
                     r"[a-zä]*\.?(?![A-Za-z])", re.I)
 
+# German dates, alone or as a period: 31.12.2024 / 1.1.–31.12.2024. Without this, "1.1" and
+# "31.12" were read as decimal numbers that no tool returned (found in dev-v3, C05).
+_DAY_MONTH = r"(?:0?[1-9]|[12]\d|3[01])\.(?:0?[1-9]|1[0-2])\."
+_DATE = re.compile(rf"(?<![\d.,])(?:{_DAY_MONTH}\s?[-–]\s?)?{_DAY_MONTH}\s?(?:19|20)\d{{2}}(?!\d|[.,]\d)")
+
 
 def _scale(word: str) -> float:
     """A unit word as a factor in millions: billion 1000, million 1, thousand 0.001."""
@@ -142,7 +147,10 @@ def numbers_in(text: str) -> list[Token]:
     tokens = []
     for i, line in enumerate(lines):
         header = _table_header(lines, i)
+        dates = [d.span() for d in _DATE.finditer(line)]
         for m in _NUMBER.finditer(line):
+            if any(start <= m.start() < end for start, end in dates):
+                continue
             after = line[m.end():]
             scale_match = _SCALE.match(after)
             if (after[:1].isalpha() and not scale_match) or re.match(r"[-–][A-Za-z]\b", after):

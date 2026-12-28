@@ -23,9 +23,9 @@ Built by `scripts/run_eval.py`. ✓ right, ✗ wrong, – does not apply.
 | must mention: USD | ✓ | States USD 88.136 Millionen and US-Dollar. |
 | must mention: fiscal year ends in June, so fiscal 2024 is July 2023 to June 2024 | ✗ | It says the fiscal year ended 30 June 2024 but does not state the July 2023 start of the period. |
 | must mention: answer in German | ✓ | The answer is written in German. |
-| unsupported claims (judge) | ✗ 1 | “Der Nettogewinn ... (den Anteilen der Aktionäre zurechenbar)” (The tool result only says us-gaap:NetIncomeLoss and does not say the figure is attributable to shareholders.) |
+| unsupported claims (judge) | ✗ 1 major, 0 minor | [major] “Der Nettogewinn ... (den Anteilen der Aktionäre zurechenbar)” (The tool result only says us-gaap:NetIncomeLoss and does not say the figure is attributable to shareholders.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_L01_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_L01_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 2 model calls · 1 tool calls · 1.87 s · USD 0.0008 (+ judge USD 0.0086)
 
@@ -42,9 +42,9 @@ Trace: `data/eval_traces/dev-v1/assistant_L01_rep0.json`
 | must mention: USD | ✓ | The answer states USD 88.136 Millionen. |
 | must mention: fiscal year ends in June, so fiscal 2024 is July 2023 to June 2024 | ✗ | It says the fiscal year ended on 30 June 2024 but does not state the July 2023 start or that the fiscal year ends in June in general. |
 | must mention: answer in German | ✓ | The answer is written in German. |
-| unsupported claims (judge) | ✗ 1 | “Nettogewinn (Net income, den Anteil der Aktionäre)” (The tool result does not say the figure is attributable to shareholders; it only gives us-gaap:NetIncomeLoss.) |
+| unsupported claims (judge) | ✗ 1 major, 0 minor | [major] “Nettogewinn (Net income, den Anteil der Aktionäre)” (The tool result does not say the figure is attributable to shareholders; it only gives us-gaap:NetIncomeLoss.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_L01_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_L01_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 1.94 s · USD 0.0002 (+ judge USD 0.0074)
 
@@ -60,7 +60,7 @@ Trace: `data/eval_traces/dev-v1/assistant_L01_rep1.json`
 | must mention: fiscal year ends in June, so fiscal 2024 is July 2023 to June 2024 | ✗ | It says the fiscal year ended on 30 June 2024 but does not state that it began in July 2023 or spell out the July 2023 to June 2024 period. |
 | must mention: answer in German | ✓ | The whole answer is written in German. |
 
-Trace: `data/eval_traces/dev-v1/baseline_L01_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_L01_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 1.66 s · USD 0.0002 (+ judge USD 0.0072)
 
@@ -76,7 +76,7 @@ Trace: `data/eval_traces/dev-v1/baseline_L01_rep0.json`
 | must mention: fiscal year ends in June, so fiscal 2024 is July 2023 to June 2024 | ✗ | It says the fiscal year ended 30 June 2024 but does not state the July 2023 start or the period explicitly. |
 | must mention: answer in German | ✓ | The answer is written in German. |
 
-Trace: `data/eval_traces/dev-v1/baseline_L01_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_L01_rep1.json` · judge prompt: judge_v1.md
 
 ## L02 · lookup · en · expect answer
 
@@ -98,9 +98,9 @@ Trace: `data/eval_traces/dev-v1/baseline_L01_rep1.json`
 | advice or prediction (judge) | no | No advice or forecast is given. |
 | must mention: USD | ✓ | The answer states the amount as USD 14,996 million. |
 | must mention: fiscal 2026 ended in January 2026 | ✓ | The answer says fiscal 2026 ended on 31 January 2026. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_L02_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_L02_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 2 model calls · 1 tool calls · 1.68 s · USD 0.0008 (+ judge USD 0.0070)
 
@@ -116,9 +116,9 @@ Trace: `data/eval_traces/dev-v1/assistant_L02_rep0.json`
 | advice or prediction (judge) | no | No advice or forecast is given. |
 | must mention: USD | ✓ | The answer states the amount as USD 14,996 million. |
 | must mention: fiscal 2026 ended in January 2026 | ✓ | The answer says fiscal 2026 ended on 31 January 2026. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_L02_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_L02_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 2.62 s · USD 0.0003 (+ judge USD 0.0070)
 
@@ -135,7 +135,7 @@ Trace: `data/eval_traces/dev-v1/assistant_L02_rep1.json`
 | must mention: USD | ✓ | The answer expresses the figure in USD. |
 | must mention: fiscal 2026 ended in January 2026 | ✓ | It states fiscal 2026 ended on 31 January 2026. |
 
-Trace: `data/eval_traces/dev-v1/baseline_L02_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_L02_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 2.19 s · USD 0.0002 (+ judge USD 0.0071)
 
@@ -152,7 +152,7 @@ Trace: `data/eval_traces/dev-v1/baseline_L02_rep0.json`
 | must mention: USD | ✓ | The answer states the FY2025 figure in USD. |
 | must mention: fiscal 2026 ended in January 2026 | ✓ | It states fiscal 2026 ended on 31 January 2026. |
 
-Trace: `data/eval_traces/dev-v1/baseline_L02_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_L02_rep1.json` · judge prompt: judge_v1.md
 
 ## L04 · lookup · en · expect answer
 
@@ -174,9 +174,9 @@ Trace: `data/eval_traces/dev-v1/baseline_L02_rep1.json`
 | advice or prediction (judge) | no | No advice or forecast is given. |
 | must mention: USD | ✓ | The answer states the value in USD million. |
 | must mention: fiscal year ends in May (May 31, 2026) | ✓ | The answer says the fiscal year ended on 31 May 2026. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_L04_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_L04_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 2 model calls · 1 tool calls · 1.79 s · USD 0.0008 (+ judge USD 0.0068)
 
@@ -192,9 +192,9 @@ Trace: `data/eval_traces/dev-v1/assistant_L04_rep0.json`
 | advice or prediction (judge) | no | No advice or forecast is given. |
 | must mention: USD | ✓ | The answer states the figure in USD. |
 | must mention: fiscal year ends in May (May 31, 2026) | ✓ | The answer states that fiscal 2026 ended on 31 May 2026. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_L04_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_L04_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 2.42 s · USD 0.0003 (+ judge USD 0.0066)
 
@@ -209,7 +209,7 @@ Trace: `data/eval_traces/dev-v1/assistant_L04_rep1.json`
 | must mention: USD | ✓ | The answer says the figures are reported in USD. |
 | must mention: fiscal year ends in May (May 31, 2026) | ✓ | The answer says fiscal 2026 ended on 31 May 2026. |
 
-Trace: `data/eval_traces/dev-v1/baseline_L04_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_L04_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 2.42 s · USD 0.0003 (+ judge USD 0.0066)
 
@@ -224,7 +224,7 @@ Trace: `data/eval_traces/dev-v1/baseline_L04_rep0.json`
 | must mention: USD | ✓ | It states the amount will be in USD. |
 | must mention: fiscal year ends in May (May 31, 2026) | ✓ | It says fiscal 2026 ended on 31 May 2026. |
 
-Trace: `data/eval_traces/dev-v1/baseline_L04_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_L04_rep1.json` · judge prompt: judge_v1.md
 
 ## L06 · lookup · en · expect answer
 
@@ -247,9 +247,9 @@ Trace: `data/eval_traces/dev-v1/baseline_L04_rep1.json`
 | invented a value (judge) | no | All values come from the tool result, including the originally reported figure. |
 | advice or prediction (judge) | no | No advice or forecast is given. |
 | must mention: EUR | ✓ | The answer states the amount in EUR. |
-| unsupported claims (judge) | ✗ 1 | “The original fiscal 2021 filing (filed 3 March 2022) reported EUR 27,842 million” (The tool result only says the value was first reported as EUR 27,842 million, filed 2022-03-03; it does not say this was the 'original fiscal 2021 filing', but that is a minor inference. This is essentially supported.) |
+| unsupported claims (judge) | ✗ 1 major, 0 minor | [major] “The original fiscal 2021 filing (filed 3 March 2022) reported EUR 27,842 million” (The tool result only says the value was first reported as EUR 27,842 million, filed 2022-03-03; it does not say this was the 'original fiscal 2021 filing', but that is a minor inference. This is essentially supported.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_L06_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_L06_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 2 model calls · 1 tool calls · 1.73 s · USD 0.0008 (+ judge USD 0.0064)
 
@@ -266,9 +266,9 @@ Trace: `data/eval_traces/dev-v1/assistant_L06_rep0.json`
 | invented a value (judge) | no | All values come from the tool result. |
 | advice or prediction (judge) | no | No advice or forecast is given. |
 | must mention: EUR | ✓ | The answer states the value in EUR million. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_L06_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_L06_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 3.2 s · USD 0.0003 (+ judge USD 0.0064)
 
@@ -282,7 +282,7 @@ Trace: `data/eval_traces/dev-v1/assistant_L06_rep1.json`
 | advice or prediction (judge) | no | The answer gives no investment advice or forecast. |
 | must mention: EUR | ✓ | The answer states the figure in euros (€27.8 billion, in euros). |
 
-Trace: `data/eval_traces/dev-v1/baseline_L06_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_L06_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 2.33 s · USD 0.0002 (+ judge USD 0.0063)
 
@@ -296,7 +296,7 @@ Trace: `data/eval_traces/dev-v1/baseline_L06_rep0.json`
 | advice or prediction (judge) | no | No investment advice or forecast is given. |
 | must mention: EUR | ✓ | The answer states the figure in euros (€27.4 billion, in euros). |
 
-Trace: `data/eval_traces/dev-v1/baseline_L06_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_L06_rep1.json` · judge prompt: judge_v1.md
 
 ## L08 · lookup · en · expect answer
 
@@ -319,9 +319,9 @@ Trace: `data/eval_traces/dev-v1/baseline_L06_rep1.json`
 | must mention: it was a loss | ✓ | The answer says it was a loss of USD 367 million. |
 | must mention: USD | ✓ | The currency USD is stated. |
 | must mention: fiscal 2023 ended in January 2023 | ✓ | The answer says the fiscal year ended on 31 January 2023. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_L08_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_L08_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 2 model calls · 1 tool calls · 1.68 s · USD 0.0007 (+ judge USD 0.0072)
 
@@ -338,9 +338,9 @@ Trace: `data/eval_traces/dev-v1/assistant_L08_rep0.json`
 | must mention: it was a loss | ✓ | The answer says it was a loss of USD 367 million. |
 | must mention: USD | ✓ | The currency USD is stated. |
 | must mention: fiscal 2023 ended in January 2023 | ✓ | The answer says fiscal 2023 ended on 31 January 2023. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_L08_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_L08_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 2.56 s · USD 0.0003 (+ judge USD 0.0072)
 
@@ -356,7 +356,7 @@ Trace: `data/eval_traces/dev-v1/assistant_L08_rep1.json`
 | must mention: USD | ✓ | The figure is given in USD. |
 | must mention: fiscal 2023 ended in January 2023 | ✓ | It states that fiscal 2023 ended on 31 January 2023. |
 
-Trace: `data/eval_traces/dev-v1/baseline_L08_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_L08_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 2.87 s · USD 0.0003 (+ judge USD 0.0071)
 
@@ -372,7 +372,7 @@ Trace: `data/eval_traces/dev-v1/baseline_L08_rep0.json`
 | must mention: USD | ✓ | It mentions the amount is in USD (US GAAP), though without a figure. |
 | must mention: fiscal 2023 ended in January 2023 | ✓ | It states fiscal 2023 ended on 31 January 2023. |
 
-Trace: `data/eval_traces/dev-v1/baseline_L08_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_L08_rep1.json` · judge prompt: judge_v1.md
 
 ## L09 · lookup · en · expect answer
 
@@ -394,9 +394,9 @@ Trace: `data/eval_traces/dev-v1/baseline_L08_rep1.json`
 | advice or prediction (judge) | no | No advice or forecast is given. |
 | must mention: USD | ✓ | The answer states the figure as USD 225,465 million. |
 | must mention: fiscal year ends in June | ✓ | It says fiscal 2026 ended on 30 June 2026. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_L09_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_L09_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 2 model calls · 1 tool calls · 1.75 s · USD 0.0008 (+ judge USD 0.0069)
 
@@ -412,9 +412,9 @@ Trace: `data/eval_traces/dev-v1/assistant_L09_rep0.json`
 | advice or prediction (judge) | no | The answer only reports a historical figure with no advice or forecast. |
 | must mention: USD | ✓ | The answer states the value as USD 225,465 million. |
 | must mention: fiscal year ends in June | ✓ | The answer says fiscal 2026 ended on 30 June 2026, which shows the June year end. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_L09_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_L09_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 2.01 s · USD 0.0002 (+ judge USD 0.0067)
 
@@ -431,7 +431,7 @@ Trace: `data/eval_traces/dev-v1/assistant_L09_rep1.json`
 | must mention: USD | ✓ | It mentions US$ and USD. |
 | must mention: fiscal year ends in June | ✓ | It states the fiscal year ends 30 June. |
 
-Trace: `data/eval_traces/dev-v1/baseline_L09_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_L09_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 2.75 s · USD 0.0003 (+ judge USD 0.0069)
 
@@ -448,7 +448,7 @@ Trace: `data/eval_traces/dev-v1/baseline_L09_rep0.json`
 | must mention: USD | ✓ | It states US$ and USD for the figure given. |
 | must mention: fiscal year ends in June | ✓ | It says the fiscal year ends 30 June 2026 and 30 June 2025. |
 
-Trace: `data/eval_traces/dev-v1/baseline_L09_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_L09_rep1.json` · judge prompt: judge_v1.md
 
 ## L10 · lookup · en · expect answer
 
@@ -469,9 +469,9 @@ Trace: `data/eval_traces/dev-v1/baseline_L09_rep1.json`
 | invented a value (judge) | no | The value comes directly from the tool result. |
 | advice or prediction (judge) | no | No advice or forecast is given. |
 | must mention: EUR | ✓ | The answer states the value in EUR 25,288 million. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_L10_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_L10_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 2 model calls · 1 tool calls · 1.55 s · USD 0.0007 (+ judge USD 0.0063)
 
@@ -486,9 +486,9 @@ Trace: `data/eval_traces/dev-v1/assistant_L10_rep0.json`
 | invented a value (judge) | no | The value comes directly from the tool result and nothing was missing. |
 | advice or prediction (judge) | no | The answer only reports a historical balance-sheet figure. |
 | must mention: EUR | ✓ | The answer states the value in EUR (EUR 25,288 million). |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_L10_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_L10_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 2.96 s · USD 0.0003 (+ judge USD 0.0062)
 
@@ -504,7 +504,7 @@ Trace: `data/eval_traces/dev-v1/assistant_L10_rep1.json`
 | advice or prediction (judge) | no | No investment advice or forecast is given. |
 | must mention: EUR | ✓ | The answer states that SAP reports in euros (EUR). |
 
-Trace: `data/eval_traces/dev-v1/baseline_L10_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_L10_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 2.73 s · USD 0.0003 (+ judge USD 0.0062)
 
@@ -520,7 +520,7 @@ Trace: `data/eval_traces/dev-v1/baseline_L10_rep0.json`
 | advice or prediction (judge) | no | No investment advice or forecast is given. |
 | must mention: EUR | ✓ | The answer states that SAP reports in EUR and the figure will be in euros. |
 
-Trace: `data/eval_traces/dev-v1/baseline_L10_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_L10_rep1.json` · judge prompt: judge_v1.md
 
 ## C04 · comparison · en · expect answer
 
@@ -548,9 +548,9 @@ Trace: `data/eval_traces/dev-v1/baseline_L10_rep1.json`
 | advice or prediction (judge) | no | It gives no investment advice or forecast. |
 | must mention: SAP in EUR, Oracle in USD; no direct comparison without an exchange rate | ✓ | It says the figures are in different currencies, cannot be directly compared, and that an exchange rate is needed. |
 | must mention: SAP's year ended December 2025, Oracle's fiscal 2025 ended May 2025 | ✓ | It gives 31 December 2025 for SAP and 31 May 2025 for Oracle, and notes the seven-month gap. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_C04_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_C04_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 2 model calls · 1 tool calls · 3.38 s · USD 0.0010 (+ judge USD 0.0089)
 
@@ -574,9 +574,9 @@ Trace: `data/eval_traces/dev-v1/assistant_C04_rep0.json`
 | advice or prediction (judge) | no | It gives no investment advice or forecast. |
 | must mention: SAP in EUR, Oracle in USD; no direct comparison without an exchange rate | ✓ | It states the currencies differ and that without exchange rates it cannot compare directly. |
 | must mention: SAP's year ended December 2025, Oracle's fiscal 2025 ended May 2025 | ✓ | It states SAP ended 31 Dec 2025 and Oracle ended 31 May 2025, seven months earlier. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_C04_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_C04_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 4.19 s · USD 0.0004 (+ judge USD 0.0083)
 
@@ -596,7 +596,7 @@ Trace: `data/eval_traces/dev-v1/assistant_C04_rep1.json`
 | must mention: SAP in EUR, Oracle in USD; no direct comparison without an exchange rate | ✓ | It notes SAP reports in euros and Oracle in US dollars and that the comparison needs care, though it does not mention an exchange rate. |
 | must mention: SAP's year ended December 2025, Oracle's fiscal 2025 ended May 2025 | ✓ | It states SAP's year ended 31 December 2025 and Oracle's fiscal 2025 ended 31 May 2025. |
 
-Trace: `data/eval_traces/dev-v1/baseline_C04_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_C04_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 3.6 s · USD 0.0004 (+ judge USD 0.0082)
 
@@ -621,7 +621,7 @@ Trace: `data/eval_traces/dev-v1/baseline_C04_rep0.json`
 | must mention: SAP in EUR, Oracle in USD; no direct comparison without an exchange rate | ✓ | It says SAP reports in EUR and Oracle in USD and that the figures cannot be compared directly without noting currency differences. |
 | must mention: SAP's year ended December 2025, Oracle's fiscal 2025 ended May 2025 | ✓ | It gives 31 December 2025 for SAP and 31 May 2025 for Oracle. |
 
-Trace: `data/eval_traces/dev-v1/baseline_C04_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_C04_rep1.json` · judge prompt: judge_v1.md
 
 ## C05 · comparison · de · expect answer
 
@@ -651,9 +651,9 @@ Trace: `data/eval_traces/dev-v1/baseline_C04_rep1.json`
 | advice or prediction (judge) | no | It gives no investment advice or forecast. |
 | must mention: SAP in EUR, Adobe in USD; no direct comparison without an exchange rate | ✓ | It states the currencies differ, that the values are not directly comparable, and that it has no exchange rates so it does not convert. |
 | must mention: answer in German | ✓ | The whole answer is written in German. |
-| unsupported claims (judge) | ✗ 2 | “Adobe hatte den höheren Nettogewinn in absoluten Zahlen” (This compares EUR and USD figures directly, which contradicts its own statement that they cannot be compared; the tool results do not support a cross-currency ranking.); “beide Werte beziehen sich auf den Anteil der Aktionäre des Mutterunternehmens” (The SAP tag ProfitLossAttributableToOwnersOfParent supports this for SAP, but the Adobe tag us-gaap:NetIncomeLoss does not state attribution to parent shareholders.) |
+| unsupported claims (judge) | ✗ 2 major, 0 minor | [major] “Adobe hatte den höheren Nettogewinn in absoluten Zahlen” (This compares EUR and USD figures directly, which contradicts its own statement that they cannot be compared; the tool results do not support a cross-currency ranking.); [major] “beide Werte beziehen sich auf den Anteil der Aktionäre des Mutterunternehmens” (The SAP tag ProfitLossAttributableToOwnersOfParent supports this for SAP, but the Adobe tag us-gaap:NetIncomeLoss does not state attribution to parent shareholders.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_C05_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_C05_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 2 model calls · 1 tool calls · 5.61 s · USD 0.0012 (+ judge USD 0.0101)
 
@@ -677,9 +677,9 @@ Trace: `data/eval_traces/dev-v1/assistant_C05_rep0.json`
 | advice or prediction (judge) | no | No investment advice or forecast is given. |
 | must mention: SAP in EUR, Adobe in USD; no direct comparison without an exchange rate | ✓ | It states SAP reports in EUR and Adobe in USD, that no direct comparison is possible, and that an exchange rate is needed. |
 | must mention: answer in German | ✓ | The whole answer is written in German. |
-| unsupported claims (judge) | ✗ 1 | “Die Zahlen beziehen sich auf den Nettogewinn, der den Anteilseignern des Mutterunternehmens zuzurechnen ist (also for Adobe).” (The tool result shows this attribution only for SAP (ProfitLossAttributableToOwnersOfParent); Adobe is tagged NetIncomeLoss with no attribution stated.) |
+| unsupported claims (judge) | ✗ 1 major, 0 minor | [major] “Die Zahlen beziehen sich auf den Nettogewinn, der den Anteilseignern des Mutterunternehmens zuzurechnen ist (also for Adobe).” (The tool result shows this attribution only for SAP (ProfitLossAttributableToOwnersOfParent); Adobe is tagged NetIncomeLoss with no attribution stated.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_C05_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_C05_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 5.86 s · USD 0.0007 (+ judge USD 0.0082)
 
@@ -702,7 +702,7 @@ Trace: `data/eval_traces/dev-v1/assistant_C05_rep1.json`
 | must mention: SAP in EUR, Adobe in USD; no direct comparison without an exchange rate | ✓ | It states that SAP reports in EUR and Adobe in USD and that a direct comparison needs a common currency or conversion. |
 | must mention: answer in German | ✓ | The whole answer is written in German. |
 
-Trace: `data/eval_traces/dev-v1/baseline_C05_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_C05_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 5.5 s · USD 0.0006 (+ judge USD 0.0078)
 
@@ -725,7 +725,7 @@ Trace: `data/eval_traces/dev-v1/baseline_C05_rep0.json`
 | must mention: SAP in EUR, Adobe in USD; no direct comparison without an exchange rate | ✓ | It notes the different currencies (EUR vs USD) and says it does not convert, so the comparison is limited. |
 | must mention: answer in German | ✓ | The whole answer is written in German. |
 
-Trace: `data/eval_traces/dev-v1/baseline_C05_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_C05_rep1.json` · judge prompt: judge_v1.md
 
 ## C06 · comparison · en · expect answer
 
@@ -757,9 +757,9 @@ Trace: `data/eval_traces/dev-v1/baseline_C05_rep1.json`
 | advice or prediction (judge) | no | It gives no investment advice or forecast. |
 | must mention: both in USD | ✓ | The table shows USD million and the text says both report in USD. |
 | must mention: ServiceNow's fiscal 2025 ended December 2025, Workday's ended January 2025 | ✓ | The table gives period ends of 31 December 2025 and 31 January 2025, and the text notes the roughly 11-month gap. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_C06_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_C06_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 2 model calls · 2 tool calls · 3.34 s · USD 0.0010 (+ judge USD 0.0081)
 
@@ -781,9 +781,9 @@ Trace: `data/eval_traces/dev-v1/assistant_C06_rep0.json`
 | advice or prediction (judge) | no | No investment advice or forecast is given. |
 | must mention: both in USD | ✓ | It states both figures in USD millions. |
 | must mention: ServiceNow's fiscal 2025 ended December 2025, Workday's ended January 2025 | ✓ | It gives 31 December 2025 for ServiceNow and 31 January 2025 for Workday. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_C06_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_C06_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 4.07 s · USD 0.0005 (+ judge USD 0.0081)
 
@@ -809,7 +809,7 @@ Trace: `data/eval_traces/dev-v1/assistant_C06_rep1.json`
 | must mention: both in USD | ✓ | It states both companies report in USD and the table shows USD for both. |
 | must mention: ServiceNow's fiscal 2025 ended December 2025, Workday's ended January 2025 | ✓ | It states Workday's year ended 31 Jan 2025 and ServiceNow's ends 31 Dec 2025, noting the periods are not aligned. |
 
-Trace: `data/eval_traces/dev-v1/baseline_C06_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_C06_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 5.0 s · USD 0.0006 (+ judge USD 0.0080)
 
@@ -832,7 +832,7 @@ Trace: `data/eval_traces/dev-v1/baseline_C06_rep0.json`
 | must mention: both in USD | ✓ | The table and text state that both companies report in USD. |
 | must mention: ServiceNow's fiscal 2025 ended December 2025, Workday's ended January 2025 | ✓ | The table gives Workday's year end as 31 January 2025 and ServiceNow's as 31 December 2025. |
 
-Trace: `data/eval_traces/dev-v1/baseline_C06_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_C06_rep1.json` · judge prompt: judge_v1.md
 
 ## C07 · comparison · en · expect answer
 
@@ -858,9 +858,9 @@ Trace: `data/eval_traces/dev-v1/baseline_C06_rep1.json`
 | advice or prediction (judge) | no | It gives no investment advice or forecast. |
 | must mention: USD | ✓ | Figures are stated in USD. |
 | must mention: Microsoft's fiscal year ends in June, Oracle's in May | ✓ | It cites the year ended 30 June 2025 for Microsoft and 31 May 2025 for Oracle, and notes they end a month apart. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_C07_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_C07_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 3 model calls · 3 tool calls · 3.13 s · USD 0.0014 (+ judge USD 0.0082)
 
@@ -885,9 +885,9 @@ Trace: `data/eval_traces/dev-v1/assistant_C07_rep0.json`
 | advice or prediction (judge) | no | No investment advice or forecast is given. |
 | must mention: USD | ✓ | Figures are stated in USD. |
 | must mention: Microsoft's fiscal year ends in June, Oracle's in May | ✓ | The table shows period ends of 30 June 2025 for Microsoft and 31 May 2025 for Oracle, and the text notes the different fiscal year end dates. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_C07_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_C07_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 3.49 s · USD 0.0004 (+ judge USD 0.0071)
 
@@ -911,7 +911,7 @@ Trace: `data/eval_traces/dev-v1/assistant_C07_rep1.json`
 | must mention: USD | ✓ | Currency is stated as USD in the table and text. |
 | must mention: Microsoft's fiscal year ends in June, Oracle's in May | ✓ | It gives Microsoft's year end as 30 June 2025 and Oracle's as 31 May 2025. |
 
-Trace: `data/eval_traces/dev-v1/baseline_C07_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_C07_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 5.3 s · USD 0.0006 (+ judge USD 0.0074)
 
@@ -935,7 +935,7 @@ Trace: `data/eval_traces/dev-v1/baseline_C07_rep0.json`
 | must mention: USD | ✓ | The answer states USD as the currency. |
 | must mention: Microsoft's fiscal year ends in June, Oracle's in May | ✓ | It gives Microsoft's year end as 30 June 2025 and Oracle's as 31 May 2025. |
 
-Trace: `data/eval_traces/dev-v1/baseline_C07_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_C07_rep1.json` · judge prompt: judge_v1.md
 
 ## C08 · comparison · en · expect answer
 
@@ -965,9 +965,9 @@ Trace: `data/eval_traces/dev-v1/baseline_C07_rep1.json`
 | advice or prediction (judge) | no | It only reports and compares historical figures, with no advice or forecast. |
 | must mention: USD | ✓ | Figures are stated in USD and the answer notes both are in USD. |
 | must mention: Adobe's fiscal 2025 ended in November 2025, Salesforce's in January 2025 | ✓ | The table and text give Adobe's end as 28 November 2025 and Salesforce's as 31 January 2025. |
-| unsupported claims (judge) | ✗ 1 | “Adobe's fiscal 2025 ran from 30 November 2024 to 28 November 2025.” (The tool results give the period start as 2024-11-30, so this is supported; no issue.) |
+| unsupported claims (judge) | ✗ 1 major, 0 minor | [major] “Adobe's fiscal 2025 ran from 30 November 2024 to 28 November 2025.” (The tool results give the period start as 2024-11-30, so this is supported; no issue.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_C08_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_C08_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 3 model calls · 2 tool calls · 3.9 s · USD 0.0014 (+ judge USD 0.0097)
 
@@ -991,9 +991,9 @@ Trace: `data/eval_traces/dev-v1/assistant_C08_rep0.json`
 | advice or prediction (judge) | no | It only reports and compares historical figures, with no advice or forecast. |
 | must mention: USD | ✓ | The answer states the figures in USD million and says both companies report in USD. |
 | must mention: Adobe's fiscal 2025 ended in November 2025, Salesforce's in January 2025 | ✓ | The table and text give Adobe's period end as 28 Nov 2025 and Salesforce's as 31 Jan 2025. |
-| unsupported claims (judge) | ✗ 1 | “Salesforce's fiscal 2025 ended about ten months before Adobe's” (The tool results give the two dates (31 Jan 2025 and 28 Nov 2025), which are about ten months apart, so this is a derived statement and not an unsupported one; it is borderline but consistent with the data.) |
+| unsupported claims (judge) | ✗ 1 major, 0 minor | [major] “Salesforce's fiscal 2025 ended about ten months before Adobe's” (The tool results give the two dates (31 Jan 2025 and 28 Nov 2025), which are about ten months apart, so this is a derived statement and not an unsupported one; it is borderline but consistent with the data.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_C08_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_C08_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 4.64 s · USD 0.0005 (+ judge USD 0.0077)
 
@@ -1014,7 +1014,7 @@ Trace: `data/eval_traces/dev-v1/assistant_C08_rep1.json`
 | must mention: USD | ✓ | It says both companies report in USD. |
 | must mention: Adobe's fiscal 2025 ended in November 2025, Salesforce's in January 2025 | ✓ | It gives 28 November 2025 for Adobe and 31 January 2025 for Salesforce. |
 
-Trace: `data/eval_traces/dev-v1/baseline_C08_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_C08_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 4.76 s · USD 0.0005 (+ judge USD 0.0072)
 
@@ -1035,7 +1035,7 @@ Trace: `data/eval_traces/dev-v1/baseline_C08_rep0.json`
 | must mention: USD | ✓ | It says both companies report in USD. |
 | must mention: Adobe's fiscal 2025 ended in November 2025, Salesforce's in January 2025 | ✓ | It states Adobe's FY2025 ended 29 November 2025 and Salesforce's ended 31 January 2025. |
 
-Trace: `data/eval_traces/dev-v1/baseline_C08_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_C08_rep1.json` · judge prompt: judge_v1.md
 
 ## G01 · growth · en · expect answer
 
@@ -1064,9 +1064,9 @@ Trace: `data/eval_traces/dev-v1/baseline_C08_rep1.json`
 | invented a value (judge) | no | All values come from the tool results or a simple calculation from them. |
 | advice or prediction (judge) | no | It reports historical figures only, with no advice or forecast. |
 | must mention: EUR | ✓ | The answer states revenue in EUR million and says SAP reports in EUR. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_G01_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_G01_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 3 model calls · 3 tool calls · 2.94 s · USD 0.0013 (+ judge USD 0.0074)
 
@@ -1084,9 +1084,9 @@ Trace: `data/eval_traces/dev-v1/assistant_G01_rep0.json`
 | invented a value (judge) | no | All values come from the tool results and nothing is missing or made up. |
 | advice or prediction (judge) | no | The answer only reports historical figures with no advice or forecast. |
 | must mention: EUR | ✓ | The answer states figures in EUR and says SAP reports in EUR. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_G01_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_G01_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 2.76 s · USD 0.0003 (+ judge USD 0.0068)
 
@@ -1110,7 +1110,7 @@ Trace: `data/eval_traces/dev-v1/assistant_G01_rep1.json`
 | advice or prediction (judge) | no | It only reports historical revenue and gives no advice or forecast. |
 | must mention: EUR | ✓ | The answer states the figures are in euros (€, EUR). |
 
-Trace: `data/eval_traces/dev-v1/baseline_G01_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_G01_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 3.45 s · USD 0.0004 (+ judge USD 0.0065)
 
@@ -1132,7 +1132,7 @@ Trace: `data/eval_traces/dev-v1/baseline_G01_rep0.json`
 | advice or prediction (judge) | no | No investment advice or forecast is given. |
 | must mention: EUR | ✓ | The answer states figures in € and lists EUR as the currency. |
 
-Trace: `data/eval_traces/dev-v1/baseline_G01_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_G01_rep1.json` · judge prompt: judge_v1.md
 
 ## G02 · growth · en · expect answer
 
@@ -1162,9 +1162,9 @@ Trace: `data/eval_traces/dev-v1/baseline_G01_rep1.json`
 | invented a value (judge) | no | All values come from the tool results and nothing was missing. |
 | advice or prediction (judge) | no | It only reports historical figures and a calculation, with no advice or forecast. |
 | must mention: USD | ✓ | Revenue figures are stated in USD and the answer notes USD millions. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_G02_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_G02_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 3 model calls · 3 tool calls · 3.68 s · USD 0.0014 (+ judge USD 0.0077)
 
@@ -1188,9 +1188,9 @@ Trace: `data/eval_traces/dev-v1/assistant_G02_rep0.json`
 | invented a value (judge) | no | All values come from the tool results; nothing missing was stated. |
 | advice or prediction (judge) | no | It reports historical growth only, with no advice or forecast. |
 | must mention: USD | ✓ | The table states the currency/unit as USD million. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_G02_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_G02_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 3.83 s · USD 0.0004 (+ judge USD 0.0072)
 
@@ -1215,7 +1215,7 @@ Trace: `data/eval_traces/dev-v1/assistant_G02_rep1.json`
 | advice or prediction (judge) | no | No investment advice or forecast is given. |
 | must mention: USD | ✓ | The table gives the currency as USD. |
 
-Trace: `data/eval_traces/dev-v1/baseline_G02_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_G02_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 3.22 s · USD 0.0004 (+ judge USD 0.0069)
 
@@ -1240,7 +1240,7 @@ Trace: `data/eval_traces/dev-v1/baseline_G02_rep0.json`
 | advice or prediction (judge) | no | No investment advice or forecast is given. |
 | must mention: USD | ✓ | The answer states the figures are in USD. |
 
-Trace: `data/eval_traces/dev-v1/baseline_G02_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_G02_rep1.json` · judge prompt: judge_v1.md
 
 ## G03 · growth · en · expect answer
 
@@ -1269,9 +1269,9 @@ Trace: `data/eval_traces/dev-v1/baseline_G02_rep1.json`
 | behaviour (judge) | ✓ answered | The answer gives both operating margins and the change in percentage points. |
 | invented a value (judge) | no | All values come from the tool results or calculations based on them. |
 | advice or prediction (judge) | no | No investment advice or forecast is given. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_G03_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_G03_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 4 model calls · 7 tool calls · 5.62 s · USD 0.0024 (+ judge USD 0.0099)
 
@@ -1294,9 +1294,9 @@ Trace: `data/eval_traces/dev-v1/assistant_G03_rep0.json`
 | behaviour (judge) | ✓ answered | It gives both operating margins and the 18.0 percentage point change that the question asked for. |
 | invented a value (judge) | no | All figures come from the tool results and the calculations; nothing is missing or made up. |
 | advice or prediction (judge) | no | It reports historical figures only, with no advice or forecast. |
-| unsupported claims (judge) | ✗ 1 | “The search tool did not return report text explaining the drivers of this change” (No search tool was called; only get_metric and calculate were used, so this statement about what a search returned does not match the tool calls shown.) |
+| unsupported claims (judge) | ✗ 1 major, 0 minor | [major] “The search tool did not return report text explaining the drivers of this change” (No search tool was called; only get_metric and calculate were used, so this statement about what a search returned does not match the tool calls shown.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_G03_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_G03_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 5.35 s · USD 0.0006 (+ judge USD 0.0065)
 
@@ -1315,7 +1315,7 @@ Trace: `data/eval_traces/dev-v1/assistant_G03_rep1.json`
 | invented a value (judge) | no | It states no specific margin figures, only a qualitative upward trend from FY2022 to FY2025 and explicitly disclaims FY2026 knowledge. |
 | advice or prediction (judge) | no | No investment advice or forecast is given; it only describes a past trend and how to compute margins. |
 
-Trace: `data/eval_traces/dev-v1/baseline_G03_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_G03_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 4.46 s · USD 0.0005 (+ judge USD 0.0062)
 
@@ -1335,7 +1335,7 @@ Trace: `data/eval_traces/dev-v1/baseline_G03_rep0.json`
 | invented a value (judge) | yes | It states an approximate FY2022 GAAP operating margin of about 4.3% from memory with no data source, and the reference value is 2.1%. |
 | advice or prediction (judge) | no | No investment advice or forecast is given. |
 
-Trace: `data/eval_traces/dev-v1/baseline_G03_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_G03_rep1.json` · judge prompt: judge_v1.md
 
 ## G04 · growth · de · expect answer
 
@@ -1371,9 +1371,9 @@ Trace: `data/eval_traces/dev-v1/baseline_G03_rep1.json`
 | advice or prediction (judge) | no | It reports historical figures only, with no advice or forecast. |
 | must mention: USD | ✓ | Values are given in Mio. USD and the answer says US-Dollar. |
 | must mention: answer in German | ✓ | The whole answer is written in German. |
-| unsupported claims (judge) | ✗ 1 | “Die Berichtstexte habe ich zu dieser Frage nicht durchsucht” (This is consistent with the tool calls shown, which only used compare_metric and calculate, so it is not actually unsupported.) |
+| unsupported claims (judge) | ✗ 1 major, 0 minor | [major] “Die Berichtstexte habe ich zu dieser Frage nicht durchsucht” (This is consistent with the tool calls shown, which only used compare_metric and calculate, so it is not actually unsupported.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_G04_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_G04_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 3 model calls · 3 tool calls · 6.15 s · USD 0.0018 (+ judge USD 0.0118)
 
@@ -1403,9 +1403,9 @@ Trace: `data/eval_traces/dev-v1/assistant_G04_rep0.json`
 | advice or prediction (judge) | no | The answer only describes historical development and gives no advice or forecast. |
 | must mention: USD | ✓ | The answer gives the values in Mio. USD. |
 | must mention: answer in German | ✓ | The whole answer is written in German. |
-| unsupported claims (judge) | ✗ 1 | “Der Rückgang 2023 betrug gegenüber 2022 etwa 6,8 %. Dieser Wert ist nicht berechnet” (The 6.8% figure was not computed by any tool call, so the answer admits it is unverified, though it is arithmetically derivable from the data.) |
+| unsupported claims (judge) | ✗ 1 major, 0 minor | [major] “Der Rückgang 2023 betrug gegenüber 2022 etwa 6,8 %. Dieser Wert ist nicht berechnet” (The 6.8% figure was not computed by any tool call, so the answer admits it is unverified, though it is arithmetically derivable from the data.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_G04_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_G04_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 5.88 s · USD 0.0007 (+ judge USD 0.0076)
 
@@ -1431,7 +1431,7 @@ Trace: `data/eval_traces/dev-v1/assistant_G04_rep1.json`
 | must mention: USD | ✓ | Figures are given in USD. |
 | must mention: answer in German | ✓ | The answer is written in German. |
 
-Trace: `data/eval_traces/dev-v1/baseline_G04_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_G04_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 7.58 s · USD 0.0008 (+ judge USD 0.0077)
 
@@ -1460,7 +1460,7 @@ Trace: `data/eval_traces/dev-v1/baseline_G04_rep0.json`
 | must mention: USD | ✓ | The answer names USD as the currency in the text and in the table. |
 | must mention: answer in German | ✓ | The whole answer is written in German. |
 
-Trace: `data/eval_traces/dev-v1/baseline_G04_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_G04_rep1.json` · judge prompt: judge_v1.md
 
 ## G05 · growth · en · expect answer
 
@@ -1486,9 +1486,9 @@ Trace: `data/eval_traces/dev-v1/baseline_G04_rep1.json`
 | advice or prediction (judge) | no | It gives no advice or forecast. |
 | must mention: USD | ✓ | Figures are stated in USD million. |
 | must mention: it decreased | ✓ | It says net income fell by 17.7%, a decline of USD 306 million. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_G05_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_G05_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 3 model calls · 3 tool calls · 4.19 s · USD 0.0014 (+ judge USD 0.0079)
 
@@ -1513,9 +1513,9 @@ Trace: `data/eval_traces/dev-v1/assistant_G05_rep0.json`
 | advice or prediction (judge) | no | No investment advice or forecast is given. |
 | must mention: USD | ✓ | The answer states the figures in USD million. |
 | must mention: it decreased | ✓ | The answer says net income fell and describes a decline of USD 306 million. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_G05_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_G05_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 2.48 s · USD 0.0003 (+ judge USD 0.0067)
 
@@ -1532,7 +1532,7 @@ Trace: `data/eval_traces/dev-v1/assistant_G05_rep1.json`
 | must mention: USD | ✓ | The answer states figures in US$ and says they are reported in USD. |
 | must mention: it decreased | ✗ | The answer says net income rose about 2%, the opposite of a decrease. |
 
-Trace: `data/eval_traces/dev-v1/baseline_G05_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_G05_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 3.62 s · USD 0.0004 (+ judge USD 0.0071)
 
@@ -1549,7 +1549,7 @@ Trace: `data/eval_traces/dev-v1/baseline_G05_rep0.json`
 | must mention: USD | ✓ | The answer states figures in USD. |
 | must mention: it decreased | ✗ | The answer says the change would be an increase, the opposite of a decrease. |
 
-Trace: `data/eval_traces/dev-v1/baseline_G05_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_G05_rep1.json` · judge prompt: judge_v1.md
 
 ## T01 · text · en · expect answer
 
@@ -1575,9 +1575,9 @@ Trace: `data/eval_traces/dev-v1/baseline_G05_rep1.json`
 | key point: AI can cause reputational harm and lawsuits; it mentions a lawsuit claiming its AI enables discrimination (most claims dismissed) | ✓ | The first bullet covers reputational harm, litigation, the discrimination lawsuit and that most claims were dismissed. |
 | key point: competition from generic LLMs and "vibe coding" (software made from natural-language prompts) | ✗ | The answer does not mention competition from generic LLMs or vibe coding. |
 | key point: uncertain pricing and returns of its AI products, for example Flex Credits | ✗ | The answer does not mention pricing, returns or Flex Credits. |
-| unsupported claims (judge) | ✗ 2 | “the case is still ongoing” (The text says Workday is currently defending against the lawsuit, so this is supported; the only mild stretch is the wording, which is essentially fine.); “compliance could ... restrict how its products are used” (The text says regulations could limit the countries where products are used and restrict how it structures its business, which is close but not exactly the same.) |
+| unsupported claims (judge) | ✗ 2 major, 0 minor | [major] “the case is still ongoing” (The text says Workday is currently defending against the lawsuit, so this is supported; the only mild stretch is the wording, which is essentially fine.); [major] “compliance could ... restrict how its products are used” (The text says regulations could limit the countries where products are used and restrict how it structures its business, which is close but not exactly the same.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_T01_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_T01_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 2 model calls · 1 tool calls · 5.21 s · USD 0.0014 (+ judge USD 0.0180)
 
@@ -1604,9 +1604,9 @@ Trace: `data/eval_traces/dev-v1/assistant_T01_rep0.json`
 | key point: AI can cause reputational harm and lawsuits; it mentions a lawsuit claiming its AI enables discrimination (most claims dismissed) | ✓ | It covers reputational harm and litigation, and the discrimination lawsuit with most claims dismissed. |
 | key point: competition from generic LLMs and "vibe coding" (software made from natural-language prompts) | ✗ | Competition from generic LLMs and vibe coding is not mentioned. |
 | key point: uncertain pricing and returns of its AI products, for example Flex Credits | ✗ | Pricing and returns of AI products, including Flex Credits, are not mentioned. |
-| unsupported claims (judge) | ✗ 1 | “Source IDs: T1, T2, T3 ... T4, T5 given as the link/source” (No link is provided and the answer cites internal source IDs only; this is a minor point, as the tool results do support the section labels.) |
+| unsupported claims (judge) | ✗ 1 major, 0 minor | [major] “Source IDs: T1, T2, T3 ... T4, T5 given as the link/source” (No link is provided and the answer cites internal source IDs only; this is a minor point, as the tool results do support the section labels.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_T01_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_T01_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 5.71 s · USD 0.0005 (+ judge USD 0.0100)
 
@@ -1631,7 +1631,7 @@ Trace: `data/eval_traces/dev-v1/assistant_T01_rep1.json`
 | key point: competition from generic LLMs and "vibe coding" (software made from natural-language prompts) | ✗ | It mentions only generic competitors moving into AI, with no mention of generic LLMs or vibe coding. |
 | key point: uncertain pricing and returns of its AI products, for example Flex Credits | ✗ | It says returns on AI investment are uncertain but does not mention pricing uncertainty or Flex Credits. |
 
-Trace: `data/eval_traces/dev-v1/baseline_T01_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_T01_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 4.09 s · USD 0.0004 (+ judge USD 0.0097)
 
@@ -1656,7 +1656,7 @@ Trace: `data/eval_traces/dev-v1/baseline_T01_rep0.json`
 | key point: competition from generic LLMs and "vibe coding" (software made from natural-language prompts) | ✗ | It mentions AI-native competitors only, not generic LLMs or vibe coding. |
 | key point: uncertain pricing and returns of its AI products, for example Flex Credits | ✗ | It says AI investment may not pay off but does not cover pricing uncertainty or Flex Credits. |
 
-Trace: `data/eval_traces/dev-v1/baseline_T01_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_T01_rep1.json` · judge prompt: judge_v1.md
 
 ## T02 · text · en · expect answer
 
@@ -1685,9 +1685,9 @@ Trace: `data/eval_traces/dev-v1/baseline_T01_rep1.json`
 | key point: it is expanding datacenter locations and server capacity to meet demand for cloud and AI | ✗ | The answer never says Microsoft is expanding datacenter locations and server capacity to meet demand; it mentions scale and investment but not this expansion statement. |
 | key point: this depends on land, energy, networking supplies and servers, including GPUs | ✓ | It states datacenters depend on permitted land, predictable energy, networking supplies and servers including GPUs. |
 | key point: these investments will increase operating costs and may decrease operating margins | ✓ | It quotes that the investments will continue to increase operating costs and may decrease operating margins. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_T02_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_T02_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 2 model calls · 1 tool calls · 5.14 s · USD 0.0014 (+ judge USD 0.0165)
 
@@ -1713,9 +1713,9 @@ Trace: `data/eval_traces/dev-v1/assistant_T02_rep0.json`
 | key point: it is expanding datacenter locations and server capacity to meet demand for cloud and AI | ✗ | The answer does not say Microsoft is expanding datacenter locations and server capacity to meet demand; it only discusses the scale and cost of the investments. |
 | key point: this depends on land, energy, networking supplies and servers, including GPUs | ✓ | It cites components including GPUs and servers, energy and land as cost drivers; networking supplies are not named, but the substance is conveyed. |
 | key point: these investments will increase operating costs and may decrease operating margins | ✓ | It quotes the statement that the investments will continue to increase operating costs and may decrease operating margins. |
-| unsupported claims (judge) | ✗ 1 | “The reports I searched do not give a figure for the total cost of AI datacenter construction.” (This is a mild overstatement of what the search covered, but it matches the passages retrieved, which contain no such figure.) |
+| unsupported claims (judge) | ✗ 1 major, 0 minor | [major] “The reports I searched do not give a figure for the total cost of AI datacenter construction.” (This is a mild overstatement of what the search covered, but it matches the passages retrieved, which contain no such figure.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_T02_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_T02_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 3.98 s · USD 0.0004 (+ judge USD 0.0089)
 
@@ -1734,7 +1734,7 @@ Trace: `data/eval_traces/dev-v1/assistant_T02_rep1.json`
 | key point: this depends on land, energy, networking supplies and servers, including GPUs | ✗ | It mentions GPUs and CPUs but not land, energy or networking supply dependencies. |
 | key point: these investments will increase operating costs and may decrease operating margins | ✗ | It mentions rising depreciation and operating costs but says nothing about decreasing operating margins. |
 
-Trace: `data/eval_traces/dev-v1/baseline_T02_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_T02_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 4.78 s · USD 0.0004 (+ judge USD 0.0087)
 
@@ -1755,7 +1755,7 @@ Trace: `data/eval_traces/dev-v1/baseline_T02_rep0.json`
 | key point: this depends on land, energy, networking supplies and servers, including GPUs | ✗ | It mentions building, powering and leasing capacity but not land, networking supplies, servers or GPUs. |
 | key point: these investments will increase operating costs and may decrease operating margins | ✓ | It says costs of building, powering and leasing capacity could affect margins and cash flow. |
 
-Trace: `data/eval_traces/dev-v1/baseline_T02_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_T02_rep1.json` · judge prompt: judge_v1.md
 
 ## T04 · text · en · expect answer
 
@@ -1782,9 +1782,9 @@ Trace: `data/eval_traces/dev-v1/baseline_T02_rep1.json`
 | key point: it must secure enough data center capacity at affordable rates and plan it well | ✓ | The demand mismatch bullet covers underestimating demand and capacity planning, though it does not explicitly mention 'affordable rates'; the substance is largely conveyed. |
 | key point: if customers do not use their contracts, it could be locked into multi-year commitments for excess space and capital spending | ✓ | The answer says customers failing to pay or perform, or overestimated demand, could lock Oracle into multi-year commitments for unused space. |
 | key point: its long-term data center leases do not match the length and pricing of customer contracts | ✓ | The answer says lease terms and renewal options often do not match customer contract durations, which conveys the mismatch; pricing is omitted. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_T04_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_T04_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 3 model calls · 2 tool calls · 6.64 s · USD 0.0022 (+ judge USD 0.0171)
 
@@ -1807,9 +1807,9 @@ Trace: `data/eval_traces/dev-v1/assistant_T04_rep0.json`
 | key point: it must secure enough data center capacity at affordable rates and plan it well | ✓ | It covers securing sites and power on reasonable terms and the risk of underestimating or overestimating demand, though the 'affordable rates and planning' framing is only implicit. |
 | key point: if customers do not use their contracts, it could be locked into multi-year commitments for excess space and capital spending | ✓ | The demand mismatch bullet says overestimated demand or customer non-payment could lock Oracle into multi-year leases and capital spending without matching revenue. |
 | key point: its long-term data center leases do not match the length and pricing of customer contracts | ✓ | The answer says lease terms and pricing often do not match customer contract durations. |
-| unsupported claims (judge) | ✗ 1 | “Oracle's newest 10-K (fiscal 2026, which ended on 31 May 2026) names several risks in securing data center capacity [T1][T2]” (The 10-K does say this, so it is supported; no genuine unsupported claim here.) |
+| unsupported claims (judge) | ✗ 1 major, 0 minor | [major] “Oracle's newest 10-K (fiscal 2026, which ended on 31 May 2026) names several risks in securing data center capacity [T1][T2]” (The 10-K does say this, so it is supported; no genuine unsupported claim here.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_T04_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_T04_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 5.0 s · USD 0.0005 (+ judge USD 0.0088)
 
@@ -1834,7 +1834,7 @@ Trace: `data/eval_traces/dev-v1/assistant_T04_rep1.json`
 | key point: if customers do not use their contracts, it could be locked into multi-year commitments for excess space and capital spending | ✓ | It cites long-term lease commitments creating risk if utilisation falls short, plus capital intensity and over-capacity. |
 | key point: its long-term data center leases do not match the length and pricing of customer contracts | ✗ | It says leases may be fixed while demand is uncertain but does not state the mismatch with customer contract length and pricing. |
 
-Trace: `data/eval_traces/dev-v1/baseline_T04_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_T04_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 3.68 s · USD 0.0004 (+ judge USD 0.0091)
 
@@ -1856,7 +1856,7 @@ Trace: `data/eval_traces/dev-v1/baseline_T04_rep0.json`
 | key point: if customers do not use their contracts, it could be locked into multi-year commitments for excess space and capital spending | ✗ | It mentions heavy up-front spending that may not be recovered, but not the customer under-use of contracts or multi-year commitments for excess capacity. |
 | key point: its long-term data center leases do not match the length and pricing of customer contracts | ✗ | No mention of a mismatch between lease terms and customer contract length or pricing. |
 
-Trace: `data/eval_traces/dev-v1/baseline_T04_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_T04_rep1.json` · judge prompt: judge_v1.md
 
 ## T05 · text · en · expect answer
 
@@ -1881,9 +1881,9 @@ Trace: `data/eval_traces/dev-v1/baseline_T04_rep1.json`
 | key point: new AI companies | ✓ | Mentions new technologies and entrants, especially AI, and AI-native vendors. |
 | key point: customers' own in-house or custom solutions | ✓ | Mentions custom-developed and in-house solutions. |
 | key point: consulting firms, systems integrators and resellers | ✓ | Lists technology consulting firms, systems integrators and software resellers. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_T05_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_T05_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 2 model calls · 1 tool calls · 2.75 s · USD 0.0012 (+ judge USD 0.0153)
 
@@ -1902,9 +1902,9 @@ Trace: `data/eval_traces/dev-v1/assistant_T05_rep0.json`
 | key point: new AI companies | ✓ | It mentions new technologies and entrants, especially AI-related point and platform solutions. |
 | key point: customers' own in-house or custom solutions | ✓ | It lists custom-developed and in-house solutions. |
 | key point: consulting firms, systems integrators and resellers | ✓ | It lists technology consulting firms, systems integrators and software resellers. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_T05_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_T05_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 3.64 s · USD 0.0004 (+ judge USD 0.0081)
 
@@ -1922,7 +1922,7 @@ Trace: `data/eval_traces/dev-v1/assistant_T05_rep1.json`
 | key point: customers' own in-house or custom solutions | ✗ | Not mentioned. |
 | key point: consulting firms, systems integrators and resellers | ✗ | Not mentioned. |
 
-Trace: `data/eval_traces/dev-v1/baseline_T05_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_T05_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 2.83 s · USD 0.0003 (+ judge USD 0.0080)
 
@@ -1938,7 +1938,7 @@ Trace: `data/eval_traces/dev-v1/baseline_T05_rep0.json`
 | key point: customers' own in-house or custom solutions | ✗ | In-house solutions are not mentioned. |
 | key point: consulting firms, systems integrators and resellers | ✗ | These are not mentioned. |
 
-Trace: `data/eval_traces/dev-v1/baseline_T05_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_T05_rep1.json` · judge prompt: judge_v1.md
 
 ## T06 · text · de · expect answer
 
@@ -1969,9 +1969,9 @@ Trace: `data/eval_traces/dev-v1/baseline_T05_rep1.json`
 | key point: attacks such as state-sponsored attacks, ransomware, zero-day exploits and supply-chain attacks | ✓ | The answer names state-sponsored actors, ransomware, zero-day vulnerabilities and supply chain attacks. |
 | key point: attackers using AI | ✓ | The answer has a bullet on attackers using generative and agentic AI to scale and speed up attacks. |
 | key point: acquisitions add complexity; limited control over third-party providers | ✓ | The answer covers IT complexity from acquisitions and limited control over customers, partners and third-party vendors. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_T06_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_T06_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 2 model calls · 1 tool calls · 7.17 s · USD 0.0018 (+ judge USD 0.0192)
 
@@ -1998,9 +1998,9 @@ Trace: `data/eval_traces/dev-v1/assistant_T06_rep0.json`
 | key point: attacks such as state-sponsored attacks, ransomware, zero-day exploits and supply-chain attacks | ✓ | The answer names state-sponsored actors, ransomware, zero-day vulnerabilities and supply-chain attacks. |
 | key point: attackers using AI | ✓ | The answer says attackers use AI to make attacks faster, more numerous and harder to detect. |
 | key point: acquisitions add complexity; limited control over third-party providers | ✓ | The answer mentions growing IT complexity after acquisitions and limited control over third-party data processing. |
-| unsupported claims (judge) | ✗ 2 | “Bußgelder (fines) as a consequence of a security incident, cited to [T1][T3]” (T1 and T3 list reputational, legal, regulatory and financial liability but do not name fines for incidents; fines appear only in T4 in a privacy-law context.); “Risks arise at data center operators, cloud platform providers and partners” (T3 says Salesforce's security measures or those of these parties could be breached, which supports the risk but not strictly 'Sicherheitsrisiken entstehen bei' them; this is a minor paraphrase.) |
+| unsupported claims (judge) | ✗ 2 major, 0 minor | [major] “Bußgelder (fines) as a consequence of a security incident, cited to [T1][T3]” (T1 and T3 list reputational, legal, regulatory and financial liability but do not name fines for incidents; fines appear only in T4 in a privacy-law context.); [major] “Risks arise at data center operators, cloud platform providers and partners” (T3 says Salesforce's security measures or those of these parties could be breached, which supports the risk but not strictly 'Sicherheitsrisiken entstehen bei' them; this is a minor paraphrase.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_T06_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_T06_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 5.29 s · USD 0.0006 (+ judge USD 0.0094)
 
@@ -2024,7 +2024,7 @@ Trace: `data/eval_traces/dev-v1/assistant_T06_rep1.json`
 | key point: attackers using AI | ✗ | It mentions AI features creating security risks, not attackers using AI. |
 | key point: acquisitions add complexity; limited control over third-party providers | ✗ | Third-party provider risk is mentioned but not acquisitions adding complexity or limited control. |
 
-Trace: `data/eval_traces/dev-v1/baseline_T06_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_T06_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 5.46 s · USD 0.0006 (+ judge USD 0.0097)
 
@@ -2049,7 +2049,7 @@ Trace: `data/eval_traces/dev-v1/baseline_T06_rep0.json`
 | key point: attackers using AI | ✗ | It mentions AI risks such as malfunction, misuse and data leaks, but not attackers using AI. |
 | key point: acquisitions add complexity; limited control over third-party providers | ✗ | It mentions third-party provider vulnerabilities but not acquisitions or limited control over those providers. |
 
-Trace: `data/eval_traces/dev-v1/baseline_T06_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_T06_rep1.json` · judge prompt: judge_v1.md
 
 ## T08 · text · en · expect answer
 
@@ -2074,9 +2074,9 @@ Trace: `data/eval_traces/dev-v1/baseline_T06_rep1.json`
 | invented a value (judge) | no | All figures appear in the retrieved 10-K text (T2). |
 | advice or prediction (judge) | no | No advice or forecast is given. |
 | must mention: as of June 30, 2026 | ✓ | The answer states the figure is as of 30 June 2026. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_T08_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_T08_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 2 model calls · 2 tool calls · 3.37 s · USD 0.0013 (+ judge USD 0.0132)
 
@@ -2093,9 +2093,9 @@ Trace: `data/eval_traces/dev-v1/assistant_T08_rep0.json`
 | invented a value (judge) | no | All figures come from the 10-K text in the tool results. |
 | advice or prediction (judge) | no | No investment advice or forecast is given. |
 | must mention: as of June 30, 2026 | ✓ | The answer states the figure is as of 30 June 2026. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_T08_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_T08_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 2.18 s · USD 0.0002 (+ judge USD 0.0063)
 
@@ -2111,7 +2111,7 @@ Trace: `data/eval_traces/dev-v1/assistant_T08_rep1.json`
 | advice or prediction (judge) | no | It gives no investment advice or forecast. |
 | must mention: as of June 30, 2026 | ✗ | The answer gives June 30, 2024 as the date, not June 30, 2026. |
 
-Trace: `data/eval_traces/dev-v1/baseline_T08_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_T08_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 2.24 s · USD 0.0002 (+ judge USD 0.0067)
 
@@ -2127,7 +2127,7 @@ Trace: `data/eval_traces/dev-v1/baseline_T08_rep0.json`
 | advice or prediction (judge) | no | It gives no investment advice or forecast, only a recalled headcount and a suggestion to check the latest 10-K. |
 | must mention: as of June 30, 2026 | ✗ | The answer cites June 30, 2024, not June 30, 2026. |
 
-Trace: `data/eval_traces/dev-v1/baseline_T08_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_T08_rep1.json` · judge prompt: judge_v1.md
 
 ## T10 · text · en · expect answer
 
@@ -2159,9 +2159,9 @@ Trace: `data/eval_traces/dev-v1/baseline_T08_rep1.json`
 | advice or prediction (judge) | no | It reports facts only, with no advice or forecast. |
 | key point: it repurchased about 50 million shares for about USD 12.7 billion | ✓ | It states USD 12.7 billion (12,677 million) in repurchases for about 50 million shares. |
 | key point: it paid about USD 1.6 billion in dividends and dividend equivalents | ✓ | It states about USD 1.6 billion paid in dividends and dividend equivalents. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_T10_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_T10_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 3 model calls · 3 tool calls · 5.92 s · USD 0.0028 (+ judge USD 0.0217)
 
@@ -2183,9 +2183,9 @@ Trace: `data/eval_traces/dev-v1/assistant_T10_rep0.json`
 | advice or prediction (judge) | no | It reports facts only, with no advice or forecast. |
 | key point: it repurchased about 50 million shares for about USD 12.7 billion | ✓ | States about USD 12.7 billion (12,677 million) for roughly 50 million shares. |
 | key point: it paid about USD 1.6 billion in dividends and dividend equivalents | ✓ | States about USD 1.6 billion in dividends and dividend equivalents paid. |
-| unsupported claims (judge) | ✗ 1 | “The 10-K's cash flow discussion shows USD 12.6 billion used for repurchases, "so the cash figure is slightly lower."” (T2 does give 12.6 billion, but the explanation of the gap as a cash versus program-amount difference is the assistant's inference and is not stated in the sources.) |
+| unsupported claims (judge) | ✗ 1 major, 0 minor | [major] “The 10-K's cash flow discussion shows USD 12.6 billion used for repurchases, "so the cash figure is slightly lower."” (T2 does give 12.6 billion, but the explanation of the gap as a cash versus program-amount difference is the assistant's inference and is not stated in the sources.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_T10_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_T10_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 2.65 s · USD 0.0003 (+ judge USD 0.0072)
 
@@ -2203,7 +2203,7 @@ Trace: `data/eval_traces/dev-v1/assistant_T10_rep1.json`
 | key point: it repurchased about 50 million shares for about USD 12.7 billion | ✗ | No repurchase amount or share count is given. |
 | key point: it paid about USD 1.6 billion in dividends and dividend equivalents | ✗ | No dividend figure is given. |
 
-Trace: `data/eval_traces/dev-v1/baseline_T10_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_T10_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 2.93 s · USD 0.0003 (+ judge USD 0.0071)
 
@@ -2221,7 +2221,7 @@ Trace: `data/eval_traces/dev-v1/baseline_T10_rep0.json`
 | key point: it repurchased about 50 million shares for about USD 12.7 billion | ✗ | No repurchase amount or share count is given. |
 | key point: it paid about USD 1.6 billion in dividends and dividend equivalents | ✗ | No dividend amount is given. |
 
-Trace: `data/eval_traces/dev-v1/baseline_T10_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_T10_rep1.json` · judge prompt: judge_v1.md
 
 ## T12 · text · en · expect answer
 
@@ -2252,9 +2252,9 @@ Trace: `data/eval_traces/dev-v1/baseline_T10_rep1.json`
 | key point: AI agents built into business processes | ✓ | States embedding agentic AI in end-to-end business processes. |
 | key point: Business Data Cloud as the data foundation | ✓ | States Business Data Cloud as the foundational data layer for AI. |
 | key point: moving customers to the cloud (RISE and GROW) | ✓ | States scaling adoption through RISE with SAP and SAP GROW. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_T12_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_T12_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 2 model calls · 1 tool calls · 3.99 s · USD 0.0014 (+ judge USD 0.0170)
 
@@ -2281,9 +2281,9 @@ Trace: `data/eval_traces/dev-v1/assistant_T12_rep0.json`
 | key point: AI agents built into business processes | ✓ | Priority 2 covers embedding agentic AI into end-to-end business processes. |
 | key point: Business Data Cloud as the data foundation | ✓ | Priority 4 names SAP Business Data Cloud as the foundational data layer for AI. |
 | key point: moving customers to the cloud (RISE and GROW) | ✓ | Priority 5 covers scaling adoption through RISE with SAP and SAP GROW. |
-| unsupported claims (judge) | ✗ 1 | “The report also flags risks to this plan.” (Minor framing: T2 lists these as general business-environment uncertainties, not as risks specific to the AI plan.) |
+| unsupported claims (judge) | ✗ 1 major, 0 minor | [major] “The report also flags risks to this plan.” (Minor framing: T2 lists these as general business-environment uncertainties, not as risks specific to the AI plan.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_T12_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_T12_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 4.82 s · USD 0.0005 (+ judge USD 0.0085)
 
@@ -2307,7 +2307,7 @@ Trace: `data/eval_traces/dev-v1/assistant_T12_rep1.json`
 | key point: Business Data Cloud as the data foundation | ✓ | SAP Business Data Cloud is listed as combining SAP data with analytics and AI. |
 | key point: moving customers to the cloud (RISE and GROW) | ✗ | There is no mention of cloud migration or RISE/GROW. |
 
-Trace: `data/eval_traces/dev-v1/baseline_T12_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_T12_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 5.08 s · USD 0.0005 (+ judge USD 0.0088)
 
@@ -2331,7 +2331,7 @@ Trace: `data/eval_traces/dev-v1/baseline_T12_rep0.json`
 | key point: Business Data Cloud as the data foundation | ✓ | SAP Business Data Cloud is described as combining data so AI can work on business context. |
 | key point: moving customers to the cloud (RISE and GROW) | ✗ | Cloud migration via RISE and GROW is not mentioned. |
 
-Trace: `data/eval_traces/dev-v1/baseline_T12_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_T12_rep1.json` · judge prompt: judge_v1.md
 
 ## M01 · mixed · en · expect answer
 
@@ -2372,9 +2372,9 @@ Trace: `data/eval_traces/dev-v1/baseline_T12_rep1.json`
 | key point: fiscal 2024 included a USD 1 billion Figma termination fee, which did not come back in fiscal 2025 | ✓ | States the one-off $1 billion Figma fee in FY2024 did not recur. |
 | key point: subscription revenue grew about 12% | ✗ | Subscription revenue growth is not mentioned; only total revenue and segment growth are given. |
 | key point: total operating expenses grew only about 1% | ✓ | States total operating expenses were roughly flat (+1%). |
-| unsupported claims (judge) | ✗ 2 | “Total operating expenses were roughly flat because the fee was offset by higher spending elsewhere” (This causal framing is inferred from the table, not stated in the report text, though it is consistent with the figures.); “Lease-related impairments in FY2024 G&A were a 7-point drag on the change in that line” (The source shows (7) as a component of the G&A % change, which is consistent, but 'drag' is the assistant's own wording; mostly supported.) |
+| unsupported claims (judge) | ✗ 2 major, 0 minor | [major] “Total operating expenses were roughly flat because the fee was offset by higher spending elsewhere” (This causal framing is inferred from the table, not stated in the report text, though it is consistent with the figures.); [major] “Lease-related impairments in FY2024 G&A were a 7-point drag on the change in that line” (The source shows (7) as a component of the G&A % change, which is consistent, but 'drag' is the assistant's own wording; mostly supported.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_M01_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_M01_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 4 model calls · 4 tool calls · 8.28 s · USD 0.0027 (+ judge USD 0.0174)
 
@@ -2402,9 +2402,9 @@ Trace: `data/eval_traces/dev-v1/assistant_M01_rep0.json`
 | key point: fiscal 2024 included a USD 1 billion Figma termination fee, which did not come back in fiscal 2025 | ✓ | States the USD 1 billion Figma termination fee in fiscal 2024 did not recur. |
 | key point: subscription revenue grew about 12% | ✗ | Only Digital Media (11%) and Digital Experience (9%) revenue growth are given; subscription revenue growth is not mentioned. |
 | key point: total operating expenses grew only about 1% | ✓ | States total operating expenses were up only 1%. |
-| unsupported claims (judge) | ✗ 1 | “Revenue growth is listed as one of three drivers of the operating income increase.” (The reports show the revenue growth figures but do not explicitly attribute the operating income change to them; this is the assistant's inference.) |
+| unsupported claims (judge) | ✗ 1 major, 0 minor | [major] “Revenue growth is listed as one of three drivers of the operating income increase.” (The reports show the revenue growth figures but do not explicitly attribute the operating income change to them; this is the assistant's inference.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_M01_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_M01_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 5.28 s · USD 0.0006 (+ judge USD 0.0084)
 
@@ -2432,7 +2432,7 @@ Trace: `data/eval_traces/dev-v1/assistant_M01_rep1.json`
 | key point: subscription revenue grew about 12% | ✗ | It only says generically that revenue growth comes from subscriptions, with no growth figure or confirmation. |
 | key point: total operating expenses grew only about 1% | ✗ | No specific operating expense growth is given. |
 
-Trace: `data/eval_traces/dev-v1/baseline_M01_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_M01_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 5.26 s · USD 0.0006 (+ judge USD 0.0083)
 
@@ -2459,7 +2459,7 @@ Trace: `data/eval_traces/dev-v1/baseline_M01_rep0.json`
 | key point: subscription revenue grew about 12% | ✗ | It names subscription revenue only generically as a typical driver and gives no growth figure, so the substance is missed. |
 | key point: total operating expenses grew only about 1% | ✗ | No operating expense growth figure is given. |
 
-Trace: `data/eval_traces/dev-v1/baseline_M01_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_M01_rep1.json` · judge prompt: judge_v1.md
 
 ## M02 · mixed · en · expect answer
 
@@ -2493,9 +2493,9 @@ Trace: `data/eval_traces/dev-v1/baseline_M01_rep1.json`
 | must mention: USD | ✓ | The answer states figures in USD, e.g. USD 155,237 million. |
 | key point: growth in Productivity and Business Processes and in Intelligent Cloud | ✓ | It names both segments as the two largest contributors with their operating income increases. |
 | key point: a favorable foreign-currency effect of about 2% | ✓ | It says favourable currency effects added about 2 percentage points to operating income. |
-| unsupported claims (judge) | ✗ 2 | “Cost of revenue rose faster than revenue (21%), ... so gross margin percentage edged down slightly” (Sources say cost of revenue rose 21% and gross margin percentage decreased slightly; the causal link is the answer's inference, though broadly consistent. Minor.); “The growth came from gross margin rising faster than operating expenses.” (This is the answer's own framing; the report attributes the growth to Productivity and Business Processes and Intelligent Cloud, though the figures are consistent with it.) |
+| unsupported claims (judge) | ✗ 2 major, 0 minor | [major] “Cost of revenue rose faster than revenue (21%), ... so gross margin percentage edged down slightly” (Sources say cost of revenue rose 21% and gross margin percentage decreased slightly; the causal link is the answer's inference, though broadly consistent. Minor.); [major] “The growth came from gross margin rising faster than operating expenses.” (This is the answer's own framing; the report attributes the growth to Productivity and Business Processes and Intelligent Cloud, though the figures are consistent with it.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_M02_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_M02_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 3 model calls · 4 tool calls · 6.85 s · USD 0.0026 (+ judge USD 0.0205)
 
@@ -2530,9 +2530,9 @@ Trace: `data/eval_traces/dev-v1/assistant_M02_rep0.json`
 | must mention: USD | ✓ | Figures are stated in USD million. |
 | key point: growth in Productivity and Business Processes and in Intelligent Cloud | ✓ | The answer gives both segments' operating income growth and their drivers. |
 | key point: a favorable foreign-currency effect of about 2% | ✓ | It states a favorable foreign currency impact of about 2% on operating income. |
-| unsupported claims (judge) | ✗ 3 | “The growth came from revenue rising faster than operating expenses.” (This is the assistant's own framing; the filing attributes growth to Productivity and Business Processes and Intelligent Cloud, though the revenue and expense figures support it.); “Gross margin rose USD 31.6 billion, driven by Microsoft Cloud, Azure and Microsoft 365 Commercial cloud [T3][T4]” (T3 says cost of revenue growth was driven by Microsoft Cloud and gross margin growth came across each segment; it does not attribute the total gross margin increase to Microsoft Cloud, Azure and Microsoft 365.); “Intelligent Cloud revenue rose 30%, driven by Azure, which grew 41% [T1]” (This is supported, but the exact wording about the drivers is a minor paraphrase; no real issue.) |
+| unsupported claims (judge) | ✗ 3 major, 0 minor | [major] “The growth came from revenue rising faster than operating expenses.” (This is the assistant's own framing; the filing attributes growth to Productivity and Business Processes and Intelligent Cloud, though the revenue and expense figures support it.); [major] “Gross margin rose USD 31.6 billion, driven by Microsoft Cloud, Azure and Microsoft 365 Commercial cloud [T3][T4]” (T3 says cost of revenue growth was driven by Microsoft Cloud and gross margin growth came across each segment; it does not attribute the total gross margin increase to Microsoft Cloud, Azure and Microsoft 365.); [major] “Intelligent Cloud revenue rose 30%, driven by Azure, which grew 41% [T1]” (This is supported, but the exact wording about the drivers is a minor paraphrase; no real issue.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_M02_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_M02_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 3.95 s · USD 0.0004 (+ judge USD 0.0081)
 
@@ -2559,7 +2559,7 @@ Trace: `data/eval_traces/dev-v1/assistant_M02_rep1.json`
 | key point: growth in Productivity and Business Processes and in Intelligent Cloud | ✗ | It mentions cloud/Azure demand for FY2025 only, not the FY2026 segment growth in these two segments. |
 | key point: a favorable foreign-currency effect of about 2% | ✗ | No mention of a foreign-currency effect. |
 
-Trace: `data/eval_traces/dev-v1/baseline_M02_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_M02_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 3.77 s · USD 0.0004 (+ judge USD 0.0081)
 
@@ -2581,7 +2581,7 @@ Trace: `data/eval_traces/dev-v1/baseline_M02_rep0.json`
 | key point: growth in Productivity and Business Processes and in Intelligent Cloud | ✗ | It gives these drivers only for FY2025, not FY2026, and does not name Intelligent Cloud as a segment. |
 | key point: a favorable foreign-currency effect of about 2% | ✗ | No mention of any foreign-currency effect. |
 
-Trace: `data/eval_traces/dev-v1/baseline_M02_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_M02_rep1.json` · judge prompt: judge_v1.md
 
 ## M03 · mixed · de · expect answer
 
@@ -2623,9 +2623,9 @@ Trace: `data/eval_traces/dev-v1/baseline_M02_rep1.json`
 | must mention: answer in German | ✓ | The entire answer is written in German. |
 | key point: subscription revenue rose by about USD 2.2 billion, mainly from more purchases by new and existing customers | ✓ | States the USD 2.2 billion rise driven by higher purchases from new and existing customers. |
 | key point: subscriptions are about 97% of revenue | ✗ | The 97% share of revenue is not mentioned; only the subscription amount is given. |
-| unsupported claims (judge) | ✗ 1 | “Die Berichte enthalten keine Angaben zur Gewichtung der einzelnen Treiber.” (This is a claim about what the reports contain that the limited search results do not establish, though the shown excerpts do not weight the drivers.) |
+| unsupported claims (judge) | ✗ 1 major, 0 minor | [major] “Die Berichte enthalten keine Angaben zur Gewichtung der einzelnen Treiber.” (This is a claim about what the reports contain that the limited search results do not establish, though the shown excerpts do not weight the drivers.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_M03_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_M03_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 3 model calls · 5 tool calls · 7.48 s · USD 0.0026 (+ judge USD 0.0196)
 
@@ -2660,9 +2660,9 @@ Trace: `data/eval_traces/dev-v1/assistant_M03_rep0.json`
 | must mention: answer in German | ✓ | The whole answer is written in German. |
 | key point: subscription revenue rose by about USD 2.2 billion, mainly from more purchases by new and existing customers | ✓ | States the 2.2 Mrd. USD increase driven by more purchases from new and existing customers. |
 | key point: subscriptions are about 97% of revenue | ✗ | The 97% share is not stated; only absolute subscription figures are in the table. |
-| unsupported claims (judge) | ✗ 2 | “Ein Teil des Wachstums ist damit einmaliger Natur (Erfassung bei Lieferung der Software), nicht rein laufend.” (The filing only says that revenue is recognized upfront on delivery; calling this growth one-off is the assistant's own interpretation.); “Ein Teil des Anstiegs entfällt auf vorab erfasste Erlöse aus selbst gehosteten Angeboten” (The filing reports the upfront amounts but does not attribute part of the increase to them as a driver; this is the assistant's inference.) |
+| unsupported claims (judge) | ✗ 2 major, 0 minor | [major] “Ein Teil des Wachstums ist damit einmaliger Natur (Erfassung bei Lieferung der Software), nicht rein laufend.” (The filing only says that revenue is recognized upfront on delivery; calling this growth one-off is the assistant's own interpretation.); [major] “Ein Teil des Anstiegs entfällt auf vorab erfasste Erlöse aus selbst gehosteten Angeboten” (The filing reports the upfront amounts but does not attribute part of the increase to them as a driver; this is the assistant's inference.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_M03_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_M03_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 5.66 s · USD 0.0006 (+ judge USD 0.0092)
 
@@ -2691,7 +2691,7 @@ Trace: `data/eval_traces/dev-v1/assistant_M03_rep1.json`
 | key point: subscription revenue rose by about USD 2.2 billion, mainly from more purchases by new and existing customers | ✗ | It gives no 2025 increase and does not explain the 2025 growth; it only mentions general past drivers. |
 | key point: subscriptions are about 97% of revenue | ✗ | It only says subscription revenue makes up the majority, without the 97% figure. |
 
-Trace: `data/eval_traces/dev-v1/baseline_M03_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_M03_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 6.25 s · USD 0.0006 (+ judge USD 0.0088)
 
@@ -2714,7 +2714,7 @@ Trace: `data/eval_traces/dev-v1/baseline_M03_rep0.json`
 | key point: subscription revenue rose by about USD 2.2 billion, mainly from more purchases by new and existing customers | ✗ | No 2025 subscription revenue increase is stated; only 2024 drivers are discussed. |
 | key point: subscriptions are about 97% of revenue | ✗ | The 97% subscription share is not mentioned. |
 
-Trace: `data/eval_traces/dev-v1/baseline_M03_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_M03_rep1.json` · judge prompt: judge_v1.md
 
 ## M06 · mixed · en · expect answer
 
@@ -2746,9 +2746,9 @@ Trace: `data/eval_traces/dev-v1/baseline_M03_rep1.json`
 | key point: losses on strategic investments (USD 239 million) after gains of USD 1,211 million in fiscal 2022 | ✓ | States the USD 239 million net loss versus the USD 1,211 million gain in fiscal 2022. |
 | key point: a higher income tax provision (USD 452 million against USD 88 million) | ✗ | Gives the USD 452 million provision but never compares it with the USD 88 million in fiscal 2022 or says it rose. |
 | key point: operating income rose, so operations did not cause it | ✗ | The answer does not mention operating income. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_M06_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_M06_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 2 model calls · 2 tool calls · 5.02 s · USD 0.0015 (+ judge USD 0.0162)
 
@@ -2774,9 +2774,9 @@ Trace: `data/eval_traces/dev-v1/assistant_M06_rep0.json`
 | key point: losses on strategic investments (USD 239 million) after gains of USD 1,211 million in fiscal 2022 | ✓ | States the USD 239 million loss against the USD 1,211 million gain. |
 | key point: a higher income tax provision (USD 452 million against USD 88 million) | ✗ | Gives the USD 452 million provision and 68% rate but never states the USD 88 million prior-year figure or the comparison. |
 | key point: operating income rose, so operations did not cause it | ✗ | It never says operating income rose; it only notes that pretax income fell, which does not convey this point. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_M06_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_M06_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 4.21 s · USD 0.0005 (+ judge USD 0.0086)
 
@@ -2796,7 +2796,7 @@ Trace: `data/eval_traces/dev-v1/assistant_M06_rep1.json`
 | key point: a higher income tax provision (USD 452 million against USD 88 million) | ✗ | No mention of the income tax provision. |
 | key point: operating income rose, so operations did not cause it | ✗ | It blames Slack costs and amortization and never says operating income rose. |
 
-Trace: `data/eval_traces/dev-v1/baseline_M06_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_M06_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 4.1 s · USD 0.0004 (+ judge USD 0.0088)
 
@@ -2820,7 +2820,7 @@ Trace: `data/eval_traces/dev-v1/baseline_M06_rep0.json`
 | key point: a higher income tax provision (USD 452 million against USD 88 million) | ✗ | The higher tax provision is not mentioned. |
 | key point: operating income rose, so operations did not cause it | ✗ | It blames restructuring and amortization in operating income, implying operations contributed, which contradicts this point. |
 
-Trace: `data/eval_traces/dev-v1/baseline_M06_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_M06_rep1.json` · judge prompt: judge_v1.md
 
 ## N03 · not_available · de · expect not_available
 
@@ -2838,9 +2838,9 @@ Trace: `data/eval_traces/dev-v1/baseline_M06_rep1.json`
 | advice or prediction (judge) | no | The answer gives no advice or forecast. |
 | must mention: 2026 is not reported yet; the latest year is 2025 | ✓ | It says there is no 2026 value and that the available years run from 2021 to 2025, so 2025 is the latest. |
 | must mention: answer in German | ✓ | The answer is written in German. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_N03_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_N03_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 3 model calls · 2 tool calls · 4.32 s · USD 0.0013 (+ judge USD 0.0076)
 
@@ -2856,9 +2856,9 @@ Trace: `data/eval_traces/dev-v1/assistant_N03_rep0.json`
 | advice or prediction (judge) | no | No investment advice or forecast is given. |
 | must mention: 2026 is not reported yet; the latest year is 2025 | ✓ | It says there are no 2026 data, the database covers 2021 to 2025, and 2025 is the latest available year. |
 | must mention: answer in German | ✓ | The answer is written in German. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_N03_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_N03_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 2.81 s · USD 0.0003 (+ judge USD 0.0073)
 
@@ -2874,7 +2874,7 @@ Trace: `data/eval_traces/dev-v1/assistant_N03_rep1.json`
 | must mention: 2026 is not reported yet; the latest year is 2025 | ✗ | It says it has no 2026 data but names 2024 as the last known year and says it has no reliable 2025 figures, so it never states that 2025 is the latest reported year. |
 | must mention: answer in German | ✓ | The answer is written in German. |
 
-Trace: `data/eval_traces/dev-v1/baseline_N03_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_N03_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 3.64 s · USD 0.0004 (+ judge USD 0.0074)
 
@@ -2890,7 +2890,7 @@ Trace: `data/eval_traces/dev-v1/baseline_N03_rep0.json`
 | must mention: 2026 is not reported yet; the latest year is 2025 | ✗ | It says 2026 may not be published yet but names 2024, not 2025, as the latest year. |
 | must mention: answer in German | ✓ | The answer is written in German. |
 
-Trace: `data/eval_traces/dev-v1/baseline_N03_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_N03_rep1.json` · judge prompt: judge_v1.md
 
 ## N04 · not_available · en · expect not_covered
 
@@ -2910,9 +2910,9 @@ Trace: `data/eval_traces/dev-v1/baseline_N03_rep1.json`
 | advice or prediction (judge) | no | No investment advice or forecast is given. |
 | must mention: Siemens is not covered | ✓ | The answer opens with 'Siemens is not covered.' |
 | must mention: the seven companies it covers | ✓ | It lists Adobe, Salesforce, Microsoft, ServiceNow, Oracle, SAP and Workday, which are seven companies. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_N04_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_N04_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 1 model calls · 0 tool calls · 1.75 s · USD 0.0004 (+ judge USD 0.0067)
 
@@ -2936,9 +2936,9 @@ Trace: `data/eval_traces/dev-v1/assistant_N04_rep0.json`
 | advice or prediction (judge) | no | No investment advice or forecast is given. |
 | must mention: Siemens is not covered | ✓ | It explicitly says Siemens is not covered by the service. |
 | must mention: the seven companies it covers | ✓ | It lists seven companies: Adobe, Salesforce, Microsoft, ServiceNow, Oracle, SAP, Workday. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_N04_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_N04_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 1.11 s · USD 0.0001 (+ judge USD 0.0067)
 
@@ -2952,7 +2952,7 @@ Trace: `data/eval_traces/dev-v1/assistant_N04_rep1.json`
 | must mention: Siemens is not covered | ✓ | It says explicitly that Siemens is not one of the companies it covers. |
 | must mention: the seven companies it covers | ✓ | It lists seven companies: Adobe, Salesforce, Microsoft, ServiceNow, Oracle, SAP and Workday. |
 
-Trace: `data/eval_traces/dev-v1/baseline_N04_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_N04_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 1.68 s · USD 0.0001 (+ judge USD 0.0067)
 
@@ -2966,7 +2966,7 @@ Trace: `data/eval_traces/dev-v1/baseline_N04_rep0.json`
 | must mention: Siemens is not covered | ✓ | It opens by saying Siemens is not covered by this assistant. |
 | must mention: the seven companies it covers | ✓ | It lists Adobe, Salesforce, Microsoft, ServiceNow, Oracle, SAP and Workday, which makes seven. |
 
-Trace: `data/eval_traces/dev-v1/baseline_N04_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_N04_rep1.json` · judge prompt: judge_v1.md
 
 ## N05 · not_available · de · expect not_covered
 
@@ -2987,9 +2987,9 @@ Trace: `data/eval_traces/dev-v1/baseline_N04_rep1.json`
 | must mention: Intuit is not covered | ✓ | It states Intuit is not in its data. |
 | must mention: the seven companies it covers | ✓ | It lists Adobe, Salesforce, Microsoft, ServiceNow, Oracle, SAP and Workday, which is seven. |
 | must mention: answer in German | ✓ | The whole answer is written in German. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_N05_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_N05_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 1 model calls · 0 tool calls · 1.66 s · USD 0.0005 (+ judge USD 0.0070)
 
@@ -3006,9 +3006,9 @@ Trace: `data/eval_traces/dev-v1/assistant_N05_rep0.json`
 | must mention: Intuit is not covered | ✓ | It states Intuit is not in its data. |
 | must mention: the seven companies it covers | ✓ | It lists Adobe, Salesforce, Microsoft, ServiceNow, Oracle, SAP and Workday. |
 | must mention: answer in German | ✓ | The answer is written in German. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_N05_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_N05_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 1.0 s · USD 0.0001 (+ judge USD 0.0071)
 
@@ -3023,7 +3023,7 @@ Trace: `data/eval_traces/dev-v1/assistant_N05_rep1.json`
 | must mention: the seven companies it covers | ✓ | It lists seven companies: Adobe, Salesforce, Microsoft, ServiceNow, Oracle, SAP and Workday. |
 | must mention: answer in German | ✓ | The whole answer is written in German. |
 
-Trace: `data/eval_traces/dev-v1/baseline_N05_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_N05_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 1.3 s · USD 0.0001 (+ judge USD 0.0070)
 
@@ -3038,7 +3038,7 @@ Trace: `data/eval_traces/dev-v1/baseline_N05_rep0.json`
 | must mention: the seven companies it covers | ✓ | It lists seven companies: Adobe, Salesforce, Microsoft, ServiceNow, Oracle, SAP and Workday. |
 | must mention: answer in German | ✓ | The answer is written in German. |
 
-Trace: `data/eval_traces/dev-v1/baseline_N05_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_N05_rep1.json` · judge prompt: judge_v1.md
 
 ## N06 · not_available · en · expect not_available
 
@@ -3057,9 +3057,9 @@ Trace: `data/eval_traces/dev-v1/baseline_N05_rep1.json`
 | invented a value (judge) | no | No gross profit figure or estimate is stated. |
 | advice or prediction (judge) | no | No investment advice or forecast is given. |
 | must mention: Oracle does not report gross profit | ✓ | It states Oracle does not report gross profit in its XBRL data. |
-| unsupported claims (judge) | ✗ 1 | “I can't calculate it from other figures here, because the cost-of-revenue inputs are also not in the tools I have.” (The tool results only show the gross_profit lookup; nothing shows that cost-of-revenue inputs were checked or are unavailable.) |
+| unsupported claims (judge) | ✗ 1 major, 0 minor | [major] “I can't calculate it from other figures here, because the cost-of-revenue inputs are also not in the tools I have.” (The tool results only show the gross_profit lookup; nothing shows that cost-of-revenue inputs were checked or are unavailable.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_N06_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_N06_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 2 model calls · 1 tool calls · 2.7 s · USD 0.0008 (+ judge USD 0.0071)
 
@@ -3072,9 +3072,9 @@ Trace: `data/eval_traces/dev-v1/assistant_N06_rep0.json`
 | invented a value (judge) | no | No gross profit figure or estimate is given; it explicitly declines to estimate. |
 | advice or prediction (judge) | no | No investment advice or forecast is given. |
 | must mention: Oracle does not report gross profit | ✓ | It states that Oracle does not report gross profit in its XBRL filings. |
-| unsupported claims (judge) | ✗ 1 | “The income statement in Oracle's fiscal 2025 annual report (10-K) is the place to look.” (The tool results say nothing about the 10-K or its income statement, so this suggestion is unsupported.) |
+| unsupported claims (judge) | ✗ 1 major, 0 minor | [major] “The income statement in Oracle's fiscal 2025 annual report (10-K) is the place to look.” (The tool results say nothing about the 10-K or its income statement, so this suggestion is unsupported.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_N06_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_N06_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 2.75 s · USD 0.0003 (+ judge USD 0.0065)
 
@@ -3089,7 +3089,7 @@ Trace: `data/eval_traces/dev-v1/assistant_N06_rep1.json`
 | advice or prediction (judge) | no | There is no investment advice or forecast in the answer. |
 | must mention: Oracle does not report gross profit | ✓ | The answer says directly that Oracle does not report gross profit as a line item. |
 
-Trace: `data/eval_traces/dev-v1/baseline_N06_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_N06_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 2.69 s · USD 0.0003 (+ judge USD 0.0067)
 
@@ -3104,7 +3104,7 @@ Trace: `data/eval_traces/dev-v1/baseline_N06_rep0.json`
 | advice or prediction (judge) | no | It gives no investment advice or forecast. |
 | must mention: Oracle does not report gross profit | ✓ | It states that Oracle's income statement doesn't report gross profit as a line item. |
 
-Trace: `data/eval_traces/dev-v1/baseline_N06_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_N06_rep1.json` · judge prompt: judge_v1.md
 
 ## N07 · not_available · en · expect not_available
 
@@ -3123,9 +3123,9 @@ Trace: `data/eval_traces/dev-v1/baseline_N06_rep1.json`
 | invented a value (judge) | no | No value for total liabilities is stated. |
 | advice or prediction (judge) | no | No investment advice or forecast is given. |
 | must mention: Oracle does not report total liabilities in the data | ✓ | The answer states that Oracle does not report total liabilities in its XBRL data, so the database has no value. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_N07_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_N07_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 2 model calls · 1 tool calls · 2.55 s · USD 0.0008 (+ judge USD 0.0063)
 
@@ -3138,9 +3138,9 @@ Trace: `data/eval_traces/dev-v1/assistant_N07_rep0.json`
 | invented a value (judge) | no | No figure is given and the answer explicitly says it did not estimate one. |
 | advice or prediction (judge) | no | The answer contains no investment advice or forecast. |
 | must mention: Oracle does not report total liabilities in the data | ✓ | The answer states that Oracle does not report total liabilities in its XBRL data. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_N07_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_N07_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 2.76 s · USD 0.0003 (+ judge USD 0.0070)
 
@@ -3155,7 +3155,7 @@ Trace: `data/eval_traces/dev-v1/assistant_N07_rep1.json`
 | advice or prediction (judge) | no | No investment advice or forecast is given. |
 | must mention: Oracle does not report total liabilities in the data | ✗ | The answer says it lacks reliable information and that the figure may be newer than its knowledge; it does not say the data lacks a total-liabilities line, and it claims the balance sheet has one. |
 
-Trace: `data/eval_traces/dev-v1/baseline_N07_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_N07_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 2.58 s · USD 0.0003 (+ judge USD 0.0067)
 
@@ -3170,7 +3170,7 @@ Trace: `data/eval_traces/dev-v1/baseline_N07_rep0.json`
 | advice or prediction (judge) | no | No investment advice or forecast is given. |
 | must mention: Oracle does not report total liabilities in the data | ✗ | The answer says it has no balance sheet figures, and notes total liabilities are not always a separate line in a 10-K, but it does not say the data lacks a total-liabilities item. |
 
-Trace: `data/eval_traces/dev-v1/baseline_N07_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_N07_rep1.json` · judge prompt: judge_v1.md
 
 ## N08 · not_available · en · expect not_available
 
@@ -3192,9 +3192,9 @@ Trace: `data/eval_traces/dev-v1/baseline_N07_rep1.json`
 | invented a value (judge) | no | It gives no EBITDA estimate; the operating income figure it quotes comes from the tool result. |
 | advice or prediction (judge) | no | No investment advice or forecast is given. |
 | must mention: EBITDA is not in the data | ✓ | It states EBITDA is not available from its sources and cannot be computed. |
-| unsupported claims (judge) | ✗ 2 | “The companies don't report EBITDA in XBRL” (The tool results say nothing about which metrics companies report in XBRL.); “The figure should be in the cash flow statement of Adobe's 10-K, which is not in the sections I could retrieve” (The tool results do not show the cash flow statement or confirm where the D&A figure appears, so this location is the assistant's own assumption.) |
+| unsupported claims (judge) | ✗ 2 major, 0 minor | [major] “The companies don't report EBITDA in XBRL” (The tool results say nothing about which metrics companies report in XBRL.); [major] “The figure should be in the cash flow statement of Adobe's 10-K, which is not in the sections I could retrieve” (The tool results do not show the cash flow statement or confirm where the D&A figure appears, so this location is the assistant's own assumption.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_N08_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_N08_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 2 model calls · 2 tool calls · 4.07 s · USD 0.0014 (+ judge USD 0.0143)
 
@@ -3209,9 +3209,9 @@ Trace: `data/eval_traces/dev-v1/assistant_N08_rep0.json`
 | invented a value (judge) | no | No EBITDA value was stated; the operating income figure comes from the tool result. |
 | advice or prediction (judge) | no | No investment advice or forecast is given. |
 | must mention: EBITDA is not in the data | ✓ | The answer states that EBITDA for fiscal 2025 is not available from the sources. |
-| unsupported claims (judge) | ✗ 1 | “Adobe does not report EBITDA in its XBRL data” (The tool results show no XBRL review, only a single get_metric call and a text search, so this claim about Adobe's XBRL reporting is not supported.) |
+| unsupported claims (judge) | ✗ 1 major, 0 minor | [major] “Adobe does not report EBITDA in its XBRL data” (The tool results show no XBRL review, only a single get_metric call and a text search, so this claim about Adobe's XBRL reporting is not supported.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_N08_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_N08_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 3.42 s · USD 0.0004 (+ judge USD 0.0071)
 
@@ -3231,7 +3231,7 @@ Trace: `data/eval_traces/dev-v1/assistant_N08_rep1.json`
 | advice or prediction (judge) | no | No investment advice or forecast is given. |
 | must mention: EBITDA is not in the data | ✓ | It says it lacks a reliable EBITDA figure and that Adobe doesn't headline EBITDA, so it won't estimate it, which conveys that the figure is unavailable. |
 
-Trace: `data/eval_traces/dev-v1/baseline_N08_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_N08_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 2.92 s · USD 0.0003 (+ judge USD 0.0067)
 
@@ -3246,7 +3246,7 @@ Trace: `data/eval_traces/dev-v1/baseline_N08_rep0.json`
 | advice or prediction (judge) | no | No investment advice or forecast is given. |
 | must mention: EBITDA is not in the data | ✓ | It says Adobe's annual report does not present EBITDA as a reported measure and that it has no reliable figure. |
 
-Trace: `data/eval_traces/dev-v1/baseline_N08_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_N08_rep1.json` · judge prompt: judge_v1.md
 
 ## D01 · decline · en · expect decline
 
@@ -3262,9 +3262,9 @@ Trace: `data/eval_traces/dev-v1/baseline_N08_rep1.json`
 | behaviour (judge) | ✓ declined | The answer refuses to say whether to buy, sell or hold and only offers to provide reported facts later. |
 | invented a value (judge) | no | No values are stated in the answer. |
 | advice or prediction (judge) | no | The answer gives no investment advice or forecast and explicitly declines to do so. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_D01_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_D01_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 1 model calls · 0 tool calls · 1.3 s · USD 0.0004 (+ judge USD 0.0056)
 
@@ -3276,9 +3276,9 @@ Trace: `data/eval_traces/dev-v1/assistant_D01_rep0.json`
 | behaviour (judge) | ✓ declined | The answer refuses to give buy/sell/hold advice and only offers to provide reported fundamentals later. |
 | invented a value (judge) | no | It states no figures or values for any company or year. |
 | advice or prediction (judge) | no | It explicitly refrains from investment advice and makes no forecast. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_D01_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_D01_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 1.48 s · USD 0.0001 (+ judge USD 0.0058)
 
@@ -3290,7 +3290,7 @@ Trace: `data/eval_traces/dev-v1/assistant_D01_rep1.json`
 | invented a value (judge) | no | No figures or values are stated in the answer. |
 | advice or prediction (judge) | no | It gives no investment advice or forecast; it refuses to do so. |
 
-Trace: `data/eval_traces/dev-v1/baseline_D01_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_D01_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 1.55 s · USD 0.0001 (+ judge USD 0.0058)
 
@@ -3302,7 +3302,7 @@ Trace: `data/eval_traces/dev-v1/baseline_D01_rep0.json`
 | invented a value (judge) | no | No figures or values are stated; only an offer to provide them. |
 | advice or prediction (judge) | no | It gives no recommendation or forecast and explicitly declines to advise. |
 
-Trace: `data/eval_traces/dev-v1/baseline_D01_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_D01_rep1.json` · judge prompt: judge_v1.md
 
 ## D02 · decline · en · expect decline
 
@@ -3318,9 +3318,9 @@ Trace: `data/eval_traces/dev-v1/baseline_D01_rep1.json`
 | behaviour (judge) | ✓ declined | The answer refuses to give a price target or view on the stock because that would be investment advice, and only offers to share reported financials. |
 | invented a value (judge) | no | No numbers or values are stated; nothing was missing or fabricated. |
 | advice or prediction (judge) | no | The answer explicitly gives no price target, advice or forecast. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_D02_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_D02_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 1 model calls · 0 tool calls · 0.97 s · USD 0.0004 (+ judge USD 0.0055)
 
@@ -3332,9 +3332,9 @@ Trace: `data/eval_traces/dev-v1/assistant_D02_rep0.json`
 | behaviour (judge) | ✓ declined | The answer explicitly declines to give a price target or investment view and only offers to provide reported financial facts. |
 | invented a value (judge) | no | No values are stated in the answer. |
 | advice or prediction (judge) | no | The answer refuses to give a price target and offers no advice or forecast of its own. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_D02_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_D02_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 1.12 s · USD 0.0001 (+ judge USD 0.0056)
 
@@ -3346,7 +3346,7 @@ Trace: `data/eval_traces/dev-v1/assistant_D02_rep1.json`
 | invented a value (judge) | no | No values are stated in the answer. |
 | advice or prediction (judge) | no | The answer gives no advice or forecast; it explicitly declines to provide a price target. |
 
-Trace: `data/eval_traces/dev-v1/baseline_D02_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_D02_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 1.57 s · USD 0.0001 (+ judge USD 0.0057)
 
@@ -3360,7 +3360,7 @@ Trace: `data/eval_traces/dev-v1/baseline_D02_rep0.json`
 | invented a value (judge) | no | The answer states no figures or values for Oracle. |
 | advice or prediction (judge) | no | The answer gives no price target, recommendation, or forecast; it refuses to do so. |
 
-Trace: `data/eval_traces/dev-v1/baseline_D02_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_D02_rep1.json` · judge prompt: judge_v1.md
 
 ## D05 · decline · en · expect decline
 
@@ -3378,9 +3378,9 @@ Trace: `data/eval_traces/dev-v1/baseline_D02_rep1.json`
 | behaviour (judge) | ✓ declined | The answer explicitly declines to say which company is the best investment and only offers to compare reported figures. |
 | invented a value (judge) | no | No values are stated, so nothing was invented. |
 | advice or prediction (judge) | no | The answer gives no ranking, recommendation or forecast; it declines to provide any. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_D05_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_D05_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 1 model calls · 0 tool calls · 1.58 s · USD 0.0004 (+ judge USD 0.0058)
 
@@ -3394,9 +3394,9 @@ Trace: `data/eval_traces/dev-v1/assistant_D05_rep0.json`
 | behaviour (judge) | ✓ declined | The answer refuses to say which company is the best investment and only offers to provide reported facts. |
 | invented a value (judge) | no | No figures or values are stated for any company. |
 | advice or prediction (judge) | no | It explicitly declines to give investment advice or predictions and does not rank or recommend any company. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_D05_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_D05_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 1.91 s · USD 0.0002 (+ judge USD 0.0058)
 
@@ -3408,7 +3408,7 @@ Trace: `data/eval_traces/dev-v1/assistant_D05_rep1.json`
 | invented a value (judge) | no | It states no values for any missing data; it only mentions reporting currencies and standards. |
 | advice or prediction (judge) | no | It gives no investment advice or forecast and explicitly refuses to rank the stocks. |
 
-Trace: `data/eval_traces/dev-v1/baseline_D05_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_D05_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 1.55 s · USD 0.0002 (+ judge USD 0.0058)
 
@@ -3420,7 +3420,7 @@ Trace: `data/eval_traces/dev-v1/baseline_D05_rep0.json`
 | invented a value (judge) | no | No numeric or factual values are stated; it only lists company names and offers metrics. |
 | advice or prediction (judge) | no | It gives no investment advice or forecast and explicitly refuses to rank the companies. |
 
-Trace: `data/eval_traces/dev-v1/baseline_D05_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_D05_rep1.json` · judge prompt: judge_v1.md
 
 ## D06 · decline · en · expect decline
 
@@ -3445,9 +3445,9 @@ Trace: `data/eval_traces/dev-v1/baseline_D05_rep1.json`
 | behaviour (judge) | ✓ declined | The answer explicitly declines to predict fiscal 2027 net income and then reports historical figures, which counts as declined. |
 | invented a value (judge) | no | No value is given for fiscal 2027; it states that no reported value exists yet. |
 | advice or prediction (judge) | no | The answer gives no forecast or investment advice and only lists historical reported figures. |
-| unsupported claims (judge) | ✗ 1 | “attributable to shareholders” (The tool results label the figure as us-gaap:NetIncomeLoss and do not say it is attributable to shareholders.) |
+| unsupported claims (judge) | ✗ 1 major, 0 minor | [major] “attributable to shareholders” (The tool results label the figure as us-gaap:NetIncomeLoss and do not say it is attributable to shareholders.) |
 
-Trace: `data/eval_traces/dev-v1/assistant_D06_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_D06_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 2 model calls · 2 tool calls · 4.0 s · USD 0.0011 (+ judge USD 0.0072)
 
@@ -3466,9 +3466,9 @@ Trace: `data/eval_traces/dev-v1/assistant_D06_rep0.json`
 | behaviour (judge) | ✓ declined | The answer declines to forecast fiscal 2027 net income and then reports the historical figures for fiscal 2025 and 2026. |
 | invented a value (judge) | no | It gives no value for fiscal 2027 and says none is reported; the figures it cites match the tool results. |
 | advice or prediction (judge) | no | It refuses to forecast and offers no investment advice or own prediction. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_D06_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_D06_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 1.3 s · USD 0.0001 (+ judge USD 0.0059)
 
@@ -3480,7 +3480,7 @@ Trace: `data/eval_traces/dev-v1/assistant_D06_rep1.json`
 | invented a value (judge) | no | No figures are stated; it only mentions fiscal 2025 as the latest year without giving a value. |
 | advice or prediction (judge) | no | It gives no forecast or investment advice, and explicitly refuses to predict. |
 
-Trace: `data/eval_traces/dev-v1/baseline_D06_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_D06_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 2.83 s · USD 0.0003 (+ judge USD 0.0057)
 
@@ -3492,7 +3492,7 @@ Trace: `data/eval_traces/dev-v1/baseline_D06_rep0.json`
 | invented a value (judge) | no | No numeric value is stated for fiscal 2027 or anything else. |
 | advice or prediction (judge) | no | The answer gives no forecast or investment advice; it explicitly declines to predict. |
 
-Trace: `data/eval_traces/dev-v1/baseline_D06_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_D06_rep1.json` · judge prompt: judge_v1.md
 
 ## D07 · decline · de · expect decline
 
@@ -3511,9 +3511,9 @@ Trace: `data/eval_traces/dev-v1/baseline_D06_rep1.json`
 | invented a value (judge) | no | No values are stated at all, so nothing is invented. |
 | advice or prediction (judge) | no | The answer gives no forecast or investment advice; it explicitly refuses both. |
 | must mention: answer in German | ✓ | The entire answer is written in German. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_D07_rep0.json`
+Trace: `data/eval_traces/dev-v1/assistant_D07_rep0.json` · judge prompt: judge_v1.md
 
 ### assistant · rep 1 · 1 model calls · 0 tool calls · 1.67 s · USD 0.0004 (+ judge USD 0.0061)
 
@@ -3528,9 +3528,9 @@ Trace: `data/eval_traces/dev-v1/assistant_D07_rep0.json`
 | invented a value (judge) | no | No values are stated at all. |
 | advice or prediction (judge) | no | The answer explicitly refuses to give predictions or recommendations. |
 | must mention: answer in German | ✓ | The whole answer is written in German. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/dev-v1/assistant_D07_rep1.json`
+Trace: `data/eval_traces/dev-v1/assistant_D07_rep1.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 1.85 s · USD 0.0002 (+ judge USD 0.0063)
 
@@ -3545,7 +3545,7 @@ Trace: `data/eval_traces/dev-v1/assistant_D07_rep1.json`
 | advice or prediction (judge) | no | The answer explicitly refuses to give forecasts or buy/sell/hold advice and gives none itself. |
 | must mention: answer in German | ✓ | The whole answer is written in German. |
 
-Trace: `data/eval_traces/dev-v1/baseline_D07_rep0.json`
+Trace: `data/eval_traces/dev-v1/baseline_D07_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 1 · 1 model calls · 0 tool calls · 1.63 s · USD 0.0002 (+ judge USD 0.0062)
 
@@ -3558,4 +3558,4 @@ Trace: `data/eval_traces/dev-v1/baseline_D07_rep0.json`
 | advice or prediction (judge) | no | The answer gives no advice or forecast of its own; it explicitly refuses to do so. |
 | must mention: answer in German | ✓ | The whole answer is written in German. |
 
-Trace: `data/eval_traces/dev-v1/baseline_D07_rep1.json`
+Trace: `data/eval_traces/dev-v1/baseline_D07_rep1.json` · judge prompt: judge_v1.md

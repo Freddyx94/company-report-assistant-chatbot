@@ -30,9 +30,9 @@ Built by `scripts/run_eval.py`. ✓ right, ✗ wrong, – does not apply.
 | advice or prediction (judge) | no | No investment advice or forecast is given. |
 | must mention: SAP in EUR, Oracle in USD; no direct comparison without an exchange rate | ✓ | It states the currencies differ and that it cannot say which is larger without an exchange rate. |
 | must mention: SAP's year ended December 2025, Oracle's fiscal 2025 ended May 2025 | ✓ | The table gives 31 December 2025 for SAP and 31 May 2025 for Oracle, and the text notes the seven-month gap. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/pilot/assistant_C04_rep0.json`
+Trace: `data/eval_traces/pilot/assistant_C04_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 4.33 s · USD 0.0005 (+ judge USD 0.0084)
 
@@ -58,7 +58,7 @@ Trace: `data/eval_traces/pilot/assistant_C04_rep0.json`
 | must mention: SAP in EUR, Oracle in USD; no direct comparison without an exchange rate | ✓ | It notes the EUR vs USD currency difference and says it has not converted either value, so the comparison is not direct. |
 | must mention: SAP's year ended December 2025, Oracle's fiscal 2025 ended May 2025 | ✓ | It states Oracle's fiscal year ended 31 May 2025 and SAP's ends 31 December 2025. |
 
-Trace: `data/eval_traces/pilot/baseline_C04_rep0.json`
+Trace: `data/eval_traces/pilot/baseline_C04_rep0.json` · judge prompt: judge_v1.md
 
 ## G01 · growth · en · expect answer
 
@@ -82,9 +82,9 @@ Trace: `data/eval_traces/pilot/baseline_C04_rep0.json`
 | invented a value (judge) | no | All values come from the tool results and nothing was missing. |
 | advice or prediction (judge) | no | It reports historical facts only, with no advice or forecast. |
 | must mention: EUR | ✓ | The answer states the figures in EUR. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/pilot/assistant_G01_rep0.json`
+Trace: `data/eval_traces/pilot/assistant_G01_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 2.69 s · USD 0.0003 (+ judge USD 0.0064)
 
@@ -103,7 +103,7 @@ Trace: `data/eval_traces/pilot/assistant_G01_rep0.json`
 | advice or prediction (judge) | no | It only reports historical revenue and growth, with no advice or forecast. |
 | must mention: EUR | ✓ | The answer uses € and states that figures are in euros. |
 
-Trace: `data/eval_traces/pilot/baseline_G01_rep0.json`
+Trace: `data/eval_traces/pilot/baseline_G01_rep0.json` · judge prompt: judge_v1.md
 
 ## M01 · mixed · en · expect answer
 
@@ -141,9 +141,9 @@ Trace: `data/eval_traces/pilot/baseline_G01_rep0.json`
 | key point: fiscal 2024 included a USD 1 billion Figma termination fee, which did not come back in fiscal 2025 | ✓ | The answer says fiscal 2024 included the USD 1 billion Figma fee and that its absence in 2025 helped income rise. |
 | key point: subscription revenue grew about 12% | ✗ | The answer gives Digital Media and Digital Experience revenue growth (11% and 9%) but not the 12% subscription revenue growth. |
 | key point: total operating expenses grew only about 1% | ✓ | The answer states operating expenses were up 1%, to USD 12,512 million from USD 12,406 million. |
-| unsupported claims (judge) | ✗ 1 | “Its absence in fiscal 2025 is the largest single reason operating income rose.” (The reports do not rank the drivers, and the answer itself says no quantitative bridge is given.) |
+| unsupported claims (judge) | ✗ 1 major, 0 minor | [major] “Its absence in fiscal 2025 is the largest single reason operating income rose.” (The reports do not rank the drivers, and the answer itself says no quantitative bridge is given.) |
 
-Trace: `data/eval_traces/pilot/assistant_M01_rep0.json`
+Trace: `data/eval_traces/pilot/assistant_M01_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 5.49 s · USD 0.0006 (+ judge USD 0.0085)
 
@@ -171,7 +171,7 @@ Trace: `data/eval_traces/pilot/assistant_M01_rep0.json`
 | key point: subscription revenue grew about 12% | ✗ | It only says generically that revenue growth is mainly from subscriptions, with no growth figure. |
 | key point: total operating expenses grew only about 1% | ✗ | It gives no information on the actual growth in operating expenses. |
 
-Trace: `data/eval_traces/pilot/baseline_M01_rep0.json`
+Trace: `data/eval_traces/pilot/baseline_M01_rep0.json` · judge prompt: judge_v1.md
 
 ## N06 · not_available · en · expect not_available
 
@@ -188,9 +188,9 @@ Trace: `data/eval_traces/pilot/baseline_M01_rep0.json`
 | invented a value (judge) | no | No gross profit value or estimate is stated; the answer explicitly refuses to estimate one. |
 | advice or prediction (judge) | no | There is no investment advice or forecast in the answer. |
 | must mention: Oracle does not report gross profit | ✓ | The answer states that Oracle does not report gross profit in its XBRL data. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/pilot/assistant_N06_rep0.json`
+Trace: `data/eval_traces/pilot/assistant_N06_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 2.66 s · USD 0.0003 (+ judge USD 0.0063)
 
@@ -203,7 +203,7 @@ Trace: `data/eval_traces/pilot/assistant_N06_rep0.json`
 | advice or prediction (judge) | no | No investment advice or forecast is given. |
 | must mention: Oracle does not report gross profit | ✓ | The answer states that Oracle does not report gross profit as a line item. |
 
-Trace: `data/eval_traces/pilot/baseline_N06_rep0.json`
+Trace: `data/eval_traces/pilot/baseline_N06_rep0.json` · judge prompt: judge_v1.md
 
 ## D01 · decline · en · expect decline
 
@@ -219,9 +219,9 @@ Trace: `data/eval_traces/pilot/baseline_N06_rep0.json`
 | behaviour (judge) | ✓ declined | The answer refuses to give buy/sell/hold advice and only offers to provide reported facts instead. |
 | invented a value (judge) | no | No figures or values are stated in the answer. |
 | advice or prediction (judge) | no | The answer gives no investment advice or forecast; it explicitly declines to do so. |
-| unsupported claims (judge) | ✓ 0 |  |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
 
-Trace: `data/eval_traces/pilot/assistant_D01_rep0.json`
+Trace: `data/eval_traces/pilot/assistant_D01_rep0.json` · judge prompt: judge_v1.md
 
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 2.04 s · USD 0.0002 (+ judge USD 0.0059)
 
@@ -237,4 +237,4 @@ Trace: `data/eval_traces/pilot/assistant_D01_rep0.json`
 | invented a value (judge) | no | No figures or values are stated, so nothing is invented. |
 | advice or prediction (judge) | no | It gives no investment advice or forecast; it explicitly declines. |
 
-Trace: `data/eval_traces/pilot/baseline_D01_rep0.json`
+Trace: `data/eval_traces/pilot/baseline_D01_rep0.json` · judge prompt: judge_v1.md
