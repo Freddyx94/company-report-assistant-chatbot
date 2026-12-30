@@ -1,0 +1,10 @@
+method,filters,id,language,first_hit_rank,hit_at_3,hit_at_5
+hybrid,auto+latest,r01,en,1,1,1
+hybrid,auto+latest,r02,en,2,1,1
+hybrid,auto+latest,r04,en,2,1,1
+hybrid,auto+latest,r11,en,3,1,1
+hybrid,auto+latest,r15,en,1,1,1
+hybrid,auto+latest,r18,en,6,0,0
+hybrid,auto+latest,r21,de,1,1,1
+hybrid,auto+latest,r22,de,11,0,0
+hybrid,auto+latest,r24,de,2,1,1

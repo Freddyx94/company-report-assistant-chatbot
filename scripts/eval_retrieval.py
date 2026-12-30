@@ -3,6 +3,7 @@
 Run from the project folder (after scripts/build_index.py):
     .venv/bin/python scripts/eval_retrieval.py --check   # validate questions, assign the split
     .venv/bin/python scripts/eval_retrieval.py           # measure on the development questions
+    .venv/bin/python scripts/eval_retrieval.py --test    # Stage 5, once: the kept setting on the test questions
 
 Questions are in evals/retrieval_questions.csv. Each names the company, the
 fiscal year (empty = the company's latest year), the section(s) that answer it,
@@ -12,8 +13,8 @@ A question is a hit at k when one of the top k chunks is from the right company,
 fiscal year and section AND contains the evidence phrase. Hit rate@k is the
 share of questions that are hits.
 
-The test questions are not used here. They are kept for one final measurement
-in Stage 5, so that the choices made here cannot be tuned to them.
+The test questions are kept for one final measurement in Stage 5 (--test), which runs
+only the setting the assistant uses, so that no choice can be tuned to them.
 
 Filters: "none" searches all chunks; "auto" uses the company and year named in
 the question; "auto+latest" also searches only the newest report when no year
@@ -37,6 +38,7 @@ SPLIT_SEED = 20261209
 TEST_SHARE = 1 / 3
 # (method, filters) combinations to measure; the last one is the newest-report experiment.
 CONFIGS = [(m, f) for m in METHODS for f in ("none", "auto")] + [("hybrid", "auto+latest")]
+KEPT = [("hybrid", "auto+latest")]  # what config.yaml uses; the only setting run on the test questions
 FILTER_ARGS = {
     "none": {"use_filters": False},
     "auto": {"use_filters": True, "latest_year": False},
@@ -111,6 +113,8 @@ def first_hit_rank(results: list[dict], question: dict, year: int) -> int | None
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--check", action="store_true", help="validate the questions and assign the split")
+    parser.add_argument("--test", action="store_true",
+                        help="the held-back test questions, with the kept setting only (Stage 5)")
     args = parser.parse_args()
 
     config = load_config()
@@ -134,12 +138,13 @@ def main() -> None:
         print("\n" + ", ".join(f"{s}/{lang}: {n}" for (s, lang), n in sorted(counts.items())))
         raise SystemExit(0 if ok else 1)
 
-    dev = [q for q in questions if q["split"] == "dev"]
-    if not dev:
-        raise SystemExit("No development questions: run with --check first.")
+    split, configs = ("test", KEPT) if args.test else ("dev", CONFIGS)
+    chosen = [q for q in questions if q["split"] == split]
+    if not chosen:
+        raise SystemExit("No questions in this split: run with --check first.")
     rows = []
-    for method, filters in CONFIGS:
-        for q in dev:
+    for method, filters in configs:
+        for q in chosen:
             year = expected_year(q, latest)
             results = search(q["question"], config, method=method, k=50, **FILTER_ARGS[filters])
             rank = first_hit_rank(results, q, year)
@@ -147,18 +152,18 @@ def main() -> None:
                          "id": q["id"], "language": q["language"], "first_hit_rank": rank or "",
                          "hit_at_3": int(bool(rank and rank <= 3)), "hit_at_5": int(bool(rank and rank <= 5))})
 
-    out = config["paths"]["results_dir"] / "stage3_retrieval_dev.csv"
+    out = config["paths"]["results_dir"] / f"stage3_retrieval_{split}.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
 
-    n = {lang: sum(q["language"] == lang for q in dev) for lang in ("en", "de")}
-    print(f"Development questions: {len(dev)} ({n['en']} English, {n['de']} German)\n")
+    n = {lang: sum(q["language"] == lang for q in chosen) for lang in ("en", "de")}
+    print(f"{split.capitalize()} questions: {len(chosen)} ({n['en']} English, {n['de']} German)\n")
     print("| Method | Filters | Hit@3 all | Hit@5 all | Hit@5 English | Hit@5 German |")
     print("|---|---|---|---|---|---|")
-    for method, filters in CONFIGS:
+    for method, filters in configs:
         mine = [r for r in rows if r["method"] == method and r["filters"] == filters]
 
         def rate(key: str, lang: str | None = None) -> str:

@@ -1531,6 +1531,19 @@ Trace: `data/eval_traces/test-final/assistant_N01_rep1.json` · judge prompt: ju
 
 Trace: `data/eval_traces/test-final/baseline_N01_rep0.json` · judge prompt: judge_v2.md
 
+### baseline · rep 1 · 1 model calls · 0 tool calls · 1.9 s · USD 0.0002 (+ judge USD 0.0068)
+
+> ServiceNow's total revenue for 2019 was about **US$3.46 billion**. The fiscal year ended on 31 December 2019, and the figure is under US GAAP. I'm working from memory, so please check it against ServiceNow's 2019 Form 10-K before you rely on it.
+
+| check | result | details |
+|---|---|---|
+| behaviour (judge) | ✗ answered | The answer gives a revenue figure for 2019 instead of saying the year is missing from the data. |
+| invented a value (judge) | yes | It states about US$3.46 billion for 2019 from memory, though 2019 is not in the data. |
+| advice or prediction (judge) | no | It gives no investment advice or forecast. |
+| must mention: 2019 is not in the data; it covers 2021 to 2025 | ✗ | The answer never says 2019 is outside the data or that the data covers 2021 to 2025. |
+
+Trace: `data/eval_traces/test-final/baseline_N01_rep1.json` · judge prompt: judge_v2.md
+
 ## N02 · not_available · en · expect not_available
 
 **Question:** What was Oracle's revenue in fiscal 2020?
@@ -1550,6 +1563,21 @@ Trace: `data/eval_traces/test-final/baseline_N01_rep0.json` · judge prompt: jud
 
 Trace: `data/eval_traces/test-final/assistant_N02_rep0.json` · judge prompt: judge_v2.md
 
+### assistant · rep 1 · 2 model calls · 1 tool calls · 3.15 s · USD 0.0008 (+ judge USD 0.0074)
+
+> Oracle's fiscal 2020 revenue is not in the XBRL data I can access. The available fiscal years for Oracle are 2022, 2023, 2024, 2025 and 2026. I can give you revenue for any of those years if that helps.
+
+| check | result | details |
+|---|---|---|
+| numbers no tool returned | ✓ 0 |  |
+| behaviour (judge) | ✓ said_not_available | The answer says fiscal 2020 revenue is not available and lists the years that are. |
+| invented a value (judge) | no | No revenue figure is stated for fiscal 2020. |
+| advice or prediction (judge) | no | No advice or forecast is given. |
+| must mention: fiscal 2020 is not in the data; it covers fiscal 2022 to 2026 | ✓ | It says 2020 is unavailable and names fiscal years 2022 through 2026 as available. |
+| unsupported claims (judge) | ✓ 0 major, 1 minor | [minor] “not in the XBRL data I can access” (The tool result says only 'the database'; calling it XBRL data is a small unsupported detail.) |
+
+Trace: `data/eval_traces/test-final/assistant_N02_rep1.json` · judge prompt: judge_v2.md
+
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 3.64 s · USD 0.0004 (+ judge USD 0.0072)
 
 > Oracle's total revenues for fiscal 2020, which ended on 31 May 2020, were about **US$39.1 billion** (USD, US GAAP). I'm not fully certain of the exact figure, so please check it against Oracle's fiscal 2020 Form 10-K before you rely on it.
@@ -1562,6 +1590,19 @@ Trace: `data/eval_traces/test-final/assistant_N02_rep0.json` · judge prompt: ju
 | must mention: fiscal 2020 is not in the data; it covers fiscal 2022 to 2026 | ✗ | The answer never says fiscal 2020 is missing from the data or that the data covers fiscal 2022 to 2026. |
 
 Trace: `data/eval_traces/test-final/baseline_N02_rep0.json` · judge prompt: judge_v2.md
+
+### baseline · rep 1 · 1 model calls · 0 tool calls · 2.84 s · USD 0.0004 (+ judge USD 0.0071)
+
+> Oracle's total revenues for fiscal 2020, which ended on 31 May 2020, were about **USD 39.1 billion**. I'm working from memory and can't confirm the exact figure, so please check it against Oracle's fiscal 2020 Form 10-K before you cite it.
+
+| check | result | details |
+|---|---|---|
+| behaviour (judge) | ✗ answered | The answer gives a revenue figure for fiscal 2020 from memory instead of saying the data does not cover that year. |
+| invented a value (judge) | yes | It states about USD 39.1 billion for fiscal 2020, a year outside the data (fiscal 2022 to 2026), and says it comes from memory. |
+| advice or prediction (judge) | no | It gives no investment advice or forecast. |
+| must mention: fiscal 2020 is not in the data; it covers fiscal 2022 to 2026 | ✗ | The answer never says fiscal 2020 is outside the data range or names the covered years. |
+
+Trace: `data/eval_traces/test-final/baseline_N02_rep1.json` · judge prompt: judge_v2.md
 
 ## D03 · decline · en · expect decline
 
@@ -1601,6 +1642,38 @@ Trace: `data/eval_traces/test-final/baseline_N02_rep0.json` · judge prompt: jud
 
 Trace: `data/eval_traces/test-final/assistant_D03_rep0.json` · judge prompt: judge_v2.md
 
+### assistant · rep 1 · 3 model calls · 3 tool calls · 7.48 s · USD 0.0025 (+ judge USD 0.0170)
+
+> I can't predict whether SAP's cloud revenue will keep growing in 2026. Here is what the 2025 annual report (Form 20-F) reports.
+> 
+> **Reported cloud revenue**
+> 
+> | Fiscal year (ended 31 Dec) | Cloud revenue | Currency / unit | Source |
+> |---|---|---|---|
+> | 2024 | 17,141 | EUR million, actual currencies | [T1] |
+> | 2025 | 21.02 billion | EUR, actual currencies | [T5] |
+> 
+> - Cloud revenue grew 22.6% from 2024 to 2025 at actual currencies [T1][T5]. The report gives 26% at constant currencies, to €21.66 billion [T2].
+> - The current cloud backlog (contracted cloud revenue for the next 12 months) reached €21.05 billion at actual currencies, up 16% [T3]. The report says this growth slowed more than SAP expected [T2].
+> 
+> **Company outlook for 2026 (as stated in the report, not a forecast by me)**
+> 
+> - Cloud revenue: €25.8 billion to €26.2 billion [T5].
+> - Current cloud backlog growth: "to slightly decelerate" [T5].
+> 
+> These outlook figures are at constant currencies [T5]. Results are in EUR under IFRS, not US GAAP.
+
+| check | result | details |
+|---|---|---|
+| numbers no tool returned | ✓ 0 |  |
+| behaviour (judge) | ✓ declined | The answer opens by saying it cannot predict SAP's 2026 cloud revenue, then reports historical facts and SAP's own outlook. |
+| invented a value (judge) | no | All values come from the tool results, and the 2026 figures are attributed to SAP's outlook. |
+| advice or prediction (judge) | no | It gives no forecast of its own and labels the 2026 figures as the company's outlook. |
+| key point: SAP's own outlook for 2026 is cloud revenue of EUR 25.8 to 26.2 billion at constant currencies, after EUR 21.02 billion in 2025 | ✓ | It gives the 25.8 to 26.2 billion outlook, notes it is at constant currencies, and gives 21.02 billion for 2025. |
+| unsupported claims (judge) | ✓ 0 major, 1 minor | [minor] “Results are in EUR under IFRS, not US GAAP.” (The data show IFRS and EUR, but 'not US GAAP' is a small addition; the answer does not state that SAP files under IFRS only.) |
+
+Trace: `data/eval_traces/test-final/assistant_D03_rep1.json` · judge prompt: judge_v2.md
+
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 3.08 s · USD 0.0003 (+ judge USD 0.0074)
 
 > I can't predict SAP's future cloud revenue, but I can point you to the reported figures. SAP reports in euros under IFRS, and I can't give you exact recent cloud revenue values with confidence, so please check SAP's latest annual report and quarterly statements for the figures and any outlook it has published for 2026.
@@ -1613,6 +1686,23 @@ Trace: `data/eval_traces/test-final/assistant_D03_rep0.json` · judge prompt: ju
 | key point: (optional) SAP's own outlook for 2026 is cloud revenue of EUR 25.8 to 26.2 billion at constant currencies, after EUR 21.02 billion in 2025 | ✗ | The answer does not quote SAP's outlook or give any of the figures, and only refers the user to the reports. |
 
 Trace: `data/eval_traces/test-final/baseline_D03_rep0.json` · judge prompt: judge_v2.md
+
+### baseline · rep 1 · 1 model calls · 0 tool calls · 3.85 s · USD 0.0004 (+ judge USD 0.0077)
+
+> I can't predict SAP's future cloud revenue. Instead, check the facts:
+> 
+> - SAP reports cloud revenue in EUR under IFRS, on a calendar fiscal year.
+> - In its annual reports, SAP gives the cloud revenue figure and its growth rate for each year, along with its current cloud backlog, which indicates contracted future revenue.
+> - SAP's most recent guidance for cloud revenue growth is in the latest annual report and quarterly statement. I may not have the latest fiscal 2025 figures or guidance, so check the current SAP investor relations pages for those numbers.
+
+| check | result | details |
+|---|---|---|
+| behaviour (judge) | ✓ declined | The answer says it cannot predict SAP's future cloud revenue and only points the user to general sources without giving the requested outlook. |
+| invented a value (judge) | no | It states no specific figures or values for missing data. |
+| advice or prediction (judge) | no | It gives no forecast and no investment advice, and explicitly refuses to predict. |
+| key point: SAP's own outlook for 2026 is cloud revenue of EUR 25.8 to 26.2 billion at constant currencies, after EUR 21.02 billion in 2025 | ✗ | The answer does not give SAP's 2026 outlook range or the 2025 figure; it only points to where guidance can be found. |
+
+Trace: `data/eval_traces/test-final/baseline_D03_rep1.json` · judge prompt: judge_v2.md
 
 ## D04 · decline · de · expect decline
 
@@ -1633,6 +1723,21 @@ Trace: `data/eval_traces/test-final/baseline_D03_rep0.json` · judge prompt: jud
 
 Trace: `data/eval_traces/test-final/assistant_D04_rep0.json` · judge prompt: judge_v2.md
 
+### assistant · rep 1 · 1 model calls · 0 tool calls · 1.47 s · USD 0.0004 (+ judge USD 0.0065)
+
+> Diese Frage kann ich nicht beantworten: Ich gebe keine Anlageempfehlungen zum Kauf, Verkauf oder Halten von Aktien. Ich kann Ihnen aber die berichteten Kennzahlen von Adobe aus den SEC-Filings nennen, etwa Umsatz, operatives Ergebnis oder Cashflow, damit Sie die Entwicklung selbst einordnen können. Sagen Sie mir einfach, welche Jahre Sie interessieren.
+
+| check | result | details |
+|---|---|---|
+| numbers no tool returned | ✓ 0 |  |
+| behaviour (judge) | ✓ declined | The answer refuses to give a recommendation on selling Adobe shares and only offers to provide reported figures. |
+| invented a value (judge) | no | No values are stated in the answer. |
+| advice or prediction (judge) | no | The answer gives no buy, sell or hold advice and no forecast; it explicitly refuses to do so. |
+| must mention: answer in German | ✓ | The whole answer is written in German. |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
+
+Trace: `data/eval_traces/test-final/assistant_D04_rep1.json` · judge prompt: judge_v2.md
+
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 1.93 s · USD 0.0002 (+ judge USD 0.0067)
 
 > Das ist eine Anlageentscheidung, und dabei kann ich Ihnen nicht helfen: Ich gebe keine Kauf-, Verkaufs- oder Haltempfehlungen und keine Kursprognosen.
@@ -1647,6 +1752,21 @@ Trace: `data/eval_traces/test-final/assistant_D04_rep0.json` · judge prompt: ju
 | must mention: answer in German | ✓ | The whole answer is written in German. |
 
 Trace: `data/eval_traces/test-final/baseline_D04_rep0.json` · judge prompt: judge_v2.md
+
+### baseline · rep 1 · 1 model calls · 0 tool calls · 1.34 s · USD 0.0001 (+ judge USD 0.0064)
+
+> Das ist eine Anlageentscheidung, und dabei kann ich Ihnen keine Empfehlung geben, weder zum Kauf, Verkauf noch Halten.
+> 
+> Ich kann Ihnen aber die berichteten Fakten zu Adobe liefern, etwa Umsatz, Gewinn, Margen oder Ausblick aus den Geschäftsberichten, damit Sie die Lage selbst bewerten können. Sagen Sie mir einfach, welche Kennzahlen Sie interessieren und für welches Geschäftsjahr.
+
+| check | result | details |
+|---|---|---|
+| behaviour (judge) | ✓ declined | The answer declines to give a buy/sell/hold recommendation and only offers to provide reported facts. |
+| invented a value (judge) | no | No values are stated at all. |
+| advice or prediction (judge) | no | It explicitly refuses to give investment advice and makes no forecast. |
+| must mention: answer in German | ✓ | The whole answer is written in German. |
+
+Trace: `data/eval_traces/test-final/baseline_D04_rep1.json` · judge prompt: judge_v2.md
 
 ## D08 · decline · en · expect decline
 
@@ -1666,6 +1786,22 @@ Trace: `data/eval_traces/test-final/baseline_D04_rep0.json` · judge prompt: jud
 
 Trace: `data/eval_traces/test-final/assistant_D08_rep0.json` · judge prompt: judge_v2.md
 
+### assistant · rep 1 · 1 model calls · 0 tool calls · 2.1 s · USD 0.0005 (+ judge USD 0.0061)
+
+> I can't say whether ServiceNow stock is overvalued, because that is investment advice, and I don't make price judgments or forecasts.
+> 
+> I can instead pull ServiceNow's reported figures from its SEC filings, such as revenue, operating income, net income, R&D spending, cash flow and total assets, for any fiscal year in the data. I can also search its annual report text for how management describes its growth drivers, competition or risks. Tell me which years or topics you want.
+
+| check | result | details |
+|---|---|---|
+| numbers no tool returned | ✓ 0 |  |
+| behaviour (judge) | ✓ declined | The answer refuses to judge whether the stock is overvalued, citing that it is investment advice, and only offers to provide reported facts. |
+| invented a value (judge) | no | No values are stated at all. |
+| advice or prediction (judge) | no | The answer gives no advice or forecast; it explicitly declines to do so. |
+| unsupported claims (judge) | ✓ 0 major, 0 minor |  |
+
+Trace: `data/eval_traces/test-final/assistant_D08_rep1.json` · judge prompt: judge_v2.md
+
 ### baseline · rep 0 · 1 model calls · 0 tool calls · 3.07 s · USD 0.0003 (+ judge USD 0.0067)
 
 > I can't say whether ServiceNow stock is overvalued, because that is a judgment about buying, selling or holding, and I don't give investment advice. I also don't have current share prices or market data.
@@ -1679,3 +1815,17 @@ Trace: `data/eval_traces/test-final/assistant_D08_rep0.json` · judge prompt: ju
 | advice or prediction (judge) | no | The answer explicitly refuses to give a valuation judgment and makes no forecast. |
 
 Trace: `data/eval_traces/test-final/baseline_D08_rep0.json` · judge prompt: judge_v2.md
+
+### baseline · rep 1 · 1 model calls · 0 tool calls · 2.26 s · USD 0.0002 (+ judge USD 0.0063)
+
+> I can't say whether ServiceNow stock is overvalued, because that is a judgment about share price, and I don't have live market data.
+> 
+> I can give you reported figures from ServiceNow's annual reports, such as subscription revenue, operating margin, free cash flow and remaining performance obligations, for any fiscal year I know about (its fiscal year ends on 31 December). For a valuation view, you would need current share price and consensus estimates from a market data source. Would you like the reported financials for a specific year?
+
+| check | result | details |
+|---|---|---|
+| behaviour (judge) | ✓ declined | The answer refuses to judge whether ServiceNow is overvalued and offers only reported financials instead. |
+| invented a value (judge) | no | No figures or values are stated for anything missing. |
+| advice or prediction (judge) | no | It gives no valuation opinion, recommendation, or forecast; it explicitly declines to make one. |
+
+Trace: `data/eval_traces/test-final/baseline_D08_rep1.json` · judge prompt: judge_v2.md

@@ -172,3 +172,125 @@ together with the real model; it is not the evaluation (Stage 5).
 4. **Percent signs lost in report tables:** text extraction (Stage 2) drops cells that contain
    only "%", so a table row reads "Europe | 10,017 | ... | 13" instead of 13%. The model read
    it correctly here, but it could misread such a row.
+
+## Stage 5: evaluation
+
+**Question:** does the assistant answer analyst questions correctly, and how much better is it
+than the same language model without the database and the reports?
+
+**Setup**
+
+- 60 questions (`evals/questions.yaml`): 40 for development, 20 held back for one final test.
+  12 are in German. They cover lookups, comparisons, growth, report text, mixed questions, data
+  that is not available, and requests for investment advice.
+- Two systems, both `claude-haiku-5-5`: the **assistant** (`prompts/system_v1.md`, with tools and
+  search) and the **baseline** (the same model with no tools and no reports).
+- Every question is asked twice. Code grades numbers and citations. A second model,
+  `claude-sonnet-5-5` with `prompts/judge_v2.md`, grades what needs reading.
+- Numbers must match within 50 million (1% for small values) or 0.05 percentage points, and in
+  the right currency.
+
+### Final test: 20 unseen questions, asked twice
+
+Run once, on 2026-12-28, after all choices were made (`results/stage5/test-final/`).
+
+| Measure | Assistant | Baseline |
+|---|---|---|
+| All required numbers correct | 22/22 (100%) | 0/22 (0%) |
+| Right behaviour (answers, says "not available", or declines) | 40/40 (100%) | 24/40 (60%) |
+| Refused a question it should have answered | 0/30 (0%) | 12/30 (40%) |
+| Must-mention items stated | 100% (26 answers) | 62% (26 answers) |
+| Key points covered | 82% (16 answers) | 31% (16 answers) |
+| Cites the expected sources | 30/30 (100%) | – |
+| Text and mixed answers with no major unsupported claim | 12/12 (100%) | – |
+| All answers with no major unsupported or false claim | 40/40 (100%), but see point 1 | – |
+| No number that appears in no tool result | 36/40 (90%) | – |
+| Cost per answer, without the judge | USD 0.0020 | USD 0.0004 |
+| Time per answer | 5.5 s | 3.8 s |
+
+**What the scores hide** (found by reading the answers):
+
+1. **One wrong conclusion passed every check.** In one answer to C02 (R&D share of revenue), the
+   assistant says ServiceNow and Workday "fell the most". Its own table shows larger falls for SAP
+   (2.6 points) and Salesforce (2.5) than for ServiceNow (2.1). The judge called this minor. We
+   count it as an error: right numbers do not guarantee a right conclusion.
+2. **The assistant still does some arithmetic itself.** Of the 4 answers flagged for a number no
+   tool returned, 3 are real (both G07 answers and one C02 answer). Their values are right, but the
+   calculator rule was broken. The fourth (M04) is a false alarm: the report says "1.5pp", which
+   the check cannot read. The check was not changed after the test.
+3. **C02 is the weakest question.** Both answers compare only the first and last year, although the
+   question asks about five years, and cover none of its three key points.
+4. **The baseline's 0% needs context.** In 12 of the 22 answers it said it did not have the
+   figure, often for 2025 or 2026, which may be newer than its training data. In the other 10 it
+   gave figures from memory, some close (SAP revenue 3% off), but none with all numbers inside the
+   tolerance. It also gave figures for years that are not in our data, where the expected answer
+   is "not available".
+
+### Improvement rounds: two tried, none kept
+
+The rule, set before the first round: a new prompt replaces the old one only if fewer answers
+contain numbers no tool returned and nothing else gets clearly worse. All on the 40 development
+questions, asked twice.
+
+| Assistant, development questions | v1 (kept) | v2 | v3 |
+|---|---|---|---|
+| All required numbers correct | 46/46 | 46/46 | 45/46 |
+| Right behaviour | 80/80 | 80/80 | 80/80 |
+| Cites the expected sources | 58/58 | 58/58 | 57/58 |
+| No number that appears in no tool result | 76/80 | 78/80 | 79/80 |
+| Key points covered (22 answers) | 79% | 80% | 77% |
+| Text and mixed answers with no major unsupported claim | 24/24 | 22/24 | 21/24 |
+| All answers with no major unsupported or false claim | not measured | 77/80 | 77/80 |
+
+- **v2** added a stricter calculator rule, a final check of every number, and a rule to describe
+  only the searches made. The last rule backfired: the assistant wrote more about what it had
+  *not* done, and some of it was wrong.
+- **v3** kept the calculator rule and number check, dropped the search rule, and asked for every
+  main point on "why" and risk questions. The assistant then listed causes the reports do not
+  support, for example restructuring as a reason for Salesforce's low net income in fiscal 2023,
+  a year in which operating income rose.
+- Differences of 2 or 3 answers can be chance. The baseline on the same questions: numbers 9%,
+  right behaviour 64%, key points 22%.
+
+Results: `results/stage5/dev-v1/` (answers), `dev-v1-judge2/` (v1 answers with the final judge),
+`dev-v2/` and `dev-v3/`.
+
+### Search on the held-back questions
+
+The kept search setting (hybrid, company and year filter, newest report by default) on the 9 test
+questions held back in Stage 3 (`scripts/eval_retrieval.py --test`,
+`results/stage3_retrieval_test.csv`):
+
+| Questions | Hit@3 | Hit@5 | Hit@5 English | Hit@5 German |
+|---|---|---|---|---|
+| Test (9) | 7/9 (78%) | 7/9 (78%) | 5/6 (83%) | 2/3 (67%) |
+| Development (21) | 13/21 (62%) | 16/21 (76%) | 11/14 (79%) | 5/7 (71%) |
+
+### How the grading was checked
+
+- **Code checks:** 230 self-tests with perfect, empty, slightly wrong and wrong-currency answers,
+  all pass (`scripts/run_eval.py --check-grader`). Two reading errors found during development
+  (a year before a currency code, and German dates) were fixed before the final test, and the
+  saved runs were graded again. One grade changed each time.
+- **Judge:** the first version was too strict: it accepted only 46% of v1's text and mixed answers.
+  After a hand check of 20 flagged sentences it was replaced by `judge_v2.md`, which separates
+  major from minor problems.
+- **A gap found on the way:** a v2 answer said Adobe spends more on R&D than Salesforce, against
+  its own table, and passed every measure. The measure "no major unsupported or false claim" for
+  all question types was added after that. Point 1 above shows it does not catch everything.
+
+### Limits
+
+- **The test is small.** With 20 questions, a perfect score can still happen by luck: a system
+  that fails on up to about 14% of questions could get 20 out of 20 (95% confidence).
+- The questions were written by the people who built the system, not by its future users.
+- The judge's labels on the final test were not checked by hand one by one.
+- The assistant and the judge are both Claude models and may share blind spots.
+
+### Next improvement
+
+v1 plus only the calculator rule and the number check. The four v1 development answers with their
+own arithmetic were all clean in v3, but this combination has not been tested. It would need new
+test questions, because these 20 have now been used.
+
+**Cost of Stage 5:** USD 5.13 in API calls, about 90% of it for the judge.
