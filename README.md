@@ -12,7 +12,7 @@ fiscal years of each.
 **This is not investment advice.** The assistant declines buy or sell questions, price targets and
 predictions.
 
-![The app answering a question about Microsoft's earnings, then showing its source and the steps it took](docs/images/demo.gif)
+![The app answering a question about Microsoft's earnings, then showing its source and the steps it took](docs/images/demo.webp)
 
 ## Example
 
