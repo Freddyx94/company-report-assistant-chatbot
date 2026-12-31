@@ -1,0 +1,4 @@
+# Only for developing and testing: everything in requirements.txt, plus the test tool (Stage 6).
+#   .venv/bin/pip install -r requirements-dev.txt
+-r requirements.txt
+pytest==9.2.0
