@@ -9,6 +9,12 @@ text, and every answer links to its sources. If the data does not have an answer
 It covers SAP, Microsoft, Oracle, Salesforce, Adobe, ServiceNow and Workday, for the last five
 fiscal years of each.
 
+**Try it online: [companyreportassist.streamlit.app](https://companyreportassist.streamlit.app)**
+
+The online app gives up to 25 real answers a day for all visitors together, and up to 10 per visit.
+After that, a free demo mode still shows the search and the panels. If nobody has used the app for a
+while, it is asleep and needs a little time to start.
+
 **This is not investment advice.** The assistant declines buy or sell questions, price targets and
 predictions.
 
@@ -147,6 +153,7 @@ downloads:
 | Folder or file | What is in it |
 |---|---|
 | [app/](app/) | The Streamlit chat app |
+| [online/](online/) | The public version of the app: its start file, packages and a small copy of the data |
 | [src/analyst/](src/analyst/) | Tools, calculator, search, tool-calling loop, citation check, grading |
 | [ingestion/](ingestion/) | SEC downloads and loading |
 | [dbt_project/](dbt_project/) | Rules that turn raw SEC data into one value per company, metric and year, with data tests |
@@ -154,6 +161,7 @@ downloads:
 | [evals/](evals/) | The 60 evaluation questions with expected answers |
 | [results/](results/) | Saved results, including every graded answer |
 | [tests/](tests/) | Automatic tests |
+| [scripts/](scripts/) | Builds the search index, runs the evaluation, and updates the online copy of the data |
 | [docs/documents.md](docs/documents.md) | The 35 annual reports used, with links |
 | [config.yaml](config.yaml) | Companies, metrics, models and limits |
 
