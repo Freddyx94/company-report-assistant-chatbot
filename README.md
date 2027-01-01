@@ -1,4 +1,4 @@
-# Company Report Analyst
+# Company Report Assistant
 
 [![Tests](https://github.com/Freddyx94/company-report-assistant-chatbot/actions/workflows/ci.yml/badge.svg)](https://github.com/Freddyx94/company-report-assistant-chatbot/actions/workflows/ci.yml)
 

@@ -10,6 +10,8 @@ data/
 index/
 *.duckdb
 *.duckdb.wal
+# ... except the small copy the public app needs (scripts/export_online_data.py)
+!online/files/analyst.duckdb
 
 # Project instructions for Claude, kept local
 CLAUDE.md

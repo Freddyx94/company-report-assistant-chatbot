@@ -14,6 +14,7 @@ import analyst.config
 import analyst.embed
 import analyst.judge
 import analyst.llm
+import app.chat
 from analyst.citations import SourceRegistry
 from analyst.config import PROJECT_ROOT, load_config
 from fixture_data import COMPANIES, FakeEmbedder, write_index, write_raw_files
@@ -23,7 +24,7 @@ from ingestion.load_raw import load_raw
 @pytest.fixture(autouse=True)
 def offline(monkeypatch: pytest.MonkeyPatch) -> None:
     """No test may read the real .env, use an API key or load the big embedding model."""
-    for module in (analyst.config, analyst.llm, analyst.judge):
+    for module in (analyst.config, analyst.llm, analyst.judge, app.chat):
         monkeypatch.setattr(module, "load_env", lambda *args: None)
     for name in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"):
         monkeypatch.delenv(name, raising=False)

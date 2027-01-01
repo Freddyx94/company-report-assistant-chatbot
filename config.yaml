@@ -77,6 +77,7 @@ paths:
   traces_dir: data/traces # one JSON line per answered question (git-ignored, under data/)
   eval_traces_dir: data/eval_traces # Stage 5: one file per graded answer (git-ignored)
   results_dir: results
+  online_dir: online/files # small copy of database and index for the public app (committed)
   evals_dir: evals # question sets: questions.yaml (edited by hand) and the files built from it
 
 models:
@@ -164,6 +165,13 @@ budget:
   limit_usd: 3.50
   set_on: "2026-12-23"
   runs_before: [pilot, dev-v1]
+
+online:
+  # The public app (online/streamlit_app.py). Visitors' questions cost Saheed money. The
+  # monthly spending limit is set in the Anthropic Console, not here.
+  questions_per_day: 25 # real answers for all visitors together
+  questions_per_session: 10 # real answers per visitor, until they reload the page
+  max_question_chars: 500
 
 app:
   title: Company Report Analyst
